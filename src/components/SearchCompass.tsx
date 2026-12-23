@@ -60,6 +60,8 @@ function getSearchIndex(): SearchItem[] {
     { id: 'm-home', title: '方块世界首页', subtitle: '生存服、幻形者诅咒、兽化实验室三个世界介绍', category: 'MC', to: '/minecraft', keywords: 'minecraft mc 方块世界 服务器' },
     { id: 'm-docs', title: '文档中心', subtitle: '方块世界全部指南与说明书目录', category: 'MC', to: '/minecraft/docs', keywords: 'docs 文档 教程 指南' },
     { id: 'm-news', title: '星港动态（MC 新闻）', subtitle: '服务器更新日志与活动记录', category: 'MC', to: '/minecraft/news', keywords: 'mc news 动态 更新' },
+    { id: 'p-charter', title: '组织章程（草案公示）', subtitle: '成员身份、部门职责、议事表决、行为边界与申诉规则', category: '章程', to: '/charter', keywords: '章程 宪章 规则 制度 议事 投票 charter' },
+    { id: 'p-terms', title: '社区公约', subtitle: '相处方式、内容边界、隐私与版权约定', category: '公约', to: '/terms', keywords: '公约 条款 社区规范 隐私 版权 terms rules' },
     { id: 'm-guide', title: '指令教程', subtitle: '常用服务器指令与使用说明', category: 'MC', to: '/minecraft/guide', keywords: 'guide 指令 命令 教程' },
     { id: 'm-changelog', title: '方块世界更新日志', subtitle: '版本迭代记录与升级提示', category: 'MC', to: '/minecraft/changelog', keywords: 'changelog 更新日志 版本 记录 日志 更新' },
     { id: 'm-rules', title: '服务器规则与处罚阶梯', subtitle: '红线行为、违规分级处理与申诉', category: 'MC', to: '/minecraft/rules', keywords: 'rules 规则 处罚 封禁 规矩' },

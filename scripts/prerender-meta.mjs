@@ -42,6 +42,8 @@ function buildRouteMetas() {
     { path: '/news', title: `新闻与公告 · ${brandZh}`, description: '社区动态、活动安排和招募消息，都记在这里。', image: '/og/news.png' },
     { path: '/friends', title: `友链与合作 · ${brandZh}`, description: site.collaborationLead || '友好社区与合作伙伴。', image: '/og/friends.png' },
     { path: '/join', title: `加入我们 · ${brandZh}`, description: site.joinLead || defaultDesc, image: '/og/join.png' },
+    { path: '/charter', title: `组织章程（草案公示）· ${brandZh}`, description: '星绒社区（FuzzStar）组织章程草案公示：成员身份、部门职责、行为边界、申诉与资产原则。', image: '/og/about.png' },
+    { path: '/terms', title: `社区公约 · ${brandZh}`, description: '几条大家都要守的约定，简短，但认真算数。', image: '/og/terms.png' },
     { path: '/minecraft', title: `${mcName} · ${brandZh}`, description: mc.config?.seo?.description || mc.config?.intro || defaultDesc, image: '/og/minecraft.png' },
     { path: '/minecraft/docs', title: `文档中心 · ${mcName}`, description: '从客户端准备到各服玩法机制，方块世界的官方说明书都在这里。', image: '/og/minecraft.png' },
     { path: '/minecraft/news', title: `星港动态 · ${mcName}`, description: `${mcName}的版本更新、维护通知与活动记录。`, image: '/og/minecraft.png' },

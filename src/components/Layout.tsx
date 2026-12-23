@@ -247,6 +247,10 @@ export function Layout() {
             <span className="sign-title text-base text-salt-100">{site.org.name}</span>
             <span>{site.org.nameZh}</span>
           </div>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
+            <Link to="/charter" className="transition-colors hover:text-amber-300">组织章程</Link>
+            <Link to="/terms" className="transition-colors hover:text-amber-300">社区公约</Link>
+          </div>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs">
             {eggs.night && new Date().getHours() < 5 && <span className="text-amber-400">{eggs.night}</span>}
             <button type="button" onClick={onYearClick} className="cursor-default hover:text-salt-300">

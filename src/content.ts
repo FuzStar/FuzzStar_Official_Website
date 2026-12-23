@@ -252,6 +252,15 @@ export interface McContent {
 
 export const site = raw.site as SiteContent
 export const about = raw.about as { lead: string; sections: AboutSection[] }
+export const terms = raw.terms as { lead: string; sections: AboutSection[] }
+export const charter = raw.charter as {
+  title: string
+  version: string
+  status: string
+  updated: string
+  html: string
+  toc: { id: string; text: string; level: number }[]
+}
 export const members = raw.members as Member[]
 export const friends = raw.friends as Friend[]
 export const notices = raw.notices as Notice[]
