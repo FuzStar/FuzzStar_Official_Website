@@ -3,6 +3,7 @@ import { Link, Navigate, Route, Routes, useLocation } from 'react-router'
 import { Layout } from '@/components/Layout'
 import { About } from '@/pages/About'
 import { Charter } from '@/pages/Charter'
+import { NewYear, SpringFestival } from '@/pages/NewYear'
 import { Terms } from '@/pages/Terms'
 import { Friends } from '@/pages/Friends'
 import { Home } from '@/pages/Home'
@@ -34,6 +35,10 @@ function resolvePageMeta(rawPathname: string) {
     '/join': { title: `加入我们 · ${site.org.nameZh}`, description: site.joinLead || DEFAULT_DESC, image: '/og/join.png' },
     '/charter': { title: `组织章程（草案公示）· ${site.org.nameZh}`, description: '星绒社区（FuzzStar）组织章程草案公示：成员身份、部门职责、行为边界、申诉与资产原则。', image: '/og/about.png' },
     '/terms': { title: `社区公约 · ${site.org.nameZh}`, description: '几条大家都要守的约定，简短，但认真算数。', image: '/og/terms.png' },
+    '/new-year': { title: `2027 跨年倒计时 · ${site.org.nameZh}`, description: '夜港跨年倒计时：距离 2027 年 1 月 1 日零点（北京时间），一起来守岁。', image: '/og-image.png' },
+    '/2027': { title: `2027 跨年倒计时 · ${site.org.nameZh}`, description: '夜港跨年倒计时：距离 2027 年 1 月 1 日零点（北京时间），一起来守岁。', image: '/og-image.png' },
+    '/spring-festival': { title: `2027 春节倒计时 · ${site.org.nameZh}`, description: '夜港春节守岁倒计时：距离 2027 年 2 月 6 日正月初一零点（北京时间，除夕 2 月 5 日），一起来过年。', image: '/og-image.png' },
+    '/chunjie': { title: `2027 春节倒计时 · ${site.org.nameZh}`, description: '夜港春节守岁倒计时：距离 2027 年 2 月 6 日正月初一零点（北京时间，除夕 2 月 5 日），一起来过年。', image: '/og-image.png' },
     '/minecraft': { title: `${mc.config.name} · ${site.org.nameZh}`, description: mc.config.seo?.description || mc.config.intro, image: '/og/minecraft.png' },
     '/minecraft/docs': { title: `文档中心 · ${mc.config.name}`, description: '从客户端准备到各服玩法机制，方块世界的官方说明书都在这里。', image: '/og/minecraft.png' },
     '/minecraft/news': { title: `星港动态 · ${mc.config.name}`, description: `${mc.config.name}的版本更新、维护通知与活动记录。`, image: '/og/minecraft.png' },
@@ -142,6 +147,10 @@ export default function App() {
           <Route path="/join" element={<Join />} />
           <Route path="/charter" element={<Charter />} />
           <Route path="/terms" element={<Terms />} />
+          <Route path="/new-year" element={<NewYear />} />
+          <Route path="/2027" element={<NewYear />} />
+          <Route path="/spring-festival" element={<SpringFestival />} />
+          <Route path="/chunjie" element={<SpringFestival />} />
           <Route path="/minecraft" element={<McLayout />}>
             <Route index element={<McHome />} />
             <Route path="docs" element={<McDocs />} />

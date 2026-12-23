@@ -1,6 +1,6 @@
 import { buttonVariants } from '@heroui/styles'
-import { ArrowRight, ArrowUpRight, ChevronDown } from 'lucide-react'
-import { lazy, Suspense, useState } from 'react'
+import { ArrowRight, ArrowUpRight, ChevronDown, Sparkles } from 'lucide-react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { ChartScale, TideGauge } from '@/components/ChartDecor'
 import { ServerShowcase } from '@/components/ServerShowcase'
@@ -12,6 +12,82 @@ import { cn } from '@/lib/utils'
 import { siteNav } from '@/nav'
 
 const HarborScene = lazy(() => import('@/scene/HarborScene').then((m) => ({ default: m.HarborScene })))
+
+const NY_TARGET = new Date('2027-01-01T00:00:00+08:00').getTime()
+const SF_TARGET = new Date('2027-02-06T00:00:00+08:00').getTime()
+const SF_BANNER_UNTIL = new Date('2027-02-08T00:00:00+08:00').getTime()
+
+function NewYearBanner() {
+  const [now, setNow] = useState(() => Date.now())
+  useEffect(() => {
+    if (now >= SF_BANNER_UNTIL) return
+    const timer = setInterval(() => setNow(Date.now()), 15000)
+    return () => clearInterval(timer)
+  }, [now])
+  if (now >= SF_BANNER_UNTIL) return null
+
+  const isSpring = now >= NY_TARGET
+  const target = isSpring ? SF_TARGET : NY_TARGET
+  const diff = target - now
+  const arrived = diff <= 0
+  const days = Math.floor(Math.abs(diff) / 86400000)
+  const hours = Math.floor((Math.abs(diff) % 86400000) / 3600000)
+  const minutes = Math.floor((Math.abs(diff) % 3600000) / 60000)
+
+  return (
+    <section className="wharf-wide relative bg-wharf-900 pt-14">
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-stretch">
+        <Link
+          to={isSpring ? '/spring-festival' : '/new-year'}
+          className="group flex flex-1 flex-col gap-4 border border-amber-500/40 bg-wharf-950/90 p-5 transition-colors hover:border-amber-400 sm:flex-row sm:items-center sm:justify-between sm:p-6"
+        >
+          <div className="flex items-center gap-4">
+            <span className="flex size-11 shrink-0 items-center justify-center border border-amber-500/40 bg-amber-500/10 text-amber-300">
+              <Sparkles className="size-5" />
+            </span>
+            <div>
+              <div className="sign-kicker text-xs text-amber-400">
+                {isSpring ? 'LUNAR NEW YEAR · 丁未羊年正月初一' : 'NEW YEAR VOYAGE · 2026 → 2027'}
+              </div>
+              <div className="sign-title mt-1 text-xl group-hover:text-amber-300 sm:text-2xl">
+                {arrived
+                  ? isSpring
+                    ? '丁未羊年新春 · 快乐'
+                    : '2027 已到港 · 新年快乐'
+                  : isSpring
+                    ? '夜港春节倒计时 · 一起来过年'
+                    : '夜港跨年倒计时 · 一起来守岁'}
+              </div>
+            </div>
+          </div>
+          <div className="flex items-center justify-between gap-6 sm:justify-end">
+            <div className="font-num text-lg text-salt-100 tabular-nums sm:text-xl">
+              {arrived ? (
+                <span className="text-amber-300">{isSpring ? '新春欢迎登船' : '2027 欢迎靠岸'}</span>
+              ) : (
+                <>
+                  <span className="text-amber-300">{days}</span> 天 <span className="text-amber-300">{hours}</span> 时{' '}
+                  <span className="text-amber-300">{minutes}</span> 分
+                </>
+              )}
+            </div>
+            <span className="inline-flex items-center gap-1 text-xs text-salt-400 transition-colors group-hover:text-amber-300">
+              进入页面
+              <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+            </span>
+          </div>
+        </Link>
+        <Link
+          to={isSpring ? '/new-year' : '/spring-festival'}
+          className="flex shrink-0 items-center justify-between gap-3 border border-wharf-600 bg-wharf-950/70 px-5 py-3 text-xs text-salt-300 transition-colors hover:border-amber-500/60 hover:text-amber-300 lg:flex-col lg:items-start lg:justify-center lg:gap-1.5 lg:px-6"
+        >
+          <span className="text-salt-500">{isSpring ? '刚过去的元旦' : '紧接着还有'}</span>
+          <span className="font-num text-sm text-amber-300">{isSpring ? '元旦跨年记录 →' : '春节倒计时（2月6日）→'}</span>
+        </Link>
+      </div>
+    </section>
+  )
+}
 
 const stats = [
   { label: '工作团队', value: members.length, unit: '人' },
@@ -119,6 +195,8 @@ export function Home() {
       <div className="wharf-wide relative bg-wharf-900">
         <TideLine />
       </div>
+
+      <NewYearBanner />
 
       <section className="wharf-wide relative bg-wharf-900 py-20">
         <div className="grid gap-12 lg:grid-cols-[220px_1fr]">
