@@ -1,4 +1,5 @@
 import { ArrowLeft, ArrowRight, ChevronRight, List } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { BerthHero } from '@/components/BerthHero'
 import { Prose } from '@/components/Bits'
@@ -110,27 +111,30 @@ export function McDocs() {
   )
 }
 
-function TocList({ doc }: { doc: McDoc }) {
+function TocList({ doc, activeId, onSelect }: { doc: McDoc; activeId?: string; onSelect?: (id: string) => void }) {
   if (!doc.toc || doc.toc.length === 0) return null
   return (
-    <nav aria-label="本页目录" className="space-y-1">
-      {doc.toc.map((item) => (
-        <a
-          key={item.id}
-          href={`#${encodeURIComponent(item.id)}`}
-          onClick={(e) => {
-            e.preventDefault()
-            document.getElementById(item.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-          }}
-          className={`block leading-snug transition-colors hover:text-amber-300 ${
-            item.level === 3
-              ? 'pl-3 text-xs text-salt-500'
-              : 'py-1 text-xs text-salt-300'
-          }`}
-        >
-          {item.text}
-        </a>
-      ))}
+    <nav aria-label="本页目录" className="space-y-0.5">
+      {doc.toc.map((item) => {
+        const active = item.id === activeId
+        return (
+          <a
+            key={item.id}
+            href={`#${encodeURIComponent(item.id)}`}
+            aria-current={active ? 'location' : undefined}
+            onClick={(e) => {
+              e.preventDefault()
+              onSelect?.(item.id)
+              document.getElementById(item.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+            }}
+            className={`block py-1 leading-snug transition-colors hover:text-amber-300 ${
+              item.level === 3 ? 'pl-3 text-xs' : 'text-xs'
+            } ${active ? 'font-medium text-amber-300' : item.level === 3 ? 'text-salt-500' : 'text-salt-300'}`}
+          >
+            {item.text}
+          </a>
+        )
+      })}
     </nav>
   )
 }
@@ -148,6 +152,50 @@ export function McDocDetail() {
         </Link>
       </div>
     )
+  }
+
+  return <McDocArticle doc={doc} />
+}
+
+function McDocArticle({ doc }: { doc: McDoc }) {
+  const [activeId, setActiveId] = useState<string | undefined>(doc.toc?.[0]?.id)
+  const lockUntil = useRef(0)
+
+  useEffect(() => {
+    setActiveId(doc.toc?.[0]?.id)
+    const toc = doc.toc || []
+    if (toc.length === 0) return
+    let raf = 0
+    const update = () => {
+      raf = 0
+      if (performance.now() < lockUntil.current) return
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+        setActiveId(toc[toc.length - 1].id)
+        return
+      }
+      let current: string | undefined = toc[0].id
+      for (const item of toc) {
+        const el = document.getElementById(item.id)
+        if (el && el.getBoundingClientRect().top <= 140) current = item.id
+      }
+      setActiveId(current)
+    }
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      if (raf) cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [doc.slug, doc.toc])
+
+  const handleSelectToc = (id: string) => {
+    setActiveId(id)
+    lockUntil.current = performance.now() + 700
   }
 
   const index = sortedDocs.findIndex((d) => d.slug === doc.slug)
@@ -201,7 +249,7 @@ export function McDocDetail() {
                 <List className="size-4 text-amber-300" /> 本页目录
               </summary>
               <div className="mt-4 border-t border-wharf-600 pt-4">
-                <TocList doc={doc} />
+                <TocList doc={doc} activeId={activeId} onSelect={handleSelectToc} />
               </div>
             </details>
           )}
@@ -250,7 +298,7 @@ export function McDocDetail() {
           <aside className="hidden xl:block">
             <div className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto border-l border-wharf-600 pl-4">
               <div className="sign-kicker mb-3">本页目录</div>
-              <TocList doc={doc} />
+              <TocList doc={doc} activeId={activeId} onSelect={handleSelectToc} />
             </div>
           </aside>
         )}

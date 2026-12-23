@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router'
-import { ArrowLeft, ArrowUpRight, Search, X } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, Rss, Search, X } from 'lucide-react'
 import { BerthHero } from '@/components/BerthHero'
-import { Prose } from '@/components/Bits'
+import { Prose, ShareLinkButton } from '@/components/Bits'
 import { notices, type Notice } from '@/content'
 
 function NoticeCard({ notice }: { notice: Notice }) {
@@ -68,6 +68,15 @@ export function News() {
             <span>{filtering ? `筛出 ${filtered.length} / ${notices.length} 篇` : `共 ${notices.length} 篇记录`}</span>
           </div>
           <div className="flex flex-wrap items-center gap-3">
+            <a
+              href="/feed.xml"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="用阅读器订阅公告 RSS"
+              className="inline-flex items-center gap-1.5 border border-wharf-600 bg-wharf-950 px-2.5 py-1.5 text-xs text-salt-300 transition-colors hover:border-amber-500 hover:text-amber-300"
+            >
+              <Rss className="size-3.5" /> RSS
+            </a>
             <div className="flex border border-wharf-600 bg-wharf-950">
               {typeTabs.map((tab) => (
                 <button
@@ -177,6 +186,9 @@ export function NewsDetail() {
           {notice.date.replace(/-/g, '.')} · {notice.type === 'notice' ? '公告' : '文章'}
         </div>
         <h1 className="sign-title mt-4 text-3xl leading-tight sm:text-4xl">{notice.title}</h1>
+        <div className="mt-6">
+          <ShareLinkButton label="复制本页链接" />
+        </div>
       </header>
       <Prose html={notice.html} className="py-12 text-base" />
     </div>

@@ -1,8 +1,9 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, RefreshCw, Search, ShieldAlert } from 'lucide-react'
-import { useCallback, useEffect, useState } from 'react'
-import { Link } from 'react-router'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { Link, useSearchParams } from 'react-router'
 import { BerthHero } from '@/components/BerthHero'
 import { Reveal } from '@/components/Reveal'
+import { ShareLinkButton } from '@/components/Bits'
 import { mc } from '@/content'
 
 interface BanRecord {
@@ -35,6 +36,26 @@ type CheckState = 'idle' | 'loading' | 'done' | 'error'
 const PAGE_SIZE = 10
 const REFRESH_MS = 30_000
 const NAME_RE = /^[0-9A-Za-z_]{2,16}$/
+const RECENT_KEY = 'fz-ban-recent-players'
+
+function readRecentPlayers(): string[] {
+  try {
+    const list = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]')
+    return Array.isArray(list) ? list.filter((v): v is string => typeof v === 'string').slice(0, 6) : []
+  } catch {
+    return []
+  }
+}
+
+function pushRecentPlayer(name: string): string[] {
+  const next = [name, ...readRecentPlayers().filter((item) => item.toLowerCase() !== name.toLowerCase())].slice(0, 6)
+  try {
+    localStorage.setItem(RECENT_KEY, JSON.stringify(next))
+  } catch {
+    // 忽略本地存储不可用的情况
+  }
+  return next
+}
 
 const typeLabel: Record<string, string> = {
   PERMANENT_BAN: '永久封禁',
@@ -107,11 +128,67 @@ export function McBans() {
   const [listError, setListError] = useState('')
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null)
 
-  const [playerName, setPlayerName] = useState('')
+  const [searchParams, setSearchParams] = useSearchParams()
+  const playerParam = searchParams.get('player') || ''
+  const [playerName, setPlayerName] = useState(playerParam)
   const [checkedName, setCheckedName] = useState('')
   const [checkResult, setCheckResult] = useState<BanRecord[] | null>(null)
   const [checkState, setCheckState] = useState<CheckState>('idle')
   const [checkError, setCheckError] = useState('')
+  const [recentPlayers, setRecentPlayers] = useState<string[]>(readRecentPlayers)
+  const checkSeq = useRef(0)
+  const lastRanParam = useRef<string | null>(null)
+
+  const runCheck = useCallback(async (rawName: string) => {
+    const name = rawName.trim()
+    if (!NAME_RE.test(name)) {
+      setCheckError('玩家名需为 2–16 位字母、数字或下划线')
+      setCheckState('error')
+      setCheckResult(null)
+      return
+    }
+    const seq = ++checkSeq.current
+    setCheckState('loading')
+    setCheckError('')
+    setCheckedName(name)
+    try {
+      const data = await fetchJson<{ bans: BanRecord[] }>(
+        `${apiBase()}/api/bans/check/${encodeURIComponent(name)}`,
+      )
+      if (seq !== checkSeq.current) return
+      setCheckResult(data.bans ?? [])
+      setCheckState('done')
+      setRecentPlayers(pushRecentPlayer(name))
+    } catch (err) {
+      if (seq !== checkSeq.current) return
+      setCheckError(err instanceof Error ? err.message : '查询失败，请稍后再试')
+      setCheckState('error')
+    }
+  }, [])
+
+  const submitCheck = (rawName: string) => {
+    const name = rawName.trim()
+    setPlayerName(name)
+    if (!NAME_RE.test(name)) {
+      void runCheck(name)
+      return
+    }
+    if (playerParam === name) {
+      lastRanParam.current = name
+      void runCheck(name)
+    } else {
+      setSearchParams({ player: name })
+    }
+  }
+
+  useEffect(() => {
+    if (playerParam && NAME_RE.test(playerParam) && lastRanParam.current !== playerParam) {
+      lastRanParam.current = playerParam
+      setPlayerName(playerParam)
+      void runCheck(playerParam)
+      document.getElementById('player-check')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  }, [playerParam, runCheck])
 
   const loadStats = useCallback(async () => {
     try {
@@ -157,28 +234,6 @@ export function McBans() {
     loadList(page, status)
   }
 
-  const checkPlayer = async () => {
-    const name = playerName.trim()
-    if (!NAME_RE.test(name)) {
-      setCheckError('玩家名需为 2–16 位字母、数字或下划线')
-      setCheckState('error')
-      setCheckResult(null)
-      return
-    }
-    setCheckState('loading')
-    setCheckError('')
-    setCheckedName(name)
-    try {
-      const data = await fetchJson<{ bans: BanRecord[] }>(
-        `${apiBase()}/api/bans/check/${encodeURIComponent(name)}`,
-      )
-      setCheckResult(data.bans ?? [])
-      setCheckState('done')
-    } catch (err) {
-      setCheckError(err instanceof Error ? err.message : '查询失败，请稍后再试')
-      setCheckState('error')
-    }
-  }
 
   const statCards = [
     { label: '生效中封禁', value: stats?.active_bans, highlight: true },
@@ -318,14 +373,24 @@ export function McBans() {
           )}
         </section>
 
-        <section className="mt-16 max-w-3xl">
-          <div className="sign-kicker">PLAYER CHECK</div>
-          <h2 className="sign-title mt-2 text-2xl">查询玩家处罚记录</h2>
+        <section id="player-check" className="mt-16 max-w-3xl scroll-mt-24">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div className="sign-kicker">PLAYER CHECK</div>
+              <h2 className="sign-title mt-2 text-2xl">查询玩家处罚记录</h2>
+            </div>
+            {(checkedName || checkState !== 'idle') && (
+              <ShareLinkButton
+                label="复制查询链接"
+                url={`${window.location.origin}/minecraft/bans?player=${encodeURIComponent(checkedName || playerName.trim())}`}
+              />
+            )}
+          </div>
           <form
             className="mt-5 flex flex-col gap-3 sm:flex-row"
             onSubmit={(e) => {
               e.preventDefault()
-              checkPlayer()
+              submitCheck(playerName)
             }}
           >
             <label className="relative flex-1">
@@ -349,6 +414,36 @@ export function McBans() {
               {checkState === 'loading' ? '查询中……' : '查询'}
             </button>
           </form>
+
+          {recentPlayers.length > 0 && (
+            <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
+              <span className="text-salt-500">最近查询：</span>
+              {recentPlayers.map((name) => (
+                <button
+                  key={name}
+                  type="button"
+                  onClick={() => submitCheck(name)}
+                  className="border border-wharf-600 px-2 py-0.5 font-num text-salt-300 transition-colors hover:border-amber-500 hover:text-amber-300"
+                >
+                  {name}
+                </button>
+              ))}
+              <button
+                type="button"
+                onClick={() => {
+                  try {
+                    localStorage.removeItem(RECENT_KEY)
+                  } catch {
+                    // 忽略本地存储不可用的情况
+                  }
+                  setRecentPlayers([])
+                }}
+                className="ml-1 text-salt-500 underline-offset-2 hover:text-amber-300 hover:underline"
+              >
+                清空
+              </button>
+            </div>
+          )}
 
           {checkState === 'error' && (
             <p className="mt-4 border-l-2 border-rust-500 pl-4 text-sm text-rust-400">{checkError}</p>

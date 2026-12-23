@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>星绒社区 · 新闻与公告</title>
+    <link>https://fuzstar.org/news</link>
+    <description>星绒社区（FuzzStar）是一个非官方的福瑞同好组织。现在主要聚在 QQ 群、QQ 频道和 Discord；线下聚会与社区 APP 都在筹备中。</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Wed, 23 Dec 2026 15:02:56 GMT</lastBuildDate>
+    <atom:link href="https://fuzstar.org/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>开发部、社区部正在招募</title>
+      <link>https://fuzstar.org/news/2026-09-27-recruit-notice</link>
+      <guid isPermaLink="true">https://fuzstar.org/news/2026-09-27-recruit-notice</guid>
+      <pubDate>Sun, 27 Sep 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[开发部暂时招募 4 人 ，社区部暂时招募 15 人 。 请及时加入官方群以获取更多信息，后续的招募安排和活动消息都会在群里同步。]]></description>
+    </item>
+  </channel>
+</rss>

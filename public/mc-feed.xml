@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>暖绒星港 · 星港动态</title>
+    <link>https://fuzstar.org/minecraft/news</link>
+    <description>方块世界服务器更新、维护与活动动态。</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Wed, 23 Dec 2026 15:02:56 GMT</lastBuildDate>
+    <atom:link href="https://fuzstar.org/mc-feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>拍卖行上线｜系统商店全面中文化</title>
+      <link>https://fuzstar.org/minecraft/news/2026-12-06-economy-shop-auction</link>
+      <guid isPermaLink="true">https://fuzstar.org/minecraft/news/2026-12-06-economy-shop-auction</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[全球挂单拍卖行 /ah 上线，一口价 + 限时竞价、3% 交易税回收金币；系统商店 315 件商品全中文命名，GUI 与提示彻底汉化。]]></description>
+    </item>
+    <item>
+      <title>宠物系统上线｜礼包码与全面汉化</title>
+      <link>https://fuzstar.org/minecraft/news/2026-12-06-pets-and-codes</link>
+      <guid isPermaLink="true">https://fuzstar.org/minecraft/news/2026-12-06-pets-and-codes</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[七只宠物蛋终于有了获取途径，签到里程碑即可集齐；三组礼包码上线，EcoPets 与 Reforges 界面全面汉化，曾经吃灰的宠物系统正式复活。]]></description>
+    </item>
+    <item>
+      <title>封禁公示与赞助名单上线</title>
+      <link>https://fuzstar.org/minecraft/news/2026-12-05-bans-and-sponsor-live</link>
+      <guid isPermaLink="true">https://fuzstar.org/minecraft/news/2026-12-05-bans-and-sponsor-live</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[官网新增封禁公示页（直连处罚数据库）与爱发电感谢名单，处罚全程公开透明。]]></description>
+    </item>
+    <item>
+      <title>生存服冬季大更新：主菜单、任务线、Boss 与钓鱼玩法上线</title>
+      <link>https://fuzstar.org/minecraft/news/2026-12-05-survival-winter-update</link>
+      <guid isPermaLink="true">https://fuzstar.org/minecraft/news/2026-12-05-survival-winter-update</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[主菜单 /menu 一键直达、新手任务链与每日任务、六只自定义 Boss、百鱼图鉴钓鱼系统、坐躺爬姿势与死亡坟墓——冬季的星港热闹起来了。]]></description>
+    </item>
+    <item>
+      <title>官网正式上线</title>
+      <link>https://fuzstar.org/minecraft/news/2026-12-05-website-launch</link>
+      <guid isPermaLink="true">https://fuzstar.org/minecraft/news/2026-12-05-website-launch</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[暖绒星港官网 mc.fuzstar.net 上线：服务器状态、加入指南、规则与封禁公示都在这里。]]></description>
+    </item>
+  </channel>
+</rss>

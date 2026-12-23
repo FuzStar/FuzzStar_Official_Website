@@ -78,6 +78,9 @@ html {
   word-break: normal;
   overflow-wrap: anywhere;
   line-break: strict;
+  color-scheme: dark;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-wharf-500) var(--color-wharf-950);
 }
 
 body {
@@ -427,6 +430,33 @@ html.harbor-paw-cursor * {
 html.harbor-paw-cursor a,
 html.harbor-paw-cursor button {
   cursor: url("/cursor/paw.png") 4 3, pointer;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: var(--color-wharf-950);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--color-wharf-500);
+  border: 2px solid var(--color-wharf-950);
+  border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-amber-500);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background-color: var(--color-amber-400);
+}
+
+::-webkit-scrollbar-corner {
+  background-color: var(--color-wharf-950);
 }
 
 @media (prefers-reduced-motion: reduce) {

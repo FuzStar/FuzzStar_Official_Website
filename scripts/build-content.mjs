@@ -340,6 +340,79 @@ const sitemap = [
 writeFileSync(resolve(root, 'public', 'sitemap.xml'), sitemap, 'utf8')
 writeFileSync(resolve(root, 'public', 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${siteUrl}/sitemap.xml\n`, 'utf8')
 
+const xmlEscape = (value = '') =>
+  String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+const rssPlainText = (html = '') =>
+  String(html).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
+const rssCdata = (text = '') => `<![CDATA[${String(text).replace(/]]>/g, ']]]]><![CDATA[>')}]]>`
+
+function buildRss({ title, pageUrl, description, selfPath, entries }) {
+  const buildDate = new Date().toUTCString()
+  const lines = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+    '  <channel>',
+    `    <title>${xmlEscape(title)}</title>`,
+    `    <link>${xmlEscape(pageUrl)}</link>`,
+    `    <description>${xmlEscape(description)}</description>`,
+    '    <language>zh-CN</language>',
+    `    <lastBuildDate>${buildDate}</lastBuildDate>`,
+    `    <atom:link href="${xmlEscape(`${siteUrl}${selfPath}`)}" rel="self" type="application/rss+xml" />`,
+    ...entries.map((item) => {
+      const url = `${siteUrl}${item.path}`
+      const date = new Date(item.date)
+      const pubDate = Number.isNaN(date.getTime()) ? buildDate : date.toUTCString()
+      const body = item.summary || rssPlainText(item.html).slice(0, 280)
+      return [
+        '    <item>',
+        `      <title>${xmlEscape(item.title)}</title>`,
+        `      <link>${xmlEscape(url)}</link>`,
+        `      <guid isPermaLink="true">${xmlEscape(url)}</guid>`,
+        `      <pubDate>${pubDate}</pubDate>`,
+        `      <description>${rssCdata(body)}</description>`,
+        '    </item>',
+      ].join('\n')
+    }),
+    '  </channel>',
+    '</rss>',
+    '',
+  ]
+  return lines.join('\n')
+}
+
+writeFileSync(
+  resolve(root, 'public', 'feed.xml'),
+  buildRss({
+    title: `${site.org?.nameZh || '星绒社区'} · 新闻与公告`,
+    pageUrl: `${siteUrl}/news`,
+    description: site.org?.intro || '星绒社区新闻、公告与活动记录。',
+    selfPath: '/feed.xml',
+    entries: notices.map((n) => ({
+      title: n.title,
+      path: `/news/${n.slug}`,
+      date: n.date,
+      summary: n.summary || rssPlainText(n.html),
+    })),
+  }),
+  'utf8',
+)
+writeFileSync(
+  resolve(root, 'public', 'mc-feed.xml'),
+  buildRss({
+    title: `${mc.config?.name || '方块世界'} · 星港动态`,
+    pageUrl: `${siteUrl}/minecraft/news`,
+    description: '方块世界服务器更新、维护与活动动态。',
+    selfPath: '/mc-feed.xml',
+    entries: mcNews.map((n) => ({
+      title: n.title,
+      path: `/minecraft/news/${n.slug}`,
+      date: n.date,
+      summary: n.description || rssPlainText(n.html),
+    })),
+  }),
+  'utf8',
+)
+
 const indexPath = resolve(root, 'index.html')
 if (existsSync(indexPath)) {
   const html = readFileSync(indexPath, 'utf8')
