@@ -1,11 +1,12 @@
 import { ArrowLeft, ArrowRight, ChevronRight, List } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { useMemo } from 'react'
 import { Link, useParams } from 'react-router'
 import { BerthHero } from '@/components/BerthHero'
 import { Prose } from '@/components/Bits'
 import { FaqAccordion } from '@/components/FaqAccordion'
 import { Reveal } from '@/components/Reveal'
 import { mc, type McDoc } from '@/content'
+import { useScrollSpy } from '@/hooks/useScrollSpy'
 
 const sectionOrder = ['入门', '玩法指南', '帮助', '其他']
 
@@ -158,45 +159,8 @@ export function McDocDetail() {
 }
 
 function McDocArticle({ doc }: { doc: McDoc }) {
-  const [activeId, setActiveId] = useState<string | undefined>(doc.toc?.[0]?.id)
-  const lockUntil = useRef(0)
-
-  useEffect(() => {
-    setActiveId(doc.toc?.[0]?.id)
-    const toc = doc.toc || []
-    if (toc.length === 0) return
-    let raf = 0
-    const update = () => {
-      raf = 0
-      if (performance.now() < lockUntil.current) return
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
-        setActiveId(toc[toc.length - 1].id)
-        return
-      }
-      let current: string | undefined = toc[0].id
-      for (const item of toc) {
-        const el = document.getElementById(item.id)
-        if (el && el.getBoundingClientRect().top <= 140) current = item.id
-      }
-      setActiveId(current)
-    }
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update)
-    }
-    update()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
-    return () => {
-      if (raf) cancelAnimationFrame(raf)
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
-    }
-  }, [doc.slug, doc.toc])
-
-  const handleSelectToc = (id: string) => {
-    setActiveId(id)
-    lockUntil.current = performance.now() + 700
-  }
+  const tocIds = useMemo(() => (doc.toc || []).map((t) => t.id), [doc])
+  const { activeId, select: handleSelectToc } = useScrollSpy(tocIds, doc.slug)
 
   const index = sortedDocs.findIndex((d) => d.slug === doc.slug)
   const prev = index > 0 ? sortedDocs[index - 1] : null

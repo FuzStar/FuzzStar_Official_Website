@@ -1,7 +1,8 @@
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router'
 import { Stamp } from '@/components/ChartDecor'
+import { useDialogA11y } from '@/hooks/useDialogA11y'
 
 const STORAGE_KEY = 'fz-splash-seen'
 
@@ -38,26 +39,21 @@ export function SplashScreen() {
     window.history.replaceState(window.history.state, '', next)
   }, [forceReplay, location.pathname, location.hash])
 
+  const dialogRef = useRef<HTMLDivElement>(null)
+  useDialogA11y(open, dialogRef, close, { initialFocus: () => dialogRef.current })
+
   useEffect(() => {
     if (!open) return
-    const prevOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
     const timer = setTimeout(close, 2900)
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') close()
-    }
-    window.addEventListener('keydown', onKeyDown)
-    return () => {
-      clearTimeout(timer)
-      window.removeEventListener('keydown', onKeyDown)
-      document.body.style.overflow = prevOverflow
-    }
+    return () => clearTimeout(timer)
   }, [open, close])
 
   return (
     <AnimatePresence>
       {open && (
         <motion.div
+          ref={dialogRef}
+          tabIndex={-1}
           role="dialog"
           aria-modal="true"
           aria-label="欢迎进入暖绒星港"

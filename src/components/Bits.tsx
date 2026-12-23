@@ -3,6 +3,7 @@ import { Check, ChevronLeft, ChevronRight, Copy, Link2, X } from 'lucide-react'
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { createPortal } from 'react-dom'
 import { useNavigate } from 'react-router'
+import { useDialogA11y } from '@/hooks/useDialogA11y'
 
 export function CopyButton({ value, label }: { value: string; label?: string }) {
   const [copied, setCopied] = useState(false)
@@ -102,20 +103,20 @@ export function Prose({ html, className = '' }: { html: string; className?: stri
     return () => cleanups.forEach((fn) => fn())
   }, [html])
 
+  const dialogRef = useRef<HTMLDivElement>(null)
+  const closeBtnRef = useRef<HTMLButtonElement>(null)
+  useDialogA11y(lightboxOpen, dialogRef, () => setLightbox(null), {
+    initialFocus: () => closeBtnRef.current,
+  })
+
   useEffect(() => {
     if (!lightboxOpen) return
-    const prevOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setLightbox(null)
       if (e.key === 'ArrowLeft') setLightbox((cur) => cur && { ...cur, index: (cur.index - 1 + cur.images.length) % cur.images.length })
       if (e.key === 'ArrowRight') setLightbox((cur) => cur && { ...cur, index: (cur.index + 1) % cur.images.length })
     }
     window.addEventListener('keydown', onKey)
-    return () => {
-      window.removeEventListener('keydown', onKey)
-      document.body.style.overflow = prevOverflow
-    }
+    return () => window.removeEventListener('keydown', onKey)
   }, [lightboxOpen])
 
   if (!html) return null
@@ -161,7 +162,9 @@ export function Prose({ html, className = '' }: { html: string; className?: stri
           <AnimatePresence>
             {lightbox && current && (
               <motion.div
-                className="fixed inset-0 z-[120] flex flex-col items-center justify-center bg-black/90 p-4"
+                ref={dialogRef}
+                tabIndex={-1}
+                className="fixed inset-0 z-[120] flex flex-col items-center justify-center bg-black/90 p-4 outline-none"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0, transition: { duration: 0.18 } }}
@@ -177,6 +180,7 @@ export function Prose({ html, className = '' }: { html: string; className?: stri
                     </span>
                   )}
                   <button
+                    ref={closeBtnRef}
                     type="button"
                     onClick={() => setLightbox(null)}
                     aria-label="关闭大图"

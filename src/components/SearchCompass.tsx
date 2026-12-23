@@ -4,6 +4,28 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboa
 import { useNavigate } from 'react-router'
 import { mc, members, minecraftGuide, notices } from '@/content'
 import { cn } from '@/lib/utils'
+import { useDialogA11y } from '@/hooks/useDialogA11y'
+
+const RECENT_KEY = 'fz-compass-recent'
+
+function loadRecent(): SearchItem[] {
+  try {
+    const raw = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]')
+    if (!Array.isArray(raw)) return []
+    return raw.filter((x) => x && typeof x.to === 'string' && typeof x.title === 'string').slice(0, 5)
+  } catch {
+    return []
+  }
+}
+
+function pushRecent(item: SearchItem) {
+  try {
+    const next = [item, ...loadRecent().filter((r) => r.id !== item.id)].slice(0, 5)
+    localStorage.setItem(RECENT_KEY, JSON.stringify(next))
+  } catch {
+    // 隐私模式不可写时忽略
+  }
+}
 
 interface SearchItem {
   id: string
@@ -39,6 +61,7 @@ function getSearchIndex(): SearchItem[] {
     { id: 'm-docs', title: '文档中心', subtitle: '方块世界全部指南与说明书目录', category: 'MC', to: '/minecraft/docs', keywords: 'docs 文档 教程 指南' },
     { id: 'm-news', title: '星港动态（MC 新闻）', subtitle: '服务器更新日志与活动记录', category: 'MC', to: '/minecraft/news', keywords: 'mc news 动态 更新' },
     { id: 'm-guide', title: '指令教程', subtitle: '常用服务器指令与使用说明', category: 'MC', to: '/minecraft/guide', keywords: 'guide 指令 命令 教程' },
+    { id: 'm-changelog', title: '方块世界更新日志', subtitle: '版本迭代记录与升级提示', category: 'MC', to: '/minecraft/changelog', keywords: 'changelog 更新日志 版本 记录 日志 更新' },
     { id: 'm-rules', title: '服务器规则与处罚阶梯', subtitle: '红线行为、违规分级处理与申诉', category: 'MC', to: '/minecraft/rules', keywords: 'rules 规则 处罚 封禁 规矩' },
     { id: 'm-join', title: '如何加入服务器（连接地址与端口）', subtitle: 'Java 版 / 基岩版地址、端口、皮肤站登录说明', category: 'MC', to: '/minecraft/join', keywords: 'join 连接 地址 端口 ip 基岩 java 外置登录 littleskin 离线' },
     { id: 'm-bans', title: '封禁公示查询', subtitle: '在线查询玩家封禁状态与历史记录', category: 'MC', to: '/minecraft/bans', keywords: 'bans 封禁 查询 黑名单' },
@@ -117,7 +140,7 @@ function getSearchIndex(): SearchItem[] {
           title: entry.cmd,
           subtitle: `${group.title || section.title} · ${stripHtml(entry.desc)}`,
           category: '指令',
-          to: `/minecraft/guide#${section.id}`,
+          to: `/minecraft/guide?q=${encodeURIComponent(entry.cmd.split(' ')[0])}`,
           keywords: `${section.title} ${group.title} ${stripHtml(entry.desc)}`,
         })
       }
@@ -163,13 +186,23 @@ interface SearchCompassProps {
 export function SearchCompass({ open, onOpenChange }: SearchCompassProps) {
   const [query, setQuery] = useState('')
   const [activeIndex, setActiveIndex] = useState(0)
+  const [recent, setRecent] = useState<SearchItem[]>([])
   const inputRef = useRef<HTMLInputElement>(null)
+  const dialogRef = useRef<HTMLDivElement>(null)
   const listRef = useRef<HTMLDivElement>(null)
   const navigate = useNavigate()
   const reduced = useReducedMotion()
 
   const index = useMemo(() => getSearchIndex(), [])
+  const isEmptyQuery = !query.trim()
   const results = useMemo(() => searchItems(index, query), [index, query])
+  const defaultItems = useMemo(() => results.filter((r) => !recent.some((rec) => rec.id === r.id)), [results, recent])
+  const flatItems = useMemo(
+    () => (isEmptyQuery ? [...recent, ...defaultItems] : results),
+    [isEmptyQuery, recent, defaultItems, results],
+  )
+
+  useDialogA11y(open, dialogRef, () => onOpenChange(false), { initialFocus: () => inputRef.current })
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -186,15 +219,7 @@ export function SearchCompass({ open, onOpenChange }: SearchCompassProps) {
     if (!open) return
     setQuery('')
     setActiveIndex(0)
-    const prevActive = document.activeElement as HTMLElement | null
-    const prevOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    const timer = setTimeout(() => inputRef.current?.focus(), 30)
-    return () => {
-      clearTimeout(timer)
-      document.body.style.overflow = prevOverflow
-      prevActive?.focus?.()
-    }
+    setRecent(loadRecent())
   }, [open])
 
   useEffect(() => {
@@ -203,6 +228,7 @@ export function SearchCompass({ open, onOpenChange }: SearchCompassProps) {
 
   const go = (item?: SearchItem) => {
     if (!item) return
+    pushRecent(item)
     onOpenChange(false)
     navigate(item.to)
   }
@@ -210,16 +236,13 @@ export function SearchCompass({ open, onOpenChange }: SearchCompassProps) {
   const onInputKeyDown = (e: ReactKeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'ArrowDown') {
       e.preventDefault()
-      setActiveIndex((i) => (results.length ? (i + 1) % results.length : 0))
+      setActiveIndex((i) => (flatItems.length ? (i + 1) % flatItems.length : 0))
     } else if (e.key === 'ArrowUp') {
       e.preventDefault()
-      setActiveIndex((i) => (results.length ? (i - 1 + results.length) % results.length : 0))
+      setActiveIndex((i) => (flatItems.length ? (i - 1 + flatItems.length) % flatItems.length : 0))
     } else if (e.key === 'Enter') {
       e.preventDefault()
-      go(results[activeIndex])
-    } else if (e.key === 'Escape') {
-      e.preventDefault()
-      onOpenChange(false)
+      go(flatItems[activeIndex])
     }
   }
 
@@ -228,6 +251,33 @@ export function SearchCompass({ open, onOpenChange }: SearchCompassProps) {
     const active = listRef.current?.querySelector<HTMLElement>(`[data-index="${activeIndex}"]`)
     active?.scrollIntoView({ block: 'nearest' })
   }, [activeIndex, open])
+
+  const renderItem = (item: SearchItem, i: number) => (
+    <button
+      key={item.id}
+      type="button"
+      data-index={i}
+      role="option"
+      aria-selected={i === activeIndex}
+      onMouseEnter={() => setActiveIndex(i)}
+      onClick={() => go(item)}
+      className={cn(
+        'flex w-full items-start justify-between gap-4 px-3 py-3 text-left transition-colors',
+        i === activeIndex ? 'bg-wharf-800 text-amber-300' : 'text-salt-100',
+      )}
+    >
+      <div className="min-w-0">
+        <div className="flex flex-wrap items-baseline gap-2">
+          <span className="text-sm font-medium text-salt-50">{item.title}</span>
+          <span className="border border-wharf-600 px-1.5 py-0.5 text-[10px] leading-none text-amber-400">
+            {item.category}
+          </span>
+        </div>
+        {item.subtitle && <p className="mt-1 line-clamp-1 text-xs text-salt-500">{item.subtitle}</p>}
+      </div>
+      <ArrowUpRight className={cn('mt-1 size-4 shrink-0', i === activeIndex ? 'text-amber-300' : 'text-salt-500/40')} />
+    </button>
+  )
 
   return (
     <AnimatePresence>
@@ -242,6 +292,8 @@ export function SearchCompass({ open, onOpenChange }: SearchCompassProps) {
             onClick={() => onOpenChange(false)}
           />
           <motion.div
+            ref={dialogRef}
+            tabIndex={-1}
             role="dialog"
             aria-modal="true"
             aria-label="全站搜索"
@@ -271,41 +323,40 @@ export function SearchCompass({ open, onOpenChange }: SearchCompassProps) {
             </div>
 
             <div ref={listRef} className="min-h-0 flex-1 overflow-y-auto p-2.5" role="listbox" aria-label="搜索结果">
-              {results.length > 0 ? (
+              {flatItems.length > 0 ? (
                 <>
-                  <div className="px-3 py-2 font-num text-[11px] tracking-wider text-salt-500">
-                    {query.trim() ? `匹配 ${results.length} 条结果` : '常用航线'}
-                  </div>
-                  {results.map((item, i) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      data-index={i}
-                      role="option"
-                      aria-selected={i === activeIndex}
-                      onMouseEnter={() => setActiveIndex(i)}
-                      onClick={() => go(item)}
-                      className={cn(
-                        'flex w-full items-start justify-between gap-4 px-3 py-3 text-left transition-colors',
-                        i === activeIndex ? 'bg-wharf-800 text-amber-300' : 'text-salt-100',
-                      )}
-                    >
-                      <div className="min-w-0">
-                        <div className="flex flex-wrap items-baseline gap-2">
-                          <span className="text-sm font-medium text-salt-50">{item.title}</span>
-                          <span className="border border-wharf-600 px-1.5 py-0.5 text-[10px] leading-none text-amber-400">
-                            {item.category}
-                          </span>
-                        </div>
-                        {item.subtitle && (
-                          <p className="mt-1 line-clamp-1 text-xs text-salt-500">{item.subtitle}</p>
-                        )}
+                  {isEmptyQuery && recent.length > 0 && (
+                    <>
+                      <div className="flex items-center justify-between px-3 pt-1 pb-1 font-num text-[11px] tracking-wider text-salt-500">
+                        <span>最近访问</span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            try {
+                              localStorage.removeItem(RECENT_KEY)
+                            } catch {
+                              // 忽略不可写异常
+                            }
+                            setRecent([])
+                            setActiveIndex(0)
+                          }}
+                          className="text-salt-500 transition-colors hover:text-amber-300"
+                        >
+                          清空记录
+                        </button>
                       </div>
-                      <ArrowUpRight
-                        className={cn('mt-1 size-4 shrink-0', i === activeIndex ? 'text-amber-300' : 'text-salt-500/40')}
-                      />
-                    </button>
-                  ))}
+                      {recent.map((item, i) => renderItem(item, i))}
+                      <div className="px-3 pt-3 pb-1 font-num text-[11px] tracking-wider text-salt-500">常用航线</div>
+                    </>
+                  )}
+                  {!isEmptyQuery && (
+                    <div className="px-3 py-2 font-num text-[11px] tracking-wider text-salt-500">
+                      匹配 {results.length} 条结果
+                    </div>
+                  )}
+                  {(isEmptyQuery ? defaultItems : results).map((item, i) =>
+                    renderItem(item, i + (isEmptyQuery ? recent.length : 0)),
+                  )}
                 </>
               ) : (
                 <div className="flex flex-col items-center py-12 text-center">

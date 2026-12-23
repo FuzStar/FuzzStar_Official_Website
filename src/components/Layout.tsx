@@ -8,6 +8,7 @@ import { cn } from '@/lib/utils'
 import { ScrollProgress } from '@/components/magicui/scroll-progress'
 import { SearchCompass } from '@/components/SearchCompass'
 import { SplashScreen } from '@/components/SplashScreen'
+import { BackToTop } from '@/components/BackToTop'
 import { siteNav } from '@/nav'
 
 const HarborScene = lazy(() => import('@/scene/HarborScene').then((m) => ({ default: m.HarborScene })))
@@ -139,7 +140,7 @@ export function Layout() {
       <header className="sticky top-0 z-40 border-b border-wharf-600 bg-wharf-950">
         <div className="wharf-wide flex h-16 items-center gap-4">
           <Link to="/" className="flex items-center gap-2.5" aria-label="回到首页">
-            <img src="/brand/mark.png" alt="" className="size-8" />
+            <img src="/brand/mark-64.webp" alt="" width={32} height={32} className="size-8" />
             <span className="sign-title text-xl tracking-tight">{site.org.name}</span>
             <span className="hidden border-l border-wharf-500 pl-2.5 font-num text-xs text-salt-500 sm:inline">
               {site.org.nameZh}
@@ -261,6 +262,7 @@ export function Layout() {
       </footer>
 
       <SearchCompass open={searchOpen} onOpenChange={setSearchOpen} />
+      <BackToTop />
 
       {(toast || yearToast) && (
         <div

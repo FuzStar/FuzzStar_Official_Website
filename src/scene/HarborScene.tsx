@@ -489,7 +489,7 @@ function HarborFallback({ mode }: { mode: Mode }) {
   )
 }
 
-export function HarborScene({ mode = 'full' }: { mode?: Mode }) {
+export function HarborScene({ mode = 'full', externalHovered = null }: { mode?: Mode; externalHovered?: string | null }) {
   const navigate = useNavigate()
   const reduced = useReducedMotion()
   const narrow = useMediaQuery('(max-width: 767px)')
@@ -570,7 +570,7 @@ export function HarborScene({ mode = 'full' }: { mode?: Mode }) {
             <Buoy
               key={berth.code}
               berth={berth}
-              hovered={hovered === berth.code}
+              hovered={hovered === berth.code || externalHovered === berth.code}
               reduced={reduced}
               onHover={setHovered}
               onClick={navigate}

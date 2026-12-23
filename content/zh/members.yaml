@@ -101,3 +101,12 @@
       url: https://www.tiktok.com/@furrynaling?_r=1&_t=ZS-99IGUBrAw8S
     - label: GitHub
       url: https://github.com/furrynaling-alt
+
+- slug: yunna
+  name: 云钠
+  avatar: "" # 使用 QQ 头像 API
+  role: 社区成员
+  bio: 一只小球藻猫
+  qq: "513343937"
+  email: cloud_lithium@163.com
+  links: []

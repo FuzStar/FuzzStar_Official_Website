@@ -3,6 +3,7 @@ import { NavLink } from 'react-router'
 const items = [
   { to: '/minecraft', label: '世界', end: true },
   { to: '/minecraft/news', label: '动态' },
+  { to: '/minecraft/changelog', label: '更新日志' },
   { to: '/minecraft/docs', label: '文档' },
   { to: '/minecraft/guide', label: '指令' },
   { to: '/minecraft/join', label: '加入' },

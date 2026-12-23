@@ -46,6 +46,7 @@ function buildRouteMetas() {
     { path: '/minecraft/docs', title: `文档中心 · ${mcName}`, description: '从客户端准备到各服玩法机制，方块世界的官方说明书都在这里。', image: '/og/minecraft.png' },
     { path: '/minecraft/news', title: `星港动态 · ${mcName}`, description: `${mcName}的版本更新、维护通知与活动记录。`, image: '/og/minecraft.png' },
     { path: '/minecraft/guide', title: `指令教程 · ${mcName}`, description: '领地、商店、传送、技能等常用指令速查与教程。', image: '/og/minecraft.png' },
+    { path: '/minecraft/changelog', title: `更新日志 · ${mcName}`, description: '方块世界版本迭代、玩法更新与升级提示记录。', image: '/og/minecraft.png' },
     { path: '/minecraft/rules', title: `服务器规则 · ${mcName}`, description: '入服前请读一遍：三条红线、分级处罚与举报处理规则。', image: '/og/minecraft.png' },
     { path: '/minecraft/join', title: `加入说明 · ${mcName}`, description: 'Java 版与基岩版连接地址、正版与外置登录方式说明。', image: '/og/minecraft.png' },
     { path: '/minecraft/bans', title: `封禁公示 · ${mcName}`, description: '当前生效与历史封禁记录公开查询。', image: '/og/minecraft.png' },

@@ -1,8 +1,13 @@
+import { useMemo } from 'react'
 import { about } from '@/content'
 import { BerthHero } from '@/components/BerthHero'
 import { Prose } from '@/components/Bits'
+import { useScrollSpy } from '@/hooks/useScrollSpy'
 
 export function About() {
+  const ids = useMemo(() => about.sections.map((_, i) => `section-${i}`), [])
+  const { activeId, select } = useScrollSpy(ids)
+
   return (
     <div className="wharf-wide">
       <BerthHero code="01" label="关于" title="关于我们" subtitle={about.lead} />
@@ -16,7 +21,15 @@ export function About() {
                   <li key={section.title}>
                     <a
                       href={`#section-${i}`}
-                      className="group flex items-baseline gap-3 text-sm text-salt-300 transition-colors hover:text-amber-300"
+                      aria-current={activeId === `section-${i}` ? 'location' : undefined}
+                      onClick={(e) => {
+                        e.preventDefault()
+                        select(`section-${i}`)
+                        document.getElementById(`section-${i}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                      }}
+                      className={`group flex items-baseline gap-3 text-sm transition-colors hover:text-amber-300 ${
+                        activeId === `section-${i}` ? 'font-medium text-amber-300' : 'text-salt-300'
+                      }`}
                     >
                       <span className="font-mono text-xs text-amber-600 tabular-nums">{String(i + 1).padStart(2, '0')}</span>
                       {section.title}

@@ -326,7 +326,7 @@ const routes = [
   '/', '/about', '/members', '/news', '/minecraft', '/friends', '/join',
   ...notices.map((n) => `/news/${n.slug}`),
   ...members.map((m) => `/members/${m.slug}`),
-  '/minecraft/docs', '/minecraft/news', '/minecraft/guide', '/minecraft/rules', '/minecraft/join', '/minecraft/bans',
+  '/minecraft/docs', '/minecraft/news', '/minecraft/guide', '/minecraft/changelog', '/minecraft/rules', '/minecraft/join', '/minecraft/bans',
   ...mcDocs.map((d) => `/minecraft/docs/${d.slug}`),
   ...mcNews.map((n) => `/minecraft/news/${n.slug}`),
 ]

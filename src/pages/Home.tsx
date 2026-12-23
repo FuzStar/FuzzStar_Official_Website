@@ -1,8 +1,9 @@
 import { buttonVariants } from '@heroui/styles'
 import { ArrowRight, ArrowUpRight, ChevronDown } from 'lucide-react'
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import { Link } from 'react-router'
 import { ChartScale, TideGauge } from '@/components/ChartDecor'
+import { ServerShowcase } from '@/components/ServerShowcase'
 import { BlurFade } from '@/components/magicui/blur-fade'
 import { NumberTicker } from '@/components/magicui/number-ticker'
 import { Reveal, TideLine } from '@/components/Reveal'
@@ -18,12 +19,14 @@ const stats = [
 ]
 
 export function Home() {
+  const [activeBerth, setActiveBerth] = useState<string | null>(null)
+
   return (
     <>
       <section className="relative isolate overflow-hidden bg-wharf-900">
         <div className="chart-grid pointer-events-none absolute inset-0 opacity-70" aria-hidden="true" />
         <Suspense fallback={null}>
-          <HarborScene mode="full" />
+          <HarborScene mode="full" externalHovered={activeBerth} />
         </Suspense>
         <div className="wharf-wide relative flex min-h-[92vh] flex-col justify-between pt-16">
           <div className="max-w-4xl">
@@ -47,6 +50,29 @@ export function Home() {
             </div>
             <BlurFade blur="0px" offset={8} duration={0.4} delay={0.4}>
               <p className="mt-6 max-w-lg text-base leading-relaxed text-salt-300">{site.org.intro}</p>
+            </BlurFade>
+            <BlurFade blur="0px" offset={8} duration={0.4} delay={0.5}>
+              <div className="mt-9 flex max-w-2xl flex-wrap items-center gap-2">
+                <span className="mr-1.5 font-num text-[11px] tracking-widest text-salt-500">泊位签</span>
+                {siteNav.slice(1).map((item) => (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    onMouseEnter={() => setActiveBerth(item.code)}
+                    onMouseLeave={() => setActiveBerth(null)}
+                    onFocus={() => setActiveBerth(item.code)}
+                    onBlur={() => setActiveBerth(null)}
+                    className={`border px-2.5 py-1 text-xs backdrop-blur-sm transition-all duration-150 ${
+                      activeBerth === item.code
+                        ? 'border-amber-400 bg-amber-500/15 text-amber-200'
+                        : 'border-wharf-600/90 bg-wharf-950/65 text-salt-300 hover:border-amber-500/50 hover:text-amber-300'
+                    }`}
+                  >
+                    <span className="mr-1.5 font-num text-[10px] text-amber-400/80">{item.code}</span>
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
             </BlurFade>
           </div>
 
@@ -123,6 +149,29 @@ export function Home() {
       </section>
 
       <section className="relative bg-wharf-950 py-20">
+        <div className="wharf-wide">
+          <Reveal>
+            <div className="flex flex-wrap items-end justify-between gap-6">
+              <div>
+                <div className="sign-kicker">MINECRAFT HARBOR</div>
+                <h2 className="sign-title mt-3 text-3xl">方块世界 · 三个泊位</h2>
+                <p className="mt-3 max-w-xl text-sm leading-relaxed text-salt-500">
+                  生存安家、幻形冒险、兽化剧情——选一个泊位靠岸，灯亮着就是海上有人回应。
+                </p>
+              </div>
+              <Link to="/minecraft" className="inline-flex items-center gap-1 text-sm text-amber-300 hover:text-amber-400">
+                进入方块世界子站
+                <ArrowUpRight className="size-4" />
+              </Link>
+            </div>
+          </Reveal>
+          <div className="mt-10">
+            <ServerShowcase />
+          </div>
+        </div>
+      </section>
+
+      <section className="relative bg-wharf-900 py-20">
         <div className="wharf-wide">
           <Reveal>
             <div className="sign-kicker">TIDE GAUGE</div>
