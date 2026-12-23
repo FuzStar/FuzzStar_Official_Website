@@ -1,0 +1,174 @@
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { useCallback, useEffect, useState } from 'react'
+import { useLocation } from 'react-router'
+import { Stamp } from '@/components/ChartDecor'
+
+const STORAGE_KEY = 'fz-splash-seen'
+
+function shouldPlayInitial(forceReplay: boolean) {
+  try {
+    if (forceReplay) return true
+    return sessionStorage.getItem(STORAGE_KEY) !== '1'
+  } catch {
+    return true
+  }
+}
+
+export function SplashScreen() {
+  const reducedMotion = useReducedMotion()
+  const location = useLocation()
+  const [forceReplay] = useState(() => new URLSearchParams(window.location.search).get('splash') === '1')
+  const [open, setOpen] = useState(() => shouldPlayInitial(forceReplay) && !reducedMotion)
+
+  const close = useCallback(() => {
+    setOpen(false)
+    try {
+      sessionStorage.setItem(STORAGE_KEY, '1')
+    } catch {
+      // 隐私模式下 sessionStorage 不可写时静默跳过
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!forceReplay) return
+    const params = new URLSearchParams(window.location.search)
+    params.delete('splash')
+    const query = params.toString()
+    const next = `${location.pathname}${query ? `?${query}` : ''}${location.hash}`
+    window.history.replaceState(window.history.state, '', next)
+  }, [forceReplay, location.pathname, location.hash])
+
+  useEffect(() => {
+    if (!open) return
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const timer = setTimeout(close, 2900)
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') close()
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      clearTimeout(timer)
+      window.removeEventListener('keydown', onKeyDown)
+      document.body.style.overflow = prevOverflow
+    }
+  }, [open, close])
+
+  return (
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          role="dialog"
+          aria-modal="true"
+          aria-label="欢迎进入暖绒星港"
+          onClick={close}
+          className="fixed inset-0 z-[100] flex cursor-pointer items-center justify-center overflow-hidden bg-[#120e0b] select-none"
+          initial={{ opacity: 1 }}
+          exit={{ opacity: 0, scale: 1.03, transition: { duration: 0.48, ease: [0.22, 1, 0.36, 1] } }}
+        >
+          <div
+            className="pointer-events-none absolute inset-0 opacity-45"
+            style={{
+              backgroundImage:
+                'linear-gradient(to right, rgba(223,154,92,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(223,154,92,0.06) 1px, transparent 1px)',
+              backgroundSize: '56px 56px',
+            }}
+          />
+
+          <motion.div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-20"
+            initial={{ rotate: -25, scale: 0.92 }}
+            animate={{ rotate: 20, scale: 1 }}
+            transition={{ duration: 3.4, ease: 'easeOut' }}
+          >
+            <svg width="560" height="560" viewBox="0 0 200 200" fill="none" stroke="#df9a5c" strokeWidth="0.45">
+              <circle cx="100" cy="100" r="94" />
+              <circle cx="100" cy="100" r="78" strokeDasharray="1 4" />
+              <circle cx="100" cy="100" r="46" />
+              <path d="M100 0v200M0 100h200M29 29l142 142M171 29L29 171" strokeOpacity="0.5" />
+              <path d="M100 24 112 88 176 100 112 112 100 176 88 112 24 100 88 88Z" fill="rgba(223,154,92,0.08)" />
+            </svg>
+          </motion.div>
+
+          <motion.div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-[-40%] left-0 h-[180%] w-[55vw] bg-gradient-to-r from-transparent via-amber-400/10 to-amber-200/20 blur-2xl"
+            initial={{ x: '-70vw', rotate: 18, opacity: 0 }}
+            animate={{ x: '115vw', opacity: [0, 1, 1, 0] }}
+            transition={{ duration: 2.3, ease: 'easeInOut', times: [0, 0.2, 0.8, 1] }}
+          />
+
+          <div className="pointer-events-none absolute top-5 right-6 font-num text-[11px] tracking-widest text-salt-500">
+            SKIP / ESC
+          </div>
+
+          <motion.div
+            className="ticket relative w-[86vw] max-w-md px-7 py-8 shadow-2xl shadow-black/60 sm:px-10 sm:py-10"
+            initial={{ opacity: 0, y: 22 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <div className="flex items-center justify-between border-b border-dashed border-wharf-500 pb-3 font-num text-[10px] tracking-widest text-salt-500">
+              <span>HARBOR ENTRY PASS</span>
+              <span className="text-amber-400">BERTH 00</span>
+            </div>
+
+            <div className="mt-8 mb-3 font-num text-xs tracking-[0.28em] text-amber-400">FUZZSTAR · 暖绒星港</div>
+            <h2 className="sign-title flex text-5xl tracking-[0.06em] sm:text-6xl" aria-label="夜港迎客">
+              {['夜', '港', '迎', '客'].map((char, i) => (
+                <motion.span
+                  key={char}
+                  className="inline-block"
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.22 + i * 0.1, duration: 0.45, ease: 'easeOut' }}
+                >
+                  {char}
+                </motion.span>
+              ))}
+            </h2>
+            <motion.p
+              className="mt-5 text-sm leading-relaxed text-salt-300"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.7, duration: 0.5 }}
+            >
+              灯已点亮，船已靠岸。欢迎回到星绒社区。
+            </motion.p>
+
+            <div className="mt-9 flex items-center gap-3">
+              <div className="h-px flex-1 overflow-hidden bg-wharf-600">
+                <motion.div
+                  className="h-full bg-amber-400"
+                  initial={{ width: '0%' }}
+                  animate={{ width: '100%' }}
+                  transition={{ duration: 2.5, ease: 'easeInOut' }}
+                />
+              </div>
+              <span className="font-num text-[10px] tracking-widest text-salt-500">READY TO LAND</span>
+            </div>
+
+            <motion.div
+              className="pointer-events-none absolute -right-4 -bottom-5 rotate-[-12deg] sm:-right-7"
+              initial={{ scale: 2.1, opacity: 0, rotate: -28 }}
+              animate={{ scale: 1, opacity: 1, rotate: -12 }}
+              transition={{ delay: 1.0, type: 'spring', stiffness: 380, damping: 19 }}
+            >
+              <Stamp lines={['FUZZSTAR', 'CLEARED', '入港许可']} />
+            </motion.div>
+          </motion.div>
+
+          <motion.p
+            className="pointer-events-none absolute bottom-7 text-xs text-salt-500"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.9 }}
+          >
+            点击任意处或按 ESC 立即登岸
+          </motion.p>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  )
+}

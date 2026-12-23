@@ -7,6 +7,7 @@ import { eggs, site } from '@/content'
 import { cn } from '@/lib/utils'
 import { ScrollProgress } from '@/components/magicui/scroll-progress'
 import { SearchCompass } from '@/components/SearchCompass'
+import { SplashScreen } from '@/components/SplashScreen'
 import { siteNav } from '@/nav'
 
 const HarborScene = lazy(() => import('@/scene/HarborScene').then((m) => ({ default: m.HarborScene })))
@@ -104,6 +105,7 @@ export function Layout() {
 
   return (
     <div className="relative min-h-screen bg-wharf-900">
+      <SplashScreen />
       <ScrollProgress />
       {!isHome && (
         <div className="pointer-events-none fixed inset-0 z-0">
