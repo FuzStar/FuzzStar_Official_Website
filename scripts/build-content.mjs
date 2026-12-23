@@ -335,7 +335,7 @@ writeFileSync(outFile, JSON.stringify(data, null, 2) + '\n', 'utf8')
 
 const siteUrl = (site.url || 'https://fuzstar.org').replace(/\/$/, '')
 const routes = [
-  '/', '/about', '/members', '/news', '/minecraft', '/friends', '/join', '/charter', '/terms', '/new-year', '/spring-festival',
+  '/', '/about', '/members', '/news', '/minecraft', '/friends', '/join', '/charter', '/terms', '/new-year', '/spring-festival', '/changjinhu',
   ...notices.map((n) => `/news/${n.slug}`),
   ...members.map((m) => `/members/${m.slug}`),
   '/minecraft/docs', '/minecraft/news', '/minecraft/guide', '/minecraft/changelog', '/minecraft/rules', '/minecraft/join', '/minecraft/bans',

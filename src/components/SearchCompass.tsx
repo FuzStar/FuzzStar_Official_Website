@@ -62,6 +62,7 @@ function getSearchIndex(): SearchItem[] {
     { id: 'm-news', title: '星港动态（MC 新闻）', subtitle: '服务器更新日志与活动记录', category: 'MC', to: '/minecraft/news', keywords: 'mc news 动态 更新' },
     { id: 'p-newyear', title: '2027 跨年倒计时', subtitle: '夜港跨年船票，精确到北京时间的实时倒计时', category: '跨年', to: '/new-year', keywords: '跨年 新年 倒计时 2027 元旦 守岁 countdown new year' },
     { id: 'p-spring-festival', title: '2027 春节倒计时', subtitle: '丁未羊年正月初一守岁倒计时（2 月 6 日零点，除夕 2 月 5 日）', category: '跨年', to: '/spring-festival', keywords: '春节 过年 农历新年 除夕 守岁 羊年 丁未 倒计时 spring festival lunar new year chunjie' },
+    { id: 'p-changjinhu', title: '长津湖战役胜利76周年纪念日', subtitle: '纪念 1950 年 12 月 24 日长津湖战役胜利，致敬最可爱的人', category: '纪念', to: '/changjinhu', keywords: '长津湖 抗美援朝 志愿军 纪念日 冰雕连 杨根思 12月24日 changjin memorial' },
     { id: 'p-charter', title: '组织章程（草案公示）', subtitle: '成员身份、部门职责、议事表决、行为边界与申诉规则', category: '章程', to: '/charter', keywords: '章程 宪章 规则 制度 议事 投票 charter' },
     { id: 'p-terms', title: '社区公约', subtitle: '相处方式、内容边界、隐私与版权约定', category: '公约', to: '/terms', keywords: '公约 条款 社区规范 隐私 版权 terms rules' },
     { id: 'm-guide', title: '指令教程', subtitle: '常用服务器指令与使用说明', category: 'MC', to: '/minecraft/guide', keywords: 'guide 指令 命令 教程' },

@@ -1,5 +1,5 @@
 import { buttonVariants } from '@heroui/styles'
-import { ArrowRight, ArrowUpRight, ChevronDown, Sparkles } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, ChevronDown, Flame, Sparkles } from 'lucide-react'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { ChartScale, TideGauge } from '@/components/ChartDecor'
@@ -85,6 +85,44 @@ function NewYearBanner() {
           <span className="font-num text-sm text-amber-300">{isSpring ? '元旦跨年记录 →' : '春节倒计时（2月6日）→'}</span>
         </Link>
       </div>
+    </section>
+  )
+}
+
+function MemorialBanner() {
+  const getBeijingDate = () => {
+    const t = Date.now()
+    return new Date(t + (8 * 3600 + new Date(t).getTimezoneOffset() * 60) * 1000)
+  }
+  const [ymd, setYmd] = useState(() => {
+    const d = getBeijingDate()
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+  })
+  useEffect(() => {
+    if (ymd !== '2026-12-24') return
+    const timer = setInterval(() => {
+      const d = getBeijingDate()
+      setYmd(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`)
+    }, 60000)
+    return () => clearInterval(timer)
+  }, [ymd])
+  if (ymd !== '2026-12-24') return null
+
+  return (
+    <section className="wharf-wide relative bg-wharf-900 pt-10">
+      <Link
+        to="/changjinhu"
+        className="group flex flex-wrap items-center justify-between gap-4 border border-slate-600/60 bg-[#101622] px-6 py-4 transition-colors hover:border-slate-400/60"
+      >
+        <div className="flex items-center gap-3 text-slate-200">
+          <Flame className="size-4 text-amber-200/80" />
+          <span className="text-sm tracking-wide sm:text-base">今天是长津湖战役胜利76周年纪念日</span>
+        </div>
+        <span className="inline-flex items-center gap-1 text-xs text-slate-400 transition-colors group-hover:text-slate-200">
+          进入纪念专页
+          <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
+        </span>
+      </Link>
     </section>
   )
 }
@@ -196,6 +234,7 @@ export function Home() {
         <TideLine />
       </div>
 
+      <MemorialBanner />
       <NewYearBanner />
 
       <section className="wharf-wide relative bg-wharf-900 py-20">
