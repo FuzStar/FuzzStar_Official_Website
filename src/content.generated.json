@@ -421,6 +421,52 @@
       "tags": [],
       "detail": "",
       "projects": []
+    },
+    {
+      "slug": "bennaluoke",
+      "name": "本纳洛克",
+      "avatar": "https://q1.qlogo.cn/g?b=qq&nk=3834382448&s=140",
+      "role": "技术部",
+      "bio": "啥都会...吧...",
+      "qq": "3834382448",
+      "email": "bennerrock0411@gmail.com",
+      "links": [
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/@BennerRock",
+          "value": "",
+          "icon": ""
+        },
+        {
+          "label": "X (@bennerrock26)",
+          "url": "https://x.com/bennerrock26",
+          "value": "",
+          "icon": ""
+        },
+        {
+          "label": "B站",
+          "url": "https://space.bilibili.com/3546753229916739",
+          "value": "",
+          "icon": ""
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/BennerRock",
+          "value": "",
+          "icon": ""
+        },
+        {
+          "label": "备用邮箱（QQ 邮箱）",
+          "url": "mailto:3834382448@qq.com",
+          "value": "",
+          "icon": ""
+        }
+      ],
+      "motto": "",
+      "joined": "",
+      "tags": [],
+      "detail": "",
+      "projects": []
     }
   ],
   "friends": [

@@ -110,3 +110,22 @@
   qq: "513343937"
   email: cloud_lithium@163.com
   links: []
+
+- slug: bennaluoke
+  name: 本纳洛克
+  avatar: "" # 使用 QQ 头像 API
+  role: 技术部
+  bio: 啥都会...吧...
+  qq: "3834382448"
+  email: bennerrock0411@gmail.com
+  links:
+    - label: YouTube
+      url: https://www.youtube.com/@BennerRock
+    - label: X (@bennerrock26)
+      url: https://x.com/bennerrock26
+    - label: B站
+      url: https://space.bilibili.com/3546753229916739
+    - label: GitHub
+      url: https://github.com/BennerRock
+    - label: 备用邮箱（QQ 邮箱）
+      url: mailto:3834382448@qq.com
