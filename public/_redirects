@@ -1,0 +1,3 @@
+# Cloudflare Pages 自带「静态文件优先、未命中回退 index.html」的路由机制。
+# 各路由的分享卡片 HTML 壳由 scripts/prerender-meta.mjs 生成在 dist/<路由>/index.html，
+# 不要再写 /* /index.html 200 重写，否则未知路径与预生成页面的行为会被一刀切。

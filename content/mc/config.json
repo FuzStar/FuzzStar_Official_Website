@@ -1,0 +1,36 @@
+{
+  "name": "暖绒星港",
+  "nameEn": "FuzStar Harbor",
+  "slogan": "愿你在星港，遇见同好，也遇见自己",
+  "eyebrow": "FuzzStar 旗下 · 兽圈社区 Minecraft 服务器",
+  "intro": "三个风格不同的世界，一群毛茸茸的伙伴。无白名单，进服即玩；Java 版与基岩版互通，随时等你上线。",
+  "seo": {
+    "url": "https://mc.fuzstar.net",
+    "description": "暖绒星港：面向国内兽圈的 Minecraft 社区服务器。生存服、幻形者诅咒、兽化实验室三个世界，Java / 基岩版互通，无白名单直接进入。",
+    "keywords": "暖绒星港,FuzzStar,兽圈,Minecraft服务器,生存服,幻形者诅咒,兽化实验室"
+  },
+  "qq": {
+    "group": "120371716",
+    "joinUrl": "https://qm.qq.com/q/bbhpq1IXu",
+    "note": "QQ 群可加可不加，但强烈建议加上：更新公告、活动通知、踩坑求助都在群里。"
+  },
+  "blueMapUrl": "https://maps.0xnm.cn/",
+  "status": {
+    "enabled": true,
+    "apiBase": "https://sp.fuzstar.net/api/stats",
+    "queries": {
+      "survival": { "host": "play.fuzstar.net", "port": 40025, "type": "java" },
+      "ssc": { "host": "ssc.fuzstar.net", "port": 40025, "type": "java" },
+      "changed": { "host": "changed.fuzstar.net", "port": 40025, "type": "java" }
+    }
+  },
+  "afdian": {
+    "url": "https://ifdian.net/a/nocturnemax"
+  },
+  "banApi": {
+    "base": "https://banapi.fuzstar.net"
+  },
+  "footer": {
+    "disclaimer": "本站为社区服务器官网，与 Mojang Studios 及 Microsoft 无官方关联。"
+  }
+}

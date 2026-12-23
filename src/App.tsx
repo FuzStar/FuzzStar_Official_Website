@@ -1,0 +1,154 @@
+import { useEffect } from 'react'
+import { Link, Navigate, Route, Routes, useLocation } from 'react-router'
+import { Layout } from '@/components/Layout'
+import { About } from '@/pages/About'
+import { Friends } from '@/pages/Friends'
+import { Home } from '@/pages/Home'
+import { Join } from '@/pages/Join'
+import { Members } from '@/pages/Members'
+import { MemberDetail } from '@/pages/MemberDetail'
+import { News, NewsDetail } from '@/pages/News'
+import { McBans } from '@/pages/mc/McBans'
+import { McDocs, McDocDetail } from '@/pages/mc/McDocs'
+import { McGuide } from '@/pages/mc/McGuide'
+import { McHome } from '@/pages/mc/McHome'
+import { McJoin } from '@/pages/mc/McJoin'
+import { McLayout } from '@/pages/mc/McLayout'
+import { McNews, McNewsDetail } from '@/pages/mc/McNews'
+import { McRules } from '@/pages/mc/McRules'
+import { about, members, mc, notices, site } from '@/content'
+
+const DEFAULT_DESC = `${site.org.nameZh}（${site.org.name}）是一个非官方的福瑞同好组织，把散在各处的同好聚到一处。`
+
+function resolvePageMeta(rawPathname: string) {
+  const pathname = rawPathname.length > 1 ? rawPathname.replace(/\/+$/, '') : '/'
+  const staticMeta: Record<string, { title: string; description: string; image: string }> = {
+    '/': { title: `${site.org.nameZh} ${site.org.name}`, description: site.org.intro || DEFAULT_DESC, image: '/og-image.png' },
+    '/about': { title: `关于我们 · ${site.org.nameZh}`, description: about.lead || DEFAULT_DESC, image: '/og/about.png' },
+    '/members': { title: `工作人员 · ${site.org.nameZh}`, description: '社区靠这些人出力维持。来看看星绒社区的船员名册。', image: '/og/members.png' },
+    '/news': { title: `新闻与公告 · ${site.org.nameZh}`, description: '社区动态、活动安排和招募消息，都记在这里。', image: '/og/news.png' },
+    '/friends': { title: `友链与合作 · ${site.org.nameZh}`, description: site.collaborationLead || '友好社区与合作伙伴。', image: '/og/friends.png' },
+    '/join': { title: `加入我们 · ${site.org.nameZh}`, description: site.joinLead || DEFAULT_DESC, image: '/og/join.png' },
+    '/minecraft': { title: `${mc.config.name} · ${site.org.nameZh}`, description: mc.config.seo?.description || mc.config.intro, image: '/og/minecraft.png' },
+    '/minecraft/docs': { title: `文档中心 · ${mc.config.name}`, description: '从客户端准备到各服玩法机制，方块世界的官方说明书都在这里。', image: '/og/minecraft.png' },
+    '/minecraft/news': { title: `星港动态 · ${mc.config.name}`, description: `${mc.config.name}的版本更新、维护通知与活动记录。`, image: '/og/minecraft.png' },
+    '/minecraft/guide': { title: `指令教程 · ${mc.config.name}`, description: '领地、商店、传送、技能等常用指令速查与教程。', image: '/og/minecraft.png' },
+    '/minecraft/rules': { title: `服务器规则 · ${mc.config.name}`, description: '入服前请读一遍：三条红线、分级处罚与举报处理规则。', image: '/og/minecraft.png' },
+    '/minecraft/join': { title: `加入说明 · ${mc.config.name}`, description: 'Java 版与基岩版连接地址、正版与外置登录方式说明。', image: '/og/minecraft.png' },
+    '/minecraft/bans': { title: `封禁公示 · ${mc.config.name}`, description: '当前生效与历史封禁记录公开查询。', image: '/og/minecraft.png' },
+  }
+
+  if (staticMeta[pathname]) return { ...staticMeta[pathname], noindex: false }
+
+  if (pathname.startsWith('/minecraft/docs/')) {
+    const doc = mc.docs.find((d) => `/minecraft/docs/${d.slug}` === pathname)
+    if (doc) return { title: `${doc.title} · ${mc.config.name}`, description: doc.description || mc.config.intro, image: '/og/minecraft.png', noindex: false }
+  }
+  if (pathname.startsWith('/minecraft/news/')) {
+    const item = mc.news.find((n) => `/minecraft/news/${n.slug}` === pathname)
+    if (item) return { title: `${item.title} · 星港动态`, description: item.description || mc.config.intro, image: '/og/minecraft.png', noindex: false }
+  }
+  if (pathname.startsWith('/news/')) {
+    const notice = notices.find((n) => `/news/${n.slug}` === pathname)
+    if (notice) return { title: `${notice.title} · ${site.org.nameZh}`, description: notice.summary || DEFAULT_DESC, image: '/og/news.png', noindex: false }
+  }
+  if (pathname.startsWith('/members/')) {
+    const member = members.find((m) => `/members/${m.slug}` === pathname)
+    if (member) {
+      return { title: `${member.name} · 船员档案 - ${site.org.nameZh}`, description: member.bio || member.motto || DEFAULT_DESC, image: '/og/members.png', noindex: false }
+    }
+  }
+  return { title: `404 · 泊位未登记 - ${site.org.nameZh}`, description: DEFAULT_DESC, image: '/og-image.png', noindex: true }
+}
+
+function setMetaTag(selector: string, attr: 'name' | 'property', key: string, content: string) {
+  let el = document.head.querySelector<HTMLMetaElement>(selector)
+  if (!el) {
+    el = document.createElement('meta')
+    el.setAttribute(attr, key)
+    document.head.appendChild(el)
+  }
+  el.setAttribute('content', content)
+}
+
+function DocumentMeta() {
+  const location = useLocation()
+  useEffect(() => {
+    const meta = resolvePageMeta(location.pathname)
+    const origin = (site.url || window.location.origin).replace(/\/$/, '')
+    document.title = meta.title
+    setMetaTag('meta[name="description"]', 'name', 'description', meta.description)
+    setMetaTag('meta[property="og:title"]', 'property', 'og:title', meta.title)
+    setMetaTag('meta[property="og:description"]', 'property', 'og:description', meta.description)
+    const cleanPath = location.pathname.length > 1 ? location.pathname.replace(/\/+$/, '') : '/'
+    setMetaTag('meta[property="og:url"]', 'property', 'og:url', `${origin}${cleanPath}`)
+    let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')
+    if (!canonical) {
+      canonical = document.createElement('link')
+      canonical.rel = 'canonical'
+      document.head.appendChild(canonical)
+    }
+    canonical.href = `${origin}${cleanPath}`
+    setMetaTag('meta[property="og:image"]', 'property', 'og:image', meta.image.startsWith('http') ? meta.image : `${origin}${meta.image}`)
+    if (meta.noindex) setMetaTag('meta[name="robots"]', 'name', 'robots', 'noindex, nofollow')
+    else document.head.querySelector('meta[name="robots"]')?.remove()
+  }, [location.pathname])
+
+  useEffect(() => {
+    if (!location.hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+      return
+    }
+    const id = decodeURIComponent(location.hash.slice(1))
+    const timer = setTimeout(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }, 80)
+    return () => clearTimeout(timer)
+  }, [location.pathname, location.hash])
+  return null
+}
+
+function NotFound() {
+  return (
+    <div className="wharf-wide py-24 text-center">
+      <div className="sign-kicker">泊位未登记</div>
+      <h1 className="sign-title mt-4 text-3xl">这一页走丢了</h1>
+      <Link to="/" className="mt-6 inline-block text-sm text-amber-300 hover:text-amber-400">
+        回到首页
+      </Link>
+    </div>
+  )
+}
+
+export default function App() {
+  return (
+    <>
+      <DocumentMeta />
+      <Routes>
+        <Route element={<Layout />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/members" element={<Members />} />
+          <Route path="/members/:slug" element={<MemberDetail />} />
+          <Route path="/news" element={<News />} />
+          <Route path="/news/:slug" element={<NewsDetail />} />
+          <Route path="/friends" element={<Friends />} />
+          <Route path="/join" element={<Join />} />
+          <Route path="/minecraft" element={<McLayout />}>
+            <Route index element={<McHome />} />
+            <Route path="docs" element={<McDocs />} />
+            <Route path="docs/:slug" element={<McDocDetail />} />
+            <Route path="news" element={<McNews />} />
+            <Route path="news/:slug" element={<McNewsDetail />} />
+            <Route path="guide" element={<McGuide />} />
+            <Route path="rules" element={<McRules />} />
+            <Route path="bans" element={<McBans />} />
+            <Route path="join" element={<McJoin />} />
+            <Route path="links" element={<Navigate to="/friends" replace />} />
+          </Route>
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+    </>
+  )
+}

@@ -1,0 +1,181 @@
+import { buttonVariants } from '@heroui/styles'
+import { ArrowRight, ArrowUpRight, ChevronDown } from 'lucide-react'
+import { lazy, Suspense } from 'react'
+import { Link } from 'react-router'
+import { ChartScale, TideGauge } from '@/components/ChartDecor'
+import { BlurFade } from '@/components/magicui/blur-fade'
+import { NumberTicker } from '@/components/magicui/number-ticker'
+import { Reveal, TideLine } from '@/components/Reveal'
+import { members, notices, site } from '@/content'
+import { cn } from '@/lib/utils'
+import { siteNav } from '@/nav'
+
+const HarborScene = lazy(() => import('@/scene/HarborScene').then((m) => ({ default: m.HarborScene })))
+
+const stats = [
+  { label: '工作团队', value: members.length, unit: '人' },
+  { label: '动态档案', value: notices.length, unit: '篇' },
+]
+
+export function Home() {
+  return (
+    <>
+      <section className="relative isolate overflow-hidden bg-wharf-900">
+        <div className="chart-grid pointer-events-none absolute inset-0 opacity-70" aria-hidden="true" />
+        <Suspense fallback={null}>
+          <HarborScene mode="full" />
+        </Suspense>
+        <div className="wharf-wide relative flex min-h-[92vh] flex-col justify-between pt-16">
+          <div className="max-w-4xl">
+            <BlurFade blur="0px" offset={8} duration={0.35} delay={0.04}>
+              <div className="flex items-center gap-4">
+                <span className="inline-block bg-rust-500 px-3 py-1 font-num text-xs font-semibold text-salt-50">
+                  {site.org.badge}
+                </span>
+                <span className="font-num text-xs tracking-widest text-salt-500">CHART NO. 00 / HARBOR</span>
+              </div>
+            </BlurFade>
+            <h1 className="sign-title hero-display mt-10">
+              {site.org.tagline.split('，').map((line, i) => (
+                <BlurFade key={i} blur="0px" offset={14} duration={0.5} delay={0.1 + i * 0.14} className="block">
+                  {line}{i < site.org.tagline.split('，').length - 1 ? '，' : ''}
+                </BlurFade>
+              ))}
+            </h1>
+            <div className="mt-8 max-w-md">
+              <ChartScale label="00 — 06" />
+            </div>
+            <BlurFade blur="0px" offset={8} duration={0.4} delay={0.4}>
+              <p className="mt-6 max-w-lg text-base leading-relaxed text-salt-300">{site.org.intro}</p>
+            </BlurFade>
+          </div>
+
+          <div className="-mx-5 mt-16 border-t-2 border-amber-500 bg-wharf-950/95 sm:-mx-8 lg:-mx-16">
+            <div className="wharf-wide flex flex-col gap-6 py-6 lg:flex-row lg:items-center lg:justify-between">
+              <div className="flex flex-wrap items-center gap-x-10 gap-y-4">
+                {stats.map((stat) => (
+                  <div key={stat.label} className="flex items-baseline gap-2.5">
+                    <span className="font-num text-2xl font-semibold text-amber-300 tabular-nums">
+                      <NumberTicker value={stat.value} className="text-amber-300" />
+                      {stat.unit}
+                    </span>
+                    <span className="text-xs text-salt-500">{stat.label}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="flex flex-wrap items-center gap-3">
+                <Link
+                  to="/join"
+                  className={cn(
+                    buttonVariants({ variant: 'primary', size: 'md' }),
+                    'gap-2 bg-amber-500 font-semibold text-wharf-950 hover:bg-amber-400',
+                  )}
+                >
+                  加入社区
+                  <ArrowRight className="size-4" />
+                </Link>
+                <Link
+                  to="/about"
+                  className={cn(
+                    buttonVariants({ variant: 'outline', size: 'md' }),
+                    'gap-2 border-wharf-500 text-salt-100 hover:border-amber-500 hover:text-amber-300',
+                  )}
+                >
+                  了解我们
+                  <ArrowUpRight className="size-4" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="wharf-wide relative bg-wharf-900">
+        <TideLine />
+      </div>
+
+      <section className="wharf-wide relative bg-wharf-900 py-20">
+        <div className="grid gap-12 lg:grid-cols-[220px_1fr]">
+          <Reveal>
+            <div className="sign-kicker">BERTHS</div>
+            <h2 className="sign-title mt-3 text-3xl">泊位导览</h2>
+            <p className="mt-3 text-sm leading-relaxed text-salt-500">点击航标或选择泊位，前往对应区域</p>
+          </Reveal>
+          <div className="space-y-3">
+            {siteNav.slice(1).map((item, i) => (
+              <Reveal key={item.to} delay={i * 0.05}>
+                <Link
+                  to={item.to}
+                  className="ticket ticket-stub berth-row group flex items-center justify-between px-6 py-5"
+                >
+                  <div className="flex items-baseline gap-6">
+                    <span className="berth-row-num font-num text-3xl font-bold text-amber-400 tabular-nums">{item.code}</span>
+                    <span className="sign-title text-2xl transition-colors group-hover:text-amber-300">
+                      {item.label}
+                    </span>
+                  </div>
+                  <ArrowUpRight className="size-5 text-salt-500 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-amber-300" />
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="relative bg-wharf-950 py-20">
+        <div className="wharf-wide">
+          <Reveal>
+            <div className="sign-kicker">TIDE GAUGE</div>
+            <h2 className="sign-title mt-3 text-3xl">港区实时状态</h2>
+          </Reveal>
+          <Reveal delay={0.08} className="mt-8">
+            <TideGauge />
+          </Reveal>
+        </div>
+
+        <div className="wharf-wide mt-20 grid gap-12 lg:grid-cols-[1.6fr_1fr]">
+          <Reveal className="border-l-4 border-rust-500 pl-6">
+            <div className="sign-kicker">LATEST</div>
+            <h2 className="sign-title mt-3 text-3xl">入港通告</h2>
+            <div className="mt-8 space-y-4">
+              {notices.slice(0, 3).map((notice, i) => (
+                <Reveal key={notice.slug} delay={i * 0.05}>
+                  <Link
+                    to={`/news/${notice.slug}`}
+                    className="ticket notice-row group flex items-center justify-between gap-4 px-5 py-4"
+                  >
+                    <div className="min-w-0">
+                      <div className="font-num text-xs text-salt-500 tabular-nums">{notice.date.replace(/-/g, '.')}</div>
+                      <div className="mt-1 truncate text-base text-salt-100 transition-colors group-hover:text-amber-300">
+                        {notice.title}
+                      </div>
+                    </div>
+                    <ArrowUpRight className="notice-row-arrow size-4 shrink-0 text-amber-400" />
+                  </Link>
+                </Reveal>
+              ))}
+            </div>
+            <Link to="/news" className="mt-6 inline-flex items-center gap-1 text-sm text-amber-300 hover:text-amber-400">
+              全部记录 <ArrowRight className="size-3.5" />
+            </Link>
+          </Reveal>
+
+          <Reveal delay={0.1} className="ticket flex flex-col justify-between bg-wharf-800 p-8">
+            <div>
+              <div className="sign-kicker">PARTNERSHIP</div>
+              <p className="sign-title mt-4 text-2xl leading-snug">{site.collaborationLead}</p>
+            </div>
+            <Link to="/friends" className="mt-10 inline-flex items-center gap-2 text-sm text-amber-300 hover:text-amber-400">
+              友链与合作 <ArrowRight className="size-4" />
+            </Link>
+          </Reveal>
+        </div>
+        <div className="wharf-wide mt-16 flex items-center gap-3 font-mono text-xs text-salt-500">
+          <span className="h-px w-10 bg-wharf-500" />
+          <span>点击航标 · 移动光标 · 向下滚动</span>
+          <ChevronDown className="size-4 text-amber-400" />
+        </div>
+      </section>
+    </>
+  )
+}

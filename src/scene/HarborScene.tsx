@@ -1,0 +1,583 @@
+import { Html } from '@react-three/drei'
+import { Canvas, useFrame, type ThreeEvent } from '@react-three/fiber'
+import { useEffect, useMemo, useRef, useState, type RefObject } from 'react'
+import { useNavigate } from 'react-router'
+import * as THREE from 'three'
+import { siteNav } from '@/nav'
+
+type Mode = 'full' | 'ambient'
+
+interface Berth {
+  code: string
+  label: string
+  to: string
+  position: [number, number, number]
+}
+
+const berths: Berth[] = siteNav.map((item, i) => ({
+  code: item.code,
+  label: item.label,
+  to: item.to,
+  position: [i % 2 === 0 ? 0.3 : 6.7, 0, 7 - i * 3.4],
+}))
+
+const HARBOR_BG = '#161310'
+const BEACON = '#df913b'
+const BEACON_LIGHT = '#f4c17d'
+const RUST = '#ad5438'
+
+function useReducedMotion() {
+  const [reduced, setReduced] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  )
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const onChange = () => setReduced(mq.matches)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
+  return reduced
+}
+
+function hasWebGL() {
+  if (typeof document === 'undefined') return false
+  try {
+    const canvas = document.createElement('canvas')
+    return Boolean(canvas.getContext('webgl2') || canvas.getContext('webgl'))
+  } catch {
+    return false
+  }
+}
+
+function useMediaQuery(query: string) {
+  const [matches, setMatches] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia(query).matches,
+  )
+  useEffect(() => {
+    const mq = window.matchMedia(query)
+    const onChange = () => setMatches(mq.matches)
+    onChange()
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [query])
+  return matches
+}
+
+function Water({ reduced }: { reduced: boolean }) {
+  const geometry = useMemo(() => {
+    const geo = new THREE.PlaneGeometry(120, 120, 32, 32)
+    geo.rotateX(-Math.PI / 2)
+    return geo
+  }, [])
+  const base = useMemo(() => Float32Array.from(geometry.attributes.position.array), [geometry])
+
+  useFrame(({ clock }) => {
+    if (reduced) return
+    const pos = geometry.attributes.position as THREE.BufferAttribute
+    const t = clock.elapsedTime * 0.45
+    for (let i = 0; i < pos.count; i += 1) {
+      const x = base[i * 3]
+      const z = base[i * 3 + 2]
+      pos.setY(i, Math.sin(x * 0.28 + t) * 0.055 + Math.cos(z * 0.24 + t * 0.7) * 0.045)
+    }
+    pos.needsUpdate = true
+  })
+
+  return (
+    <mesh geometry={geometry} position={[0, -0.05, 0]} receiveShadow>
+      <meshStandardMaterial color="#191b1a" roughness={0.42} metalness={0.28} />
+    </mesh>
+  )
+}
+
+function Ripple({ position, reduced, onDone }: { position: [number, number, number]; reduced: boolean; onDone: () => void }) {
+  const ref = useRef<THREE.Mesh>(null)
+  const mat = useRef<THREE.MeshBasicMaterial>(null)
+  const age = useRef(0)
+  useFrame((_, delta) => {
+    if (!ref.current || !mat.current || reduced) return
+    age.current += delta
+    const t = Math.min(1, age.current / 1.1)
+    const scale = 0.5 + t * 3.4
+    ref.current.scale.set(scale, scale, 1)
+    mat.current.opacity = (1 - t) * 0.5
+    if (t >= 1) onDone()
+  })
+  if (reduced) return null
+  return (
+    <mesh ref={ref} position={position} rotation={[-Math.PI / 2, 0, 0]}>
+      <ringGeometry args={[0.42, 0.48, 40]} />
+      <meshBasicMaterial ref={mat} color={BEACON_LIGHT} transparent opacity={0.5} side={THREE.DoubleSide} depthWrite={false} />
+    </mesh>
+  )
+}
+
+function DriftingLights({ reduced }: { reduced: boolean }) {
+  const group = useRef<THREE.Group>(null)
+  const lights = useMemo(
+    () => [
+      { x: -9, z: 4, phase: 0, speed: 0.22 },
+      { x: -13, z: -8, phase: 2.1, speed: 0.16 },
+      { x: 11, z: -12, phase: 4.3, speed: 0.19 },
+    ],
+    [],
+  )
+
+  useFrame(({ clock }) => {
+    if (reduced || !group.current) return
+    const t = clock.elapsedTime
+    group.current.children.forEach((child, i) => {
+      const l = lights[i]
+      child.position.x = l.x + Math.sin(t * l.speed + l.phase) * 1.6
+      child.position.z = l.z + Math.cos(t * l.speed * 0.7 + l.phase) * 1.2
+    })
+  })
+
+  return (
+    <group ref={group}>
+      {lights.map((_, i) => (
+        <mesh key={i} position={[0, 0.85, 0]}>
+          <sphereGeometry args={[0.11, 8, 8]} />
+          <meshBasicMaterial color={BEACON_LIGHT} transparent opacity={0.75} />
+        </mesh>
+      ))}
+    </group>
+  )
+}
+
+function HarborMist({ reduced }: { reduced: boolean }) {
+  const ref = useRef<THREE.Group>(null)
+  useFrame(({ clock }) => {
+    if (reduced || !ref.current) return
+    ref.current.position.x = Math.sin(clock.elapsedTime * 0.08) * 2.2
+  })
+  return (
+    <group ref={ref}>
+      {[-14, -6, 2].map((z, i) => (
+        <mesh key={z} position={[2, 1.5 + i * 0.3, z]} rotation={[-Math.PI / 2, 0, 0]}>
+          <planeGeometry args={[28, 3.2]} />
+          <meshBasicMaterial color={HARBOR_BG} transparent opacity={0.16} depthWrite={false} />
+        </mesh>
+      ))}
+    </group>
+  )
+}
+
+function MooredBoat({ reduced }: { reduced: boolean }) {
+  const ref = useRef<THREE.Group>(null)
+  useFrame(({ clock }) => {
+    if (reduced || !ref.current) return
+    ref.current.position.y = Math.sin(clock.elapsedTime * 0.75 + 1.2) * 0.07
+    ref.current.rotation.z = Math.sin(clock.elapsedTime * 0.6) * 0.045
+    ref.current.rotation.x = Math.cos(clock.elapsedTime * 0.5) * 0.02
+  })
+  return (
+    <group ref={ref} position={[6.4, 0.1, 2.2]} rotation={[0, -0.35, 0]}>
+      <mesh position={[0, 0.2, 0]} castShadow>
+        <boxGeometry args={[1.1, 0.42, 3.2]} />
+        <meshStandardMaterial color="#443a30" roughness={0.85} />
+      </mesh>
+      <mesh position={[0, 0.45, 0]}>
+        <boxGeometry args={[0.9, 0.14, 2.9]} />
+        <meshStandardMaterial color="#5c4f41" roughness={0.9} />
+      </mesh>
+      <mesh position={[0, 1.35, -0.2]} castShadow>
+        <cylinderGeometry args={[0.05, 0.06, 1.9, 6]} />
+        <meshStandardMaterial color="#5c4f41" roughness={0.9} />
+      </mesh>
+      <mesh position={[0, 2.05, -0.2]}>
+        <sphereGeometry args={[0.1, 8, 8]} />
+        <meshBasicMaterial color={BEACON_LIGHT} />
+      </mesh>
+      <mesh position={[0, 0.75, 1.15]}>
+        <boxGeometry args={[0.7, 0.5, 0.6]} />
+        <meshStandardMaterial color="#322b23" roughness={0.9} />
+      </mesh>
+      <mesh position={[0, 0.85, 1.46]}>
+        <planeGeometry args={[0.4, 0.28]} />
+        <meshBasicMaterial color={BEACON} transparent opacity={0.75} />
+      </mesh>
+    </group>
+  )
+}
+
+function WarehouseSilhouettes() {
+  const blocks = useMemo(
+    () => [
+      { x: -12, z: -22, w: 7, h: 3.4, d: 4 },
+      { x: -4, z: -26, w: 5, h: 2.6, d: 3.5 },
+      { x: 12, z: -24, w: 8, h: 4.1, d: 4.5 },
+    ],
+    [],
+  )
+  return (
+    <group>
+      {blocks.map((b, i) => (
+        <group key={i} position={[b.x, 0, b.z]}>
+          <mesh position={[0, b.h / 2, 0]}>
+            <boxGeometry args={[b.w, b.h, b.d]} />
+            <meshStandardMaterial color="#26211b" roughness={1} />
+          </mesh>
+          <mesh position={[0, b.h + 0.25, 0]}>
+            <coneGeometry args={[b.w * 0.62, 0.5, 4]} />
+            <meshStandardMaterial color="#1d1915" roughness={1} />
+          </mesh>
+          {[-0.3, 0.3].map((offset, j) => (
+            <mesh key={j} position={[b.w * offset, b.h * 0.55, b.d / 2 + 0.02]}>
+              <planeGeometry args={[0.35, 0.28]} />
+              <meshBasicMaterial color={BEACON} transparent opacity={0.55} />
+            </mesh>
+          ))}
+        </group>
+      ))}
+    </group>
+  )
+}
+
+function WaterGlint({ reduced }: { reduced: boolean }) {
+  const ref = useRef<THREE.Mesh>(null)
+  const mat = useRef<THREE.MeshBasicMaterial>(null)
+  useFrame(({ clock }) => {
+    if (reduced || !ref.current || !mat.current) return
+    const pulse = 0.5 + 0.5 * Math.sin(clock.elapsedTime * 1.1)
+    mat.current.opacity = 0.08 + pulse * 0.12
+    ref.current.scale.set(1 + pulse * 0.15, 1, 1)
+  })
+  return (
+    <mesh ref={ref} position={[3.5, 0.02, -8.5]} rotation={[-Math.PI / 2, 0, 0]}>
+      <planeGeometry args={[2.6, 13]} />
+      <meshBasicMaterial ref={mat} color={BEACON_LIGHT} transparent opacity={0.12} depthWrite={false} />
+    </mesh>
+  )
+}
+
+function Pier() {
+  const planks = useMemo(() => Array.from({ length: 26 }, (_, i) => 12.4 - i * 0.92), [])
+  return (
+    <group>
+      {planks.map((z) => (
+        <mesh key={z} position={[3.5, 0.42, z]} castShadow receiveShadow>
+          <boxGeometry args={[2.1, 0.14, 0.76]} />
+          <meshStandardMaterial color="#5c4f41" roughness={0.9} />
+        </mesh>
+      ))}
+      {[-0.85, 0.85].map((offset) => (
+        <group key={offset}>
+          {[10.5, 4.5, -1.5, -7.5, -12].map((z) => (
+            <mesh key={z} position={[3.5 + offset, 0.1, z]} castShadow>
+              <cylinderGeometry args={[0.11, 0.13, 1.1, 8]} />
+              <meshStandardMaterial color="#443a30" roughness={0.95} />
+            </mesh>
+          ))}
+        </group>
+      ))}
+    </group>
+  )
+}
+
+function Lighthouse({ reduced }: { reduced: boolean }) {
+  const beam = useRef<THREE.Group>(null)
+  const lamp = useRef<THREE.MeshStandardMaterial>(null)
+  const light = useRef<THREE.PointLight>(null)
+  const sweep = useRef(0)
+
+  useFrame(({ clock }, delta) => {
+    if (reduced) return
+    sweep.current += delta * (0.22 + Math.sin(clock.elapsedTime * 0.35) * 0.09)
+    if (beam.current) beam.current.rotation.y = sweep.current
+    const pulse = 0.5 + 0.5 * Math.sin(clock.elapsedTime * 1.1)
+    if (lamp.current) lamp.current.emissiveIntensity = 1.15 + pulse * 0.85
+    if (light.current) light.current.intensity = 13 + pulse * 6
+  })
+
+  return (
+    <group position={[3.5, 0, -16.5]}>
+      <mesh position={[0, 0.15, 0]} receiveShadow>
+        <cylinderGeometry args={[2.4, 3, 0.5, 10]} />
+        <meshStandardMaterial color="#322b23" roughness={0.95} />
+      </mesh>
+      <mesh position={[0, 3.2, 0]} castShadow>
+        <cylinderGeometry args={[0.78, 1.28, 6, 12]} />
+        <meshStandardMaterial color="#e7dfd0" roughness={0.85} />
+      </mesh>
+      <mesh position={[0, 6.35, 0]} castShadow>
+        <cylinderGeometry args={[1.05, 1.05, 0.22, 12]} />
+        <meshStandardMaterial color="#443a30" roughness={0.7} metalness={0.2} />
+      </mesh>
+      <mesh position={[0, 6.9, 0]}>
+        <cylinderGeometry args={[0.62, 0.62, 0.9, 12]} />
+        <meshStandardMaterial ref={lamp} color={BEACON_LIGHT} emissive={BEACON} emissiveIntensity={1.5} />
+      </mesh>
+      <mesh position={[0, 7.62, 0]} castShadow>
+        <coneGeometry args={[0.95, 0.7, 12]} />
+        <meshStandardMaterial color="#443a30" roughness={0.7} metalness={0.2} />
+      </mesh>
+      <pointLight ref={light} position={[0, 6.9, 0]} color={BEACON} intensity={16} distance={26} decay={1.8} />
+
+      <group ref={beam} position={[0, 6.9, 0]}>
+        {[0, Math.PI].map((angle) => (
+          <mesh
+            key={angle}
+            rotation={[Math.PI / 2, 0, angle]}
+            position={[Math.sin(angle) * 4.2, 0, Math.cos(angle) * 4.2]}
+          >
+            <coneGeometry args={[1.25, 8.4, 12, 1, true]} />
+            <meshBasicMaterial
+              color={BEACON_LIGHT}
+              transparent
+              opacity={0.06}
+              side={THREE.DoubleSide}
+              depthWrite={false}
+            />
+          </mesh>
+        ))}
+      </group>
+    </group>
+  )
+}
+
+function Buoy({
+  berth,
+  hovered,
+  reduced,
+  onHover,
+  onClick,
+}: {
+  berth: Berth
+  hovered: boolean
+  reduced: boolean
+  onHover: (code: string | null) => void
+  onClick: (to: string) => void
+}) {
+  const ref = useRef<THREE.Group>(null)
+  const lamp = useRef<THREE.MeshStandardMaterial>(null)
+  const [rippleIds, setRippleIds] = useState<number[]>([])
+  const rippleSeq = useRef(0)
+  const [x, , z] = berth.position
+
+  useFrame(({ clock }) => {
+    if (reduced) return
+    if (ref.current) {
+      ref.current.position.y = Math.sin(clock.elapsedTime * 0.9 + x * 0.7 + z * 0.3) * 0.045
+      ref.current.rotation.z = Math.sin(clock.elapsedTime * 0.7 + z * 0.4) * 0.035
+    }
+    if (lamp.current) {
+      const breathe = 1.15 + 0.35 * Math.sin(clock.elapsedTime * 1.6 + x)
+      lamp.current.emissiveIntensity = hovered ? 2.5 : breathe
+    }
+  })
+
+  const spawnRipple = () => {
+    if (reduced) return
+    rippleSeq.current += 1
+    const id = rippleSeq.current
+    setRippleIds((prev) => [...prev.slice(-2), id])
+  }
+
+  const handleOver = (e: ThreeEvent<PointerEvent>) => {
+    e.stopPropagation()
+    onHover(berth.code)
+    spawnRipple()
+    document.body.style.cursor = 'pointer'
+  }
+  const handleOut = () => {
+    onHover(null)
+    document.body.style.cursor = ''
+  }
+
+  return (
+    <group>
+      {rippleIds.map((id) => (
+        <Ripple
+          key={id}
+          position={berth.position}
+          reduced={reduced}
+          onDone={() => setRippleIds((prev) => prev.filter((item) => item !== id))}
+        />
+      ))}
+      <group ref={ref} position={berth.position}>
+        <mesh position={[0, 0.28, 0]} castShadow>
+          <cylinderGeometry args={[0.42, 0.52, 0.56, 10]} />
+          <meshStandardMaterial color={hovered ? '#5c4f41' : '#443a30'} roughness={0.78} />
+        </mesh>
+        <mesh position={[0, 0.86, 0]} castShadow>
+          <cylinderGeometry args={[0.09, 0.11, 0.8, 8]} />
+          <meshStandardMaterial color={RUST} roughness={0.9} />
+        </mesh>
+        <mesh
+          position={[0, 1.34, 0]}
+          onPointerOver={handleOver}
+          onPointerOut={handleOut}
+          onClick={(e) => {
+            e.stopPropagation()
+            spawnRipple()
+            onClick(berth.to)
+          }}
+        >
+          <sphereGeometry args={[hovered ? 0.24 : 0.19, 12, 12]} />
+          <meshStandardMaterial ref={lamp} color={BEACON_LIGHT} emissive={BEACON} emissiveIntensity={1.3} />
+        </mesh>
+        {hovered && (
+          <Html center position={[0, 2.15, 0]} distanceFactor={14} style={{ pointerEvents: 'none' }}>
+            <div className="whitespace-nowrap rounded border border-amber-500/60 bg-wharf-950/95 px-2.5 py-1 font-mono text-[11px] text-salt-50">
+              <span className="text-amber-400">{berth.code}</span> / {berth.label}
+            </div>
+          </Html>
+        )}
+      </group>
+    </group>
+  )
+}
+
+function CameraRig({
+  mode,
+  reduced,
+  pointer,
+  progress,
+}: {
+  mode: Mode
+  reduced: boolean
+  pointer: RefObject<{ x: number; y: number }>
+  progress: RefObject<number>
+}) {
+  const vel = useRef({ x: 0, y: 0 })
+  const intro = useRef(reduced ? 1 : 0)
+  useFrame(({ camera }, delta) => {
+    if (mode === 'ambient') {
+      camera.position.set(1.5, 4.2, 17)
+      camera.lookAt(2.5, 2.2, -6)
+      return
+    }
+    if (reduced) {
+      camera.position.set(0, 5.4, 16)
+      camera.lookAt(1.8, 1.6, -4)
+      return
+    }
+    intro.current = Math.min(1, intro.current + delta * 0.45)
+    const ease = 1 - Math.pow(1 - intro.current, 3)
+    const introZ = 23 - ease * 7
+    const introY = 1.9 + ease * 3.5
+    const targetZ = introZ - progress.current * 5.2
+    const targetY = introY - progress.current * 1.1
+    const desiredX = reduced ? 0 : pointer.current.x * 0.65
+    const desiredY = reduced ? 0 : pointer.current.y * 0.25
+    const k = Math.min(1, delta * 2.2)
+    vel.current.x += (desiredX - vel.current.x) * k
+    vel.current.y += (desiredY - vel.current.y) * k
+    camera.position.x += (vel.current.x - camera.position.x) * k
+    camera.position.y += (targetY - camera.position.y) * k
+    camera.position.z += (targetZ - camera.position.z) * k
+    camera.lookAt(1.8 + vel.current.x * 0.2, 1.6 + vel.current.y, -4)
+  })
+  return null
+}
+
+function HarborFallback({ mode }: { mode: Mode }) {
+  return (
+    <div className={`absolute inset-0 overflow-hidden bg-wharf-900 ${mode === 'ambient' ? 'opacity-40' : ''}`} aria-hidden="true">
+      <svg className="absolute bottom-0 right-0 h-[72%] w-auto max-w-none opacity-80" viewBox="0 0 640 480" fill="none">
+        <path d="M0 384 H640" stroke="#443a30" strokeWidth="1" />
+        <path d="M0 416 H640" stroke="#322b23" strokeWidth="1" />
+        <path d="M0 448 H640" stroke="#322b23" strokeWidth="1" />
+        <path d="M384 384 L400 200 L432 200 L448 384 Z" fill="#e7dfd0" />
+        <path d="M396 200 L436 200 L428 180 L404 180 Z" fill="#443a30" />
+        <circle cx="416" cy="192" r="6" fill="#f4c17d" />
+        <path d="M360 384 H472" stroke="#443a30" strokeWidth="3" />
+        <path d="M320 384 H384" stroke="#ad5438" strokeWidth="2" />
+      </svg>
+    </div>
+  )
+}
+
+export function HarborScene({ mode = 'full' }: { mode?: Mode }) {
+  const navigate = useNavigate()
+  const reduced = useReducedMotion()
+  const narrow = useMediaQuery('(max-width: 767px)')
+  const [hovered, setHovered] = useState<string | null>(null)
+  const [webgl] = useState(hasWebGL)
+  const [inView, setInView] = useState(true)
+  const [pageVisible, setPageVisible] = useState(() => (typeof document === 'undefined' ? true : !document.hidden))
+  const rootRef = useRef<HTMLDivElement>(null)
+  const pointer = useRef({ x: 0, y: 0 })
+  const progress = useRef(0)
+
+  useEffect(() => {
+    if (mode !== 'full') return
+    const onScroll = () => {
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
+      progress.current = Math.min(1, window.scrollY / max)
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [mode])
+
+  useEffect(() => {
+    const onVisibility = () => setPageVisible(!document.hidden)
+    document.addEventListener('visibilitychange', onVisibility)
+    const el = rootRef.current
+    const observer =
+      el && 'IntersectionObserver' in window
+        ? new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { rootMargin: '80px' })
+        : null
+    if (el && observer) observer.observe(el)
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibility)
+      observer?.disconnect()
+    }
+  }, [])
+
+  if (!webgl || (mode === 'ambient' && narrow)) return <HarborFallback mode={mode} />
+
+  const active = inView && pageVisible
+  const frameloop = !active ? 'never' : reduced ? 'demand' : 'always'
+
+  return (
+    <div
+      ref={rootRef}
+      className={`absolute inset-0 ${mode === 'ambient' ? 'pointer-events-none opacity-45' : ''}`}
+      onPointerMove={(e) => {
+        if (mode !== 'full') return
+        const rect = e.currentTarget.getBoundingClientRect()
+        pointer.current.x = ((e.clientX - rect.left) / rect.width) * 2 - 1
+        pointer.current.y = ((e.clientY - rect.top) / rect.height) * 2 - 1
+      }}
+      onPointerLeave={() => {
+        pointer.current.x = 0
+        pointer.current.y = 0
+      }}
+    >
+      <Canvas
+        frameloop={frameloop}
+        dpr={mode === 'ambient' ? 1 : narrow ? [1, 1.5] : [1, 1.75]}
+        camera={{ position: [0, 1.9, 23], fov: 42, near: 0.1, far: 140 }}
+        gl={{ antialias: true, alpha: true, powerPreference: mode === 'ambient' ? 'low-power' : 'high-performance' }}
+        onCreated={({ gl }) => gl.setClearColor(HARBOR_BG, 0)}
+      >
+        <fog attach="fog" args={[HARBOR_BG, 18, 54]} />
+        <hemisphereLight args={['#7d9aa0', '#100e0c', 0.85]} />
+        <directionalLight position={[-6, 12, 8]} intensity={0.85} color="#e7dfd0" />
+        <Water reduced={reduced} />
+        <WaterGlint reduced={reduced} />
+        <HarborMist reduced={reduced} />
+        <DriftingLights reduced={reduced} />
+        <WarehouseSilhouettes />
+        <Pier />
+        <MooredBoat reduced={reduced} />
+        <Lighthouse reduced={reduced} />
+        {mode === 'full' &&
+          berths.map((berth) => (
+            <Buoy
+              key={berth.code}
+              berth={berth}
+              hovered={hovered === berth.code}
+              reduced={reduced}
+              onHover={setHovered}
+              onClick={navigate}
+            />
+          ))}
+        <CameraRig mode={mode} reduced={reduced} pointer={pointer} progress={progress} />
+      </Canvas>
+    </div>
+  )
+}

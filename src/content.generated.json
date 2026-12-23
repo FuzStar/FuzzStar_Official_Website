@@ -1,0 +1,1390 @@
+{
+  "site": {
+    "org": {
+      "name": "FuzzStar",
+      "nameZh": "星绒社区",
+      "badge": "非官方兽圈社区",
+      "tagline": "把散在各处的同好，聚到一处。",
+      "intro": "星绒社区（FuzzStar）是一个非官方的福瑞同好组织。现在主要聚在 QQ 群、QQ 频道和 Discord；线下聚会与社区 APP 都在筹备中。"
+    },
+    "url": "https://fuzstar.org",
+    "email": "max@fuzstar.org",
+    "icp": "",
+    "icpUrl": "https://beian.miit.gov.cn",
+    "joinLead": "想找人聊两句，就进社群；想一起做点事，就进工作团队。",
+    "groups": [
+      {
+        "platform": "qq",
+        "name": "FuzzStar",
+        "handle": "120371716",
+        "url": "https://qm.qq.com/q/bbhpq1IXu",
+        "note": "国内首选添加，人员多"
+      },
+      {
+        "platform": "qqchannel",
+        "name": "星绒社区Official",
+        "handle": "pd10171931",
+        "url": "https://pd.qq.com/s/guxzvqx9i",
+        "note": "官方 QQ 频道，可发帖"
+      },
+      {
+        "platform": "discord",
+        "name": "FuzzStar",
+        "handle": "",
+        "url": "https://discord.gg/GAAKPFD9K",
+        "note": "习惯使用 Discord 可添加"
+      }
+    ],
+    "recruitNote": "<p>以下基本要求为硬性条件，<strong>不满足者不通过</strong>：</p>\n<ul>\n<li>年龄 <strong>15+</strong></li>\n<li>熟悉 <strong>WPS / 飞书</strong></li>\n<li>每天至少可投入 <strong>1.5 小时</strong></li>\n<li>心理成熟，能听懂人话</li>\n</ul>",
+    "recruitForm": {
+      "title": "星绒社区-组织招募（2026年第二次招募）",
+      "url": "https://saas.docs.qq.com/form/page/DQkhtS0pPZkpNQkNZTHBUcHdi"
+    },
+    "recruitSteps": [
+      {
+        "title": "填写问卷",
+        "desc": "在腾讯文档问卷中提交报名意向与个人信息"
+      },
+      {
+        "title": "基础审核",
+        "desc": "核对年龄、时间投入与协作工具等基本要求"
+      },
+      {
+        "title": "部门沟通",
+        "desc": "与目标部门沟通匹配度，技术部需参加技术测试"
+      },
+      {
+        "title": "入组参与",
+        "desc": "审核通过后进入对应部门开始工作"
+      }
+    ],
+    "roles": [
+      {
+        "title": "内容与宣传部",
+        "slots": "",
+        "note": "",
+        "duty": "<p>写招募文案与推文，制作海报、长图与短视频。</p>",
+        "requirement": "<ul>\n<li>熟悉平台投放与排版</li>\n<li>有合规与口径意识</li>\n</ul>",
+        "groups": []
+      },
+      {
+        "title": "外联与合作部",
+        "slots": "",
+        "note": "",
+        "duty": "<p>对接福瑞社群、兽展与画师，开展联合招募与互推。</p>",
+        "requirement": "<ul>\n<li>能谈合作、维护关系</li>\n<li>有沟通谈判与资源整合能力</li>\n</ul>",
+        "groups": []
+      },
+      {
+        "title": "社群运营部",
+        "slots": "",
+        "note": "",
+        "duty": "<p>设计入会流程与招募规则，运营招募群答疑，负责新人引导转化。</p>",
+        "requirement": "<ul>\n<li>有社群沟通与活动引流能力</li>\n<li>具备档案管理和数据统计能力</li>\n</ul>",
+        "groups": []
+      },
+      {
+        "title": "技术部",
+        "slots": "",
+        "note": "需技术测试",
+        "duty": "<p>以常规开发为主，承担网页、社区、App / 小程序和 MC 对接，可使用 vibecoding 辅助。</p>",
+        "requirement": "<ul>\n<li>会 Git / GitHub 协作</li>\n<li>有服务器与数据安全常识和保密意识</li>\n<li>须通过技术测试</li>\n</ul>",
+        "groups": []
+      },
+      {
+        "title": "活动与项目执行部",
+        "slots": "",
+        "note": "",
+        "duty": "<p>策划并执行宣讲、体验服、破冰、主题招募周等活动，管理报名、流程、志愿者与现场应急。</p>",
+        "requirement": "<ul>\n<li>有排期与预算能力</li>\n<li>具备协调推进与活动复盘能力</li>\n</ul>",
+        "groups": []
+      },
+      {
+        "title": "MC服务器运营组",
+        "slots": "",
+        "note": "",
+        "duty": "<p>设计生存服入服门槛与白名单 / 审核流程，负责游戏内引导、新手保护期与体验活动转化。</p>",
+        "requirement": "<ul>\n<li>能处理规则宣导与玩家答疑</li>\n<li>能处理举报与权限管理</li>\n</ul>",
+        "groups": []
+      }
+    ],
+    "collaborationLead": "友链互换、活动联办、内容互推，都欢迎来谈。",
+    "collaboration": "<p>星绒社区欢迎兽圈里的组织、社团、展会、创作者站点来谈合作，目前主要做三类事。</p>\n<p><strong>友链互换</strong>：内容正常、能长期维护的兽圈相关站点都可以换。把名称、网址、一句话简介和图标发到下面的邮箱，我们看过一遍再挂上去。</p>\n<p><strong>活动联办</strong>：线下聚会、线上活动都能聊，但得先把各方负责什么、费用怎么分、遇到突发情况谁来处理讲清楚，谈拢了再对外公布。</p>\n<p><strong>内容互推</strong>：帮忙转个公告、留个友链位这类，形式灵活，具体再谈。</p>\n<p>合作不用签什么，觉得合适就一起做；哪天不合适了，两边说一声停下就行。</p>",
+    "banner": {
+      "on": true,
+      "text": "星绒社区官网全新上线，欢迎常来坐坐。",
+      "link": "/news"
+    }
+  },
+  "about": {
+    "lead": "一个非官方的福瑞同好组织，把散在各处的同好聚到一处。",
+    "sections": [
+      {
+        "title": "我们是谁",
+        "body": "<p>星绒社区（FuzzStar）是一个非官方的福瑞同好组织。我们没有实体场地，也不挂靠任何机构，靠的是成员自己出力把事做起来。</p>"
+      },
+      {
+        "title": "我们在做什么",
+        "body": "<p>日常都在 QQ 群、QQ 频道和 Discord 里：聊天、发帖、约着一起玩。</p>\n<p>线下聚会和社区 APP 都还在筹备中，有了进展会在公告里说。</p>"
+      },
+      {
+        "title": "想做成什么样",
+        "body": "<p>圈里的同好散在各个平台，热闹归热闹，但很难在同一个地方长期待下去。</p>\n<p>我们想做的就是把散在各处的同好聚到一处：平时有地方聊天，想做事的时候有人一起。</p>"
+      },
+      {
+        "title": "怎么找到我们",
+        "body": "<p>想聊天，进社群；想一起做事，看「加入我们」；想谈合作，看「友链与合作」。三个平台的地址和联系邮箱都在那两个页面里。</p>"
+      }
+    ]
+  },
+  "members": [
+    {
+      "slug": "wuming",
+      "name": "无名",
+      "avatar": "https://q1.qlogo.cn/g?b=qq&nk=3750620867&s=140",
+      "role": "总负责人",
+      "bio": "负责社区的整体方向与日常事务。",
+      "qq": "3750620867",
+      "email": "max@fuzstar.org",
+      "links": [
+        {
+          "label": "Telegram",
+          "url": "https://t.me/nocturnemax",
+          "value": "",
+          "icon": "simple-icons:telegram"
+        },
+        {
+          "label": "Discord",
+          "url": "",
+          "value": "@0x4e6f6374",
+          "icon": "simple-icons:discord"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/0x4E6F6374",
+          "value": "",
+          "icon": "simple-icons:github"
+        },
+        {
+          "label": "个人主页",
+          "url": "https://0xnm.cn",
+          "value": "",
+          "icon": "lucide:globe"
+        }
+      ],
+      "motto": "",
+      "joined": "",
+      "tags": [],
+      "detail": "",
+      "projects": []
+    },
+    {
+      "slug": "tianmeng",
+      "name": "天·梦",
+      "avatar": "/avatars/tianmeng.jpg",
+      "role": "宣传与管理",
+      "bio": "负责社区的各种事务，宣传与管理。",
+      "qq": "248809043",
+      "email": "2722744241@qq.com",
+      "links": [
+        {
+          "label": "Discord",
+          "url": "",
+          "value": "@tianmeng_awa",
+          "icon": "simple-icons:discord"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/whb2722744241-ctrl",
+          "value": "",
+          "icon": "simple-icons:github"
+        }
+      ],
+      "motto": "",
+      "joined": "",
+      "tags": [],
+      "detail": "",
+      "projects": []
+    },
+    {
+      "slug": "lanlin",
+      "name": "蓝鳞",
+      "avatar": "https://q1.qlogo.cn/g?b=qq&nk=3024991083&s=140",
+      "role": "社区管理",
+      "bio": "性格挺温柔，特别好相处，基本上和谁都能快很愉快的相处！平常叫咱鳞鳞也可以哦！雷点是聊H和玩扫furry之类的烂梗，负责社区管理，擅长计算机之类的东西。欢迎大家扩列，加好友前先仔细阅读简介哦！",
+      "qq": "3024991083",
+      "tags": [
+        "社区管理",
+        "计算机"
+      ],
+      "links": [
+        {
+          "label": "B站",
+          "url": "https://b23.tv/XVESgN6",
+          "value": "",
+          "icon": ""
+        }
+      ],
+      "motto": "",
+      "joined": "",
+      "detail": "",
+      "projects": []
+    },
+    {
+      "slug": "lanxiaodong",
+      "name": "蓝小冬",
+      "avatar": "https://q1.qlogo.cn/g?b=qq&nk=2198556731&s=140",
+      "role": "技术部",
+      "bio": "我坚信爱无边界，尊重每一份真挚情感。痴迷医学与生命科学，向往用专业守护健康，喜欢沉醉于蓝天与机型的浪漫；深耕编程领域，曾斩获蓝桥杯省级三等奖，在代码世界探索无限可能始终以真诚、包容的态度待人，期待结识更多同好。",
+      "qq": "2198556731",
+      "tags": [
+        "编程",
+        "医学与生命科学",
+        "航空"
+      ],
+      "links": [
+        {
+          "label": "B站",
+          "url": "https://b23.tv/WPyvoam",
+          "value": "",
+          "icon": ""
+        },
+        {
+          "label": "抖音",
+          "url": "https://v.douyin.com/RUNuy9i5LKk/",
+          "value": "",
+          "icon": ""
+        },
+        {
+          "label": "X (@xiaodong114514)",
+          "url": "https://x.com/xiaodong114514",
+          "value": "",
+          "icon": ""
+        }
+      ],
+      "motto": "",
+      "joined": "",
+      "detail": "",
+      "projects": []
+    },
+    {
+      "slug": "naling",
+      "name": "纳棂",
+      "avatar": "https://q1.qlogo.cn/g?b=qq&nk=1523089466&s=140",
+      "role": "技术部",
+      "bio": "一只普通又有点特别的纳棂",
+      "qq": "1523089466",
+      "email": "furrynaling@outlook.com",
+      "links": [
+        {
+          "label": "QQ 名片加好友",
+          "url": "https://qm.qq.com/q/nrrroqRh28",
+          "value": "",
+          "icon": ""
+        },
+        {
+          "label": "备用邮箱",
+          "url": "mailto:furrynaling@gmail.com",
+          "value": "",
+          "icon": ""
+        },
+        {
+          "label": "Telegram (@furrynaling)",
+          "url": "https://t.me/furrynaling",
+          "value": "",
+          "icon": ""
+        },
+        {
+          "label": "网站 naling.net",
+          "url": "https://naling.net",
+          "value": "",
+          "icon": ""
+        },
+        {
+          "label": "网站 furrynaling.com",
+          "url": "https://furrynaling.com",
+          "value": "",
+          "icon": ""
+        },
+        {
+          "label": "网站 纳棂.中国",
+          "url": "https://xn--u1vz18b.xn--fiqs8s/",
+          "value": "",
+          "icon": ""
+        },
+        {
+          "label": "快手",
+          "url": "https://v.kuaishou.com/K3yV1YNp",
+          "value": "",
+          "icon": ""
+        },
+        {
+          "label": "TikTok",
+          "url": "https://www.tiktok.com/@furrynaling?_r=1&_t=ZS-99IGUBrAw8S",
+          "value": "",
+          "icon": ""
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/furrynaling-alt",
+          "value": "",
+          "icon": ""
+        }
+      ],
+      "motto": "",
+      "joined": "",
+      "tags": [],
+      "detail": "",
+      "projects": []
+    }
+  ],
+  "friends": [
+    {
+      "name": "FurCraft",
+      "url": "https://furcraft.top/",
+      "description": "在方块世界中，与毛毛共绘未来",
+      "logo": "",
+      "category": "方块世界"
+    }
+  ],
+  "notices": [
+    {
+      "slug": "2026-09-27-recruit-notice",
+      "title": "开发部、社区部正在招募",
+      "date": "2026-09-27",
+      "type": "notice",
+      "pinned": true,
+      "summary": "",
+      "html": "<p>开发部暂时招募 <strong>4 人</strong>，社区部暂时招募 <strong>15 人</strong>。</p>\n<p>请及时加入官方群以获取更多信息，后续的招募安排和活动消息都会在群里同步。</p>"
+    }
+  ],
+  "eggs": {
+    "konami": "你还记得这串方向键。",
+    "typing": {
+      "keys": "fuzz",
+      "text": "敲出来了。爪子按到这里了。"
+    },
+    "paw": "光标换成爪子了。想变回去，把地址栏的 ?paw=1 删掉。",
+    "night": "这个点还没睡。",
+    "year": "这一行是留给手痒的人的。",
+    "lost": "它没走丢，是你一直戳它。",
+    "console": "星绒社区 FuzzStar，非官方的福瑞同好组织。\n能翻到这里，多半是同类。\n开发部、社区部正在招人，去「加入我们」页看看。",
+    "comment": "翻到这里了。要不要来开发部一起写？"
+  },
+  "minecraft": {
+    "name": "暖绒星港",
+    "lead": "星绒社区自己的生存服，机器开着就一直能进，谁都能来。",
+    "status": {
+      "java": "play.fuzstar.net"
+    },
+    "addresses": [
+      {
+        "platform": "java",
+        "label": "Java 版",
+        "host": "play.fuzstar.net",
+        "port": "",
+        "note": "地址填这个就行，端口不用管。"
+      },
+      {
+        "platform": "bedrock",
+        "label": "基岩版",
+        "host": "play.fuzstar.net",
+        "port": "36199",
+        "note": "端口要手动填。目前只对国内网络开放。"
+      }
+    ],
+    "access": [
+      {
+        "title": "正版账号",
+        "body": "<p>用微软账号登录，直接就能进。</p>"
+      },
+      {
+        "title": "皮肤站账号",
+        "body": "<p>在 HMCL、PCL 这类启动器里配好外置登录，直接进，还能用上自己的皮肤。</p>\n<p>认证服务器地址填 <code>https://littleskin.cn/api/yggdrasil</code>。支持 ALI 的启动器直接填 <code>littleskin.cn</code> 也能认出来。</p>"
+      },
+      {
+        "title": "基岩版",
+        "body": "<p>用上面的地址和端口进来就行，和 Java 版进的是同一个世界。</p>"
+      },
+      {
+        "title": "离线账号",
+        "body": "<p>没有正版、也没有皮肤站账号，一样能进，但要先注册一个名字。</p>\n<p>进服后在聊天框输入：</p>\n<pre><code>/register 密码 密码\n</code></pre>\n<p>之后每次进来用 <code>/login 密码</code>。名字被占了就换一个。\n离线账号的名字谁先注册算谁的，别冒用别人的 ID。</p>"
+      }
+    ],
+    "about": "<p>一台长期开着的生存服，想盖房子、想种地、想找块地方挂着，都行。</p>\n<p>双端互通，Java 和基岩版进的是同一个世界。</p>",
+    "faq": [
+      {
+        "q": "进服要白名单吗？",
+        "a": "<p>不用。谁都能进，离线账号注册个名字就行，见上面&quot;怎么进&quot;。</p>"
+      },
+      {
+        "q": "掉线了东西会丢吗？",
+        "a": "<p>服务器开着自动保存，正常掉线不会丢。整块消失一般是客户端崩了没传完，回来再挖一次就好。</p>"
+      },
+      {
+        "q": "可以带朋友来玩吗？",
+        "a": "<p>可以，直接把地址发给他。人多不等于乱，规矩对所有人都一样。</p>"
+      },
+      {
+        "q": "家被人拆了怎么办？",
+        "a": "<p>找管理说时间和坐标，我们会回档修补。也建议把箱子放进信标/黑曜石围起来的地方，防患于未然。</p>"
+      }
+    ],
+    "rules": "<ol>\n<li><strong>别动别人的东西</strong> —— 建筑、箱子、动物都归主人，想用先用聊天问一声。</li>\n<li><strong>别用外挂</strong> —— 飞行、透视、自动挖矿、改客户端都算，用了直接封。</li>\n<li><strong>别拿漏洞刷东西</strong> —— 发现了先说一声，自己拿去刷的，刷出来的一并清掉。</li>\n<li><strong>别把服务器搞卡</strong> —— 大批刷实体、堆机器把 TPS 压下去，影响的是所有人，故意的按最重处理。</li>\n<li><strong>建东西别挡路</strong> —— 公共通道和别人家门口留出来。</li>\n<li><strong>聊天别刷屏</strong> —— 广告、拉人、发外链都不行。</li>\n<li><strong>尊重别人的兽设</strong> —— 不擅自拿去用、拿去改。</li>\n<li><strong>有矛盾找管理</strong> —— 公屏对骂解决不了问题，两边都难看。</li>\n</ol>",
+    "penalty": "<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>情况</th>\n<th>处理</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>刷屏、发广告、挡路、公屏对骂</td>\n<td>管理先提醒；不听则禁言 1–7 天</td>\n</tr>\n<tr>\n<td>辱骂、骚扰，或擅自动用他人兽设</td>\n<td>视情节禁言至封禁</td>\n</tr>\n<tr>\n<td>偷东西、拆别人建筑</td>\n<td>回档修补、物品归还失主，并封禁 3–30 天</td>\n</tr>\n<tr>\n<td>使用外挂、改客户端</td>\n<td>直接封禁，不接受申诉</td>\n</tr>\n<tr>\n<td>利用漏洞刷取物品</td>\n<td>清掉所得后封禁</td>\n</tr>\n<tr>\n<td>故意卡服、崩服</td>\n<td>永久封禁</td>\n</tr>\n</tbody>\n</table>\n</div>",
+    "joinNote": "一个人玩没意思的话，进群喊一声，多半有人在。"
+  },
+  "minecraftGuide": {
+    "lead": "服务器装的东西不少，指令不用背——照着下面敲就行，每条都能点一下直接复制。",
+    "sections": [
+      {
+        "id": "lobby",
+        "title": "主城与进服",
+        "lead": "连上服务器先落在主城，从这里进生存服。",
+        "groups": [
+          {
+            "title": "进生存服",
+            "entries": [
+              {
+                "cmd": "",
+                "desc": "主城里站着一个 NPC，对着它点一下，就传进生存服了。"
+              }
+            ]
+          }
+        ],
+        "note": "<p>主城是所有人进服后的落脚点。\n教程里这些指令都是生存服里的，得先过去再敲。</p>"
+      },
+      {
+        "id": "residence",
+        "title": "领地与财产保护",
+        "lead": "自己盖的东西圈起来才有保护。没圈的地方，别人能动手。",
+        "groups": [
+          {
+            "title": "圈一块自己的地",
+            "entries": [
+              {
+                "cmd": "/res create 名字",
+                "desc": "拿木锄左键点一个角、右键点对角，圈出范围后敲这条，这块地就归你了。"
+              },
+              {
+                "cmd": "/res tp 名字",
+                "desc": "不管人在哪，直接传回自己的领地。"
+              },
+              {
+                "cmd": "/res remove 名字",
+                "desc": "撤掉保护。地里的东西不会没，只是别人又能动了。"
+              }
+            ]
+          },
+          {
+            "title": "让朋友能进来",
+            "entries": [
+              {
+                "cmd": "/res pset 领地名 玩家名 move true",
+                "desc": "让他能进出，但什么都不能改。"
+              },
+              {
+                "cmd": "/res pset 领地名 玩家名 container true",
+                "desc": "让他能开箱子、按门、按按钮。"
+              },
+              {
+                "cmd": "/res pset 领地名 玩家名 build true",
+                "desc": "让他能盖也能拆。想清楚再给。"
+              },
+              {
+                "cmd": "/res pset 领地名 玩家名 remove",
+                "desc": "收回上面给的全部权限。"
+              }
+            ]
+          },
+          {
+            "title": "东西被人动了",
+            "entries": [
+              {
+                "cmd": "/co i",
+                "desc": "打开检查模式，之后对着方块点一下，就能看到它最近被谁动过。再敲一次关掉。"
+              },
+              {
+                "cmd": "/co l 玩家名",
+                "desc": "查某个人最近都动过什么。"
+              }
+            ]
+          }
+        ],
+        "note": "<p>领地指令还有一大堆，<code>/res help</code> 能列出全部。想要某个效果又不知道敲哪条，在群里问一声。\n查记录那两条要求权限，敲了提示没权限的话，找管理开。</p>"
+      },
+      {
+        "id": "teleport",
+        "title": "传送与快捷菜单",
+        "lead": "走远路不用腿着去，家、出生点、别人身边都能直接传。",
+        "groups": [
+          {
+            "title": "家",
+            "entries": [
+              {
+                "cmd": "/sethome 名字",
+                "desc": "把脚下这个位置存成家。名字自己起，可以存好几个。"
+              },
+              {
+                "cmd": "/home 名字",
+                "desc": "传送回家。名字不写就回默认那个。"
+              },
+              {
+                "cmd": "/homelist",
+                "desc": "列出自己设过的所有家，点一下就过去。"
+              },
+              {
+                "cmd": "/delhome 名字",
+                "desc": "删掉不想要的家。想一次清空就敲 <code>/delhome all</code>。"
+              }
+            ]
+          },
+          {
+            "title": "去别的地方",
+            "entries": [
+              {
+                "cmd": "/spawn",
+                "desc": "回出生点。"
+              },
+              {
+                "cmd": "/tpa 玩家名",
+                "desc": "请求传到对方身边，他同意了才过得去。"
+              },
+              {
+                "cmd": "/tpaccept",
+                "desc": "同意别人的传送请求。"
+              },
+              {
+                "cmd": "/tpdecline",
+                "desc": "拒绝别人的传送请求。"
+              },
+              {
+                "cmd": "/warps",
+                "desc": "看服务器设了哪些公共传送点。"
+              },
+              {
+                "cmd": "/warp 名字",
+                "desc": "传到某个公共传送点。"
+              },
+              {
+                "cmd": "/rtp",
+                "desc": "随机扔到野外的某个地方，想换个地方扎根时用。"
+              },
+              {
+                "cmd": "/back",
+                "desc": "回到上一次死掉、或者传送之前的位置。"
+              }
+            ]
+          },
+          {
+            "title": "记不住就敲菜单",
+            "entries": [
+              {
+                "cmd": "/menu",
+                "desc": "弹出功能菜单，上面这些大多能在里面点到，不用记指令。只在生存服能敲，基岩版和 Java 版都用得了。"
+              }
+            ]
+          }
+        ],
+        "note": "<p>收到传送请求时聊天里会弹出同意和拒绝的按钮，点一下就行，不用手打指令。\n指令名字记不全也没关系，敲开头几个字母，聊天框会自己补出来。</p>"
+      },
+      {
+        "id": "light",
+        "title": "走到哪亮到哪",
+        "lead": "手里拿着火把、灯笼这类会发光的东西，周围自动就亮了，不用插在地上。",
+        "groups": [
+          {
+            "title": "怎么用",
+            "entries": [
+              {
+                "cmd": "",
+                "desc": "把手持光源拿在主手或者副手，人走到哪亮到哪，收起来就不亮了。"
+              },
+              {
+                "cmd": "/dynamiclights lock",
+                "desc": "锁住副手的物品，免得探索、吃东西的时候误把手里的灯放下。"
+              },
+              {
+                "cmd": "/dynamiclights toggle",
+                "desc": "关掉自己客户端这边的光照效果。机器吃力的时候用。"
+              }
+            ]
+          }
+        ],
+        "note": "<p>光只发给附近的玩家看，不会真的在世界里放方块，所以不用回收，也不占地方。</p>"
+      },
+      {
+        "id": "mining",
+        "title": "连锁挖矿",
+        "lead": "按住潜行键再挖，一整条矿脉一次收完，不用一格一格啃。",
+        "groups": [
+          {
+            "title": "怎么用",
+            "entries": [
+              {
+                "cmd": "",
+                "desc": "按住潜行键（默认左 Shift），拿对工具挖一块，相连的同类方块会一起掉。"
+              },
+              {
+                "cmd": "",
+                "desc": "不按潜行就是普通挖，一次一块。想小心点、或者给房子留木头的时候用。"
+              }
+            ]
+          }
+        ],
+        "note": ""
+      },
+      {
+        "id": "shop",
+        "title": "开个箱子店",
+        "lead": "想卖东西不用一直挂在群里喊——摆个箱子、标上价，别人自己会来买。",
+        "groups": [
+          {
+            "title": "开一家店",
+            "entries": [
+              {
+                "cmd": "",
+                "desc": "放下一个箱子或者木桶，把要卖的东西拿在手上，<strong>左键</strong>点一下箱子，然后在聊天里输入价格。"
+              },
+              {
+                "cmd": "/shop browse",
+                "desc": "逛全服的商店，看看别人都在卖什么。"
+              }
+            ]
+          },
+          {
+            "title": "买卖和打理",
+            "entries": [
+              {
+                "cmd": "",
+                "desc": "买或者卖的时候，<strong>左键</strong>点箱子旁边那块招牌，再输数量。"
+              },
+              {
+                "cmd": "",
+                "desc": "打理自己的店，<strong>右键</strong>点箱子，开出控制面板，改价、补货、看库存都在里面。"
+              }
+            ]
+          }
+        ],
+        "note": "<p>价格按「小鱼干」算，和 <code>/pay</code> 转的是同一种钱。\n箱子周围的空位要够放招牌，不然店开不起来。\n货卖空的时候你会收到一条带坐标的提醒，照着回去补货就行。</p>"
+      },
+      {
+        "id": "chat",
+        "title": "聊天与个性",
+        "lead": "聊天不只是打字——能分频道、给自己的话上色，还能攒声誉。",
+        "groups": [
+          {
+            "title": "私聊",
+            "entries": [
+              {
+                "cmd": "/msg 玩家名 内容",
+                "desc": "单独跟某个人说。也可以简写成 /m 或者 /w。"
+              },
+              {
+                "cmd": "/r 内容",
+                "desc": "回复上一条私聊，不用再打一遍名字。"
+              },
+              {
+                "cmd": "/ignore 玩家名",
+                "desc": "不想收某人的私聊就屏蔽掉。想解除就敲 /unignore 玩家名。"
+              }
+            ]
+          },
+          {
+            "title": "换频道说话",
+            "entries": [
+              {
+                "cmd": "/channel list",
+                "desc": "看服务器开了哪些频道。"
+              },
+              {
+                "cmd": "/channel join 频道名",
+                "desc": "加入一个频道，之后就能一直在里面说话。"
+              }
+            ]
+          },
+          {
+            "title": "给自己弄点花样",
+            "entries": [
+              {
+                "cmd": "/color",
+                "desc": "打开颜色菜单，换聊天字色，也能换自己名字的颜色。"
+              },
+              {
+                "cmd": "/tags",
+                "desc": "挑一个挂在名字前面的标签，★、❤、🌙 这些。"
+              },
+              {
+                "cmd": "/rep 玩家名",
+                "desc": "给别人点个赞。同一个人 24 小时只能点一次。"
+              },
+              {
+                "cmd": "/rep top",
+                "desc": "看谁的声誉最高。"
+              }
+            ]
+          }
+        ],
+        "note": "<p>聊天开头加个符号就能换频道，不用记指令：</p>\n<ul>\n<li><code>!</code> 全局，所有人都看得到。这是默认频道，不加前缀也是发在这儿</li>\n<li><code>.</code> 本地，只有 100 格以内的玩家看得到</li>\n<li><code>$</code> 交易，用来喊买卖</li>\n<li><code>?</code> 求助，有问题在这儿问</li>\n</ul>"
+      },
+      {
+        "id": "economy",
+        "title": "经济",
+        "lead": "服务器里的钱叫「小鱼干」，能互相转账，也能拿去换聊天装饰。",
+        "groups": [
+          {
+            "title": "余额与转账",
+            "entries": [
+              {
+                "cmd": "/money",
+                "desc": "看自己有多少小鱼干。"
+              },
+              {
+                "cmd": "/money 玩家名",
+                "desc": "看别人有多少小鱼干。"
+              },
+              {
+                "cmd": "/pay 玩家名 数量",
+                "desc": "把小鱼干转给对方。"
+              }
+            ]
+          }
+        ],
+        "note": "<p>小鱼干主要从这几处来：<strong>聊天成就</strong>解锁（越难给的越多）、<strong>聊天小游戏</strong>答对、\n以及签到和在线奖励里附带的那一点——日常够用，想攒大的得靠成就。</p>\n<p>商店里能买到聊天颜色、聊天标签、名字颜色这些东西，价格从一百到一千小鱼干不等。</p>"
+      },
+      {
+        "id": "rewards",
+        "title": "在线奖励与时长",
+        "lead": "上线就有东西拿——签到、挂时长、每周礼包都收在同一个菜单里。",
+        "groups": [
+          {
+            "title": "打开菜单",
+            "entries": [
+              {
+                "cmd": "/rewards",
+                "desc": "奖励全在这里面，点一下就领。每天上线先敲这一下。"
+              },
+              {
+                "cmd": "/playtime",
+                "desc": "看自己累计在线多久，离下一档奖励还差多少。"
+              }
+            ]
+          }
+        ],
+        "note": "<p>菜单里装着这些：</p>\n<ul>\n<li><strong>每日签到</strong> —— 隔 20 小时能领一次，连着签还有额外的梯度奖励</li>\n<li><strong>在线时长奖励</strong> —— 分 1 小时、5 小时、20 小时、60 小时四档，一档领一次</li>\n<li><strong>每周礼包</strong> —— 每周一 18:00 重置，有几率开出稀有物品</li>\n<li><strong>新手礼包</strong> —— 只能领一次，给你起步用的物资</li>\n<li><strong>投票奖励</strong>、<strong>邀请好友</strong> —— 攒够就能领</li>\n</ul>"
+      }
+    ]
+  },
+  "changelog": {
+    "lead": "暖绒星港 2026 年 9 月 25 日开服，这里是开服以来的更新记录。",
+    "entries": [
+      {
+        "date": "2026-10-04",
+        "version": "",
+        "title": "插件、反作弊与权限调整",
+        "body": "<h4>新增</h4>\n<ul>\n<li>连锁挖矿、动态光源、箱子商店</li>\n<li>聊天游戏、聊天商城</li>\n<li>玩家使用 <code>/sb</code> 可关闭计分板</li>\n<li>服务器自动封禁 IP 下账户</li>\n<li>服务器 GUI（<code>server=survival</code>、<code>server=lobby</code>）</li>\n</ul>\n<h4>修正</h4>\n<ul>\n<li>SafeDog 可能导致玩家被错误封禁</li>\n<li>SafeDog 检测到使用矿透的封禁流程</li>\n<li>不正确的权限分配</li>\n<li>错误的管理权限</li>\n</ul>\n<h4>优化</h4>\n<ul>\n<li>WatchDog 封禁方案过于严格</li>\n<li>在错误的地方领取了错误的奖励</li>\n</ul>",
+        "migrate": "从开服版本直接重进服务器即可生效，不需要额外操作。"
+      }
+    ]
+  },
+  "mc": {
+    "config": {
+      "name": "暖绒星港",
+      "nameEn": "FuzStar Harbor",
+      "slogan": "愿你在星港，遇见同好，也遇见自己",
+      "eyebrow": "FuzzStar 旗下 · 兽圈社区 Minecraft 服务器",
+      "intro": "三个风格不同的世界，一群毛茸茸的伙伴。无白名单，进服即玩；Java 版与基岩版互通，随时等你上线。",
+      "seo": {
+        "url": "https://mc.fuzstar.net",
+        "description": "暖绒星港：面向国内兽圈的 Minecraft 社区服务器。生存服、幻形者诅咒、兽化实验室三个世界，Java / 基岩版互通，无白名单直接进入。",
+        "keywords": "暖绒星港,FuzzStar,兽圈,Minecraft服务器,生存服,幻形者诅咒,兽化实验室"
+      },
+      "qq": {
+        "group": "120371716",
+        "joinUrl": "https://qm.qq.com/q/bbhpq1IXu",
+        "note": "QQ 群可加可不加，但强烈建议加上：更新公告、活动通知、踩坑求助都在群里。"
+      },
+      "blueMapUrl": "https://maps.0xnm.cn/",
+      "status": {
+        "enabled": true,
+        "apiBase": "https://sp.fuzstar.net/api/stats",
+        "queries": {
+          "survival": {
+            "host": "play.fuzstar.net",
+            "port": 40025,
+            "type": "java"
+          },
+          "ssc": {
+            "host": "ssc.fuzstar.net",
+            "port": 40025,
+            "type": "java"
+          },
+          "changed": {
+            "host": "changed.fuzstar.net",
+            "port": 40025,
+            "type": "java"
+          }
+        }
+      },
+      "afdian": {
+        "url": "https://ifdian.net/a/nocturnemax"
+      },
+      "banApi": {
+        "base": "https://banapi.fuzstar.net"
+      },
+      "footer": {
+        "disclaimer": "本站为社区服务器官网，与 Mojang Studios 及 Microsoft 无官方关联。"
+      }
+    },
+    "servers": [
+      {
+        "id": "survival",
+        "name": "生存服 · 暖绒大陆",
+        "nickname": "主线世界",
+        "badge": "Purpur 26.3",
+        "tone": "amber",
+        "address": "play.fuzstar.net",
+        "bedrockPort": 36199,
+        "version": "Java 多版本兼容 · 基岩版同地址直连",
+        "tagline": "慢下来，过日子",
+        "description": "星港的主线世界，也是大多数人落脚的地方。圈一块地盖个窝，开一家小店，或者单纯种田钓鱼看日落——这个服只要求一件事：别动别人的东西。",
+        "features": [
+          "领地圈地系统，建筑有完整的操作记录与回溯保护",
+          "玩家商店自由开店，经济由社区自己运转",
+          "技能、职业、宠物三线成长，怎么玩都能变强",
+          "深度附魔与重铸，装备养成有得磨",
+          "跨世界回家、每日签到奖励，日子过得有奔头",
+          "网页在线地图，上班摸鱼也能看看自己的家"
+        ],
+        "fits": "想安家过日子、玩经济、做建筑的玩家。",
+        "image": "/images/servers/survival.webp",
+        "imageAlt": "暖绒大陆的黄昏：麦田、村落、晚霞与远山上的灯塔"
+      },
+      {
+        "id": "ssc",
+        "name": "幻形者诅咒",
+        "nickname": "冒险整合服",
+        "badge": "Fabric 1.20.1",
+        "tone": "sky",
+        "address": "ssc.fuzstar.net",
+        "version": "需要 Fabric 1.20.1 客户端",
+        "tagline": "诅咒落在身上，故事由此开始",
+        "description": "以幻形者诅咒（Shape Shifter Curse）为核心的冒险整合服：你会被诅咒选中，在幻形与本能之间求生，而这个世界远比你想象的大。",
+        "features": [
+          "幻形诅咒玩法为核心，变身即故事",
+          "Terralith 重塑地形，几乎没有重复的风景",
+          "任务线 + 魔法战斗，冒险有章法",
+          "Create 机械、Ad Astra 太空、Aether 天堂三大延伸",
+          "多人协作与探索并重，建议结伴开荒"
+        ],
+        "fits": "喜欢探索、任务和变身设定的冒险玩家。",
+        "image": "/images/servers/ssc.webp",
+        "imageAlt": "幻形者的雾林：幽蓝萤光、巨木与苔藓覆盖的遗迹祭坛"
+      },
+      {
+        "id": "changed",
+        "name": "兽化实验室",
+        "nickname": "主题剧情服",
+        "badge": "Forge 1.20.1",
+        "tone": "rose",
+        "address": "changed.fuzstar.net",
+        "version": "需要 Forge 1.20.1 客户端",
+        "tagline": "别被抓到。抓到就是它们的一员",
+        "description": "基于 Changed 及其全套社区扩展搭建的主题世界，搭配任务系统讲述实验室里的故事——每一次接触，都可能是你兽化的开始。",
+        "features": [
+          "Changed 本体 + 全套社区扩展模组",
+          "任务系统引导剧情与玩法，上手不迷路",
+          "Alex's Mobs 大量新生物，四季轮转的活世界",
+          "系列遗迹结构，地下探索不打瞌睡",
+          "变身后形态各异，接触源需要自己摸索"
+        ],
+        "fits": "熟悉 Changed 设定、想体验变身玩法的玩家。",
+        "image": "/images/servers/changed.webp",
+        "imageAlt": "地下实验室的走廊：青绿色培养罐、管线与昏暗的警示灯"
+      }
+    ],
+    "rules": {
+      "sections": [
+        {
+          "title": "相处之道",
+          "items": [
+            {
+              "title": "尊重每一位玩家",
+              "detail": "不嘲讽、不人身攻击、不开涉及他人的恶意玩笑。圈子不大，抬头不见低头见。"
+            },
+            {
+              "title": "禁止骚扰",
+              "detail": "包括但不限于持续跟随、反复发送打扰信息、未经同意在公开频道传播他人隐私。"
+            },
+            {
+              "title": "公开频道注意内容尺度",
+              "detail": "聊天、昵称、告示牌与建筑上禁止出现色情、血腥滥用及引战内容。社区有底线，请自查。"
+            }
+          ]
+        },
+        {
+          "title": "游戏内",
+          "items": [
+            {
+              "title": "不偷窃、不破坏",
+              "detail": "未经同意拿取他人箱子、破坏他人建筑视为恶意行为。领地内外都有完整的操作记录与回溯保护。"
+            },
+            {
+              "title": "禁止作弊",
+              "detail": "任何形式的作弊客户端、X-Ray、恶意漏洞利用都不被允许。模组客户端请使用服务器允许的辅助范围。"
+            },
+            {
+              "title": "不利用经济漏洞",
+              "detail": "发现商店或系统的漏洞请立即上报管理组，恶意刷取将全额回滚并处罚。"
+            }
+          ]
+        },
+        {
+          "title": "服务端环境",
+          "items": [
+            {
+              "title": "不滥用红石与卡服机制",
+              "detail": "大规模红石机器请先在群里报备，影响服务器 TPS 的机器会被拆除。"
+            },
+            {
+              "title": "挂机遵守规范",
+              "detail": "长时间挂机请使用正常挂机点，禁止多开与脚本挂机。"
+            }
+          ]
+        }
+      ],
+      "ladder": [
+        {
+          "level": "第一次",
+          "action": "提醒与警告",
+          "detail": "绝大多数问题聊清楚就够了。"
+        },
+        {
+          "level": "再犯",
+          "action": "禁言或暂离",
+          "detail": "冷静一下，星港一直都在。"
+        },
+        {
+          "level": "恶意行为",
+          "action": "封禁处理",
+          "detail": "作弊、破坏、骚扰零容忍，记录在案不设变相绕过。"
+        }
+      ],
+      "notice": "规则以 QQ 群内最新公告为准，本页更新可能滞后。对处理结果有异议，欢迎在群内向管理组申诉。"
+    },
+    "docs": [
+      {
+        "slug": "faq",
+        "title": "常见问题 FAQ",
+        "description": "连接、版本、处罚、改名与地图等常见问题解答。",
+        "section": "帮助",
+        "order": 1,
+        "layout": "faq",
+        "html": "<p>常见问题的统一解答。如果这里没有覆盖你的问题，可到 <a href=\"https://qm.qq.com/q/bbhpq1IXu\" target=\"_blank\" rel=\"noopener noreferrer\">QQ 群 120371716</a> 咨询管理。</p>",
+        "toc": [],
+        "faqItems": [
+          {
+            "id": "死亡后物品会掉落吗",
+            "q": "死亡后物品会掉落吗？",
+            "html": "<p>分世界：主世界（暖绒大陆）死亡不掉落；下界、末地与资源世界死亡会在原地生成刻名墓碑，回去挖掘即可取回物品与经验。详见<a href=\"/minecraft/docs/survival#%E6%AD%BB%E4%BA%A1%E4%B8%8E%E5%9D%9F%E5%A2%93\">生存服指南</a>。</p>"
+          },
+          {
+            "id": "冬天作物为什么不长了",
+            "q": "冬天作物为什么不长了？",
+            "html": "<p>季节系统设定冬季室外作物停止生长。把农场搬进室内或加盖屋顶即可继续种植，TAB 栏可查看当前季节与气温。</p>"
+          },
+          {
+            "id": "进服需要白名单吗",
+            "q": "进服需要白名单吗？",
+            "html": "<p>不需要。所有服务器均无白名单，填好地址即可直连。更新与维护通知会在 QQ 群发布。</p>"
+          },
+          {
+            "id": "手机和主机-基岩版-能玩吗",
+            "q": "手机和主机（基岩版）能玩吗？",
+            "html": "<p>可以玩生存服：地址 <code>play.fuzstar.net</code>，端口 <code>36199</code>。两个模组服依赖 Fabric / Forge 加载器，仅限 Java 版。</p>"
+          },
+          {
+            "id": "客户端版本不对能进吗",
+            "q": "客户端版本不对能进吗？",
+            "html": "<ul>\n<li><strong>生存服</strong>：开启了多版本兼容，主流新旧 Java 版本均可进入</li>\n<li><strong>模组服</strong>：严格锁定加载器与版本——幻形者诅咒为 Fabric 1.20.1，兽化实验室为 Forge 1.20.1</li>\n</ul>"
+          },
+          {
+            "id": "对封禁处罚有异议怎么办",
+            "q": "对封禁处罚有异议怎么办？",
+            "html": "<p>先在<a href=\"/minecraft/bans\">封禁公示</a>页面查询处罚原因、期限与处理人，或按玩家名检索。确认有异议时，到 QQ 群联系管理说明游戏名与情况，核实后会处理。</p>"
+          },
+          {
+            "id": "改名后数据还在吗",
+            "q": "改名后数据还在吗？",
+            "html": "<p>改名后首次进服可能被系统识别为新玩家。建议改名前先在群里告知管理，方便协助对齐领地与商店数据。</p>"
+          },
+          {
+            "id": "在线地图能看到什么",
+            "q": "在线地图能看到什么？",
+            "html": "<p><a href=\"https://maps.0xnm.cn/\" target=\"_blank\" rel=\"noopener noreferrer\">在线地图</a>展示生存大陆的地形、建筑与玩家实时位置；领地内的箱子内容等私有信息不会公开显示。</p>"
+          }
+        ]
+      },
+      {
+        "slug": "getting-started",
+        "title": "新手入门指南",
+        "description": "Java 版与基岩版客户端准备、服务器地址与连接问题排查。",
+        "section": "入门",
+        "order": 1,
+        "html": "<p>暖绒星港不设白名单和入服审批，准备好对应版本的客户端即可直连。</p>\n<h2 id=\"选择服务器\">选择服务器</h2>\n<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>服务器</th>\n<th>地址</th>\n<th>客户端要求</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>生存服 · 暖绒大陆</td>\n<td><code>play.fuzstar.net</code></td>\n<td>Java 多版本兼容，或基岩版（端口 <code>36199</code>）</td>\n</tr>\n<tr>\n<td>幻形者诅咒</td>\n<td><code>ssc.fuzstar.net</code></td>\n<td>Java 版 Fabric 1.20.1</td>\n</tr>\n<tr>\n<td>兽化实验室</td>\n<td><code>changed.fuzstar.net</code></td>\n<td>Java 版 Forge 1.20.1</td>\n</tr>\n</tbody>\n</table>\n</div><p>生存、建筑与社交选生存服；模组剧情与变身玩法选幻形者诅咒或兽化实验室。</p>\n<h2 id=\"准备客户端\">准备客户端</h2>\n<h3 id=\"生存服-java-版\">生存服（Java 版）</h3>\n<p>使用任意主流版本的 Java 版客户端即可。服务器开启了多版本兼容，不需要刻意匹配特定小版本号。</p>\n<h3 id=\"模组服-java-版\">模组服（Java 版）</h3>\n<ul>\n<li><strong>幻形者诅咒</strong>：需要 <strong>Fabric 1.20.1</strong> 加载器</li>\n<li><strong>兽化实验室</strong>：需要 <strong>Forge 1.20.1</strong> 加载器</li>\n</ul>\n<p>推荐使用 HMCL、PCL 等启动器新建对应版本与加载器的游戏实例。进服所需补充模组以 QQ 群公告的「进服必装」清单为准。</p>\n<h3 id=\"生存服-基岩版\">生存服（基岩版）</h3>\n<p>手机、主机或 Windows 基岩版均可进入生存服：</p>\n<ul>\n<li>服务器地址：<code>play.fuzstar.net</code></li>\n<li>端口：<strong><code>36199</code></strong>（注意不是 Java 版默认的 19132 或模组服端口）</li>\n</ul>\n<h2 id=\"添加服务器\">添加服务器</h2>\n<ol>\n<li>打开游戏，进入 <strong>多人游戏 → 添加服务器</strong></li>\n<li>粘贴上表对应的服务器地址；基岩版同时填写端口 <code>36199</code></li>\n<li>保存并连接，进入后查看出生点告示牌与 <code>/menu</code> 主菜单</li>\n</ol>\n<h2 id=\"加入-qq-群\">加入 QQ 群</h2>\n<p>版本更新、维护时间与模组补装通知都通过 QQ 群发布，建议进服前加入：<a href=\"https://qm.qq.com/q/bbhpq1IXu\" target=\"_blank\" rel=\"noopener noreferrer\">QQ 群 120371716</a>。</p>\n<h2 id=\"连接问题排查\">连接问题排查</h2>\n<ul>\n<li><strong>提示版本不匹配</strong>：生存服换一个 Java 版本重试；模组服核对客户端版本与加载器是否为 Fabric 1.20.1 / Forge 1.20.1</li>\n<li><strong>连接超时</strong>：检查地址拼写（如 <code>play.fuzstar.net</code>）；基岩版确认端口填的是 <code>36199</code></li>\n<li><strong>提示模组缺失</strong>：按群公告「进服必装」清单补齐客户端模组</li>\n<li><strong>被踢出并显示处罚信息</strong>：处罚原因可在<a href=\"/minecraft/bans\">封禁公示</a>查询，如有疑问到 QQ 群联系管理核对</li>\n</ul>",
+        "toc": [
+          {
+            "id": "选择服务器",
+            "text": "选择服务器",
+            "level": 2
+          },
+          {
+            "id": "准备客户端",
+            "text": "准备客户端",
+            "level": 2
+          },
+          {
+            "id": "生存服-java-版",
+            "text": "生存服（Java 版）",
+            "level": 3
+          },
+          {
+            "id": "模组服-java-版",
+            "text": "模组服（Java 版）",
+            "level": 3
+          },
+          {
+            "id": "生存服-基岩版",
+            "text": "生存服（基岩版）",
+            "level": 3
+          },
+          {
+            "id": "添加服务器",
+            "text": "添加服务器",
+            "level": 2
+          },
+          {
+            "id": "加入-qq-群",
+            "text": "加入 QQ 群",
+            "level": 2
+          },
+          {
+            "id": "连接问题排查",
+            "text": "连接问题排查",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "slug": "survival",
+        "title": "生存服指南",
+        "description": "暖绒大陆的领地、经济、季节、坟墓与成长系统说明。",
+        "section": "玩法指南",
+        "order": 1,
+        "html": "<p>生存服（暖绒大陆）是星港的主世界，以领地建设、玩家经济和休闲生存为主，不设强制进度目标。</p>\n<h2 id=\"领地与建筑\">领地与建筑</h2>\n<p>服务器提供领地圈地系统，圈定区域内的建筑、箱子和作物仅限本人及授权玩家操作，所有改动都有记录可追溯。</p>\n<p>圈地前建议先勘察地形；在别人领地附近建房或扩地时，先与邻居沟通边界。</p>\n<h2 id=\"赚钱与商店\">赚钱与商店</h2>\n<ul>\n<li><strong>玩家商店</strong>：在公共商业街租铺位，或在自家领地门口挂收购、售货，价格自定</li>\n<li><strong>系统收购商店</strong>：不想开店可以直接把资源卖给收购商店换取金币</li>\n<li><strong>拍卖行</strong>：使用 <code>/ah</code> 挂单出售物品，全服可见，支持离线交易</li>\n</ul>\n<p>新手攒钱顺序：采集基础资源 → 卖给系统收购店 → 攒够本金后开店或挂拍卖行。</p>\n<h2 id=\"季节系统\">季节系统</h2>\n<p>TAB 栏实时显示当前季节与气温。季节会影响玩法：冬季室外作物停止生长，酷暑需要注意中暑。冬天可以把农场搬进室内或加盖屋顶维持生产。</p>\n<h2 id=\"死亡与坟墓\">死亡与坟墓</h2>\n<p>死亡惩罚按世界区分：</p>\n<ul>\n<li><strong>主世界（暖绒大陆）</strong>：死亡不掉落物品</li>\n<li><strong>下界、末地与资源世界</strong>：死亡后原地生成刻名墓碑，保存物品与经验；回到死亡点挖掘墓碑即可取回</li>\n</ul>\n<p>墓碑会随时间自然消失，死亡后请尽快回去领取。</p>\n<h2 id=\"姿势与社交\">姿势与社交</h2>\n<p><code>/sit</code> 坐下、<code>/lay</code> 躺下、<code>/crawl</code> 爬行；空手右键楼梯、台阶或地毯也能直接坐下。躺着可以加速夜晚跳过。</p>\n<h2 id=\"成长系统\">成长系统</h2>\n<ul>\n<li><strong>技能</strong>：挖矿、伐木、农耕、钓鱼等行为都会提升对应技能等级，提供暴击掉落、双倍产出等加成</li>\n<li><strong>职业</strong>：通过 <code>/jobs</code> 领取职业，从事对应工作可获得额外工资，可随时更换</li>\n<li><strong>任务</strong>：包含新手引导链与每日任务，详见<a href=\"/minecraft/docs/daily\">生存日常手册</a></li>\n<li><strong>宠物</strong>：可培养跟随作战的宠物伙伴，宠物通过签到里程碑解锁</li>\n<li><strong>附魔与重铸</strong>：支持自定义附魔与词条重铸，用于调整装备属性</li>\n</ul>\n<h2 id=\"常用入口与在线地图\">常用入口与在线地图</h2>\n<ul>\n<li><strong>主菜单</strong>：游戏内输入 <code>/menu</code> 打开全部玩法入口</li>\n<li><strong>回大厅</strong>：输入 <code>/hub</code></li>\n<li><strong>在线地图</strong>：网页版<a href=\"https://maps.0xnm.cn/\" target=\"_blank\" rel=\"noopener noreferrer\">在线地图</a>可查看整个生存大陆的地形、建筑与玩家实时位置</li>\n</ul>\n<h2 id=\"公共规则\">公共规则</h2>\n<ul>\n<li>不要拿取或破坏他人财物；领地外区域同样有操作记录回溯</li>\n<li>出生点、商业街等公共区域遵守现场告示牌规则</li>\n<li>圈地不要紧贴他人家门口或扩建边界，留出通行空间</li>\n</ul>",
+        "toc": [
+          {
+            "id": "领地与建筑",
+            "text": "领地与建筑",
+            "level": 2
+          },
+          {
+            "id": "赚钱与商店",
+            "text": "赚钱与商店",
+            "level": 2
+          },
+          {
+            "id": "季节系统",
+            "text": "季节系统",
+            "level": 2
+          },
+          {
+            "id": "死亡与坟墓",
+            "text": "死亡与坟墓",
+            "level": 2
+          },
+          {
+            "id": "姿势与社交",
+            "text": "姿势与社交",
+            "level": 2
+          },
+          {
+            "id": "成长系统",
+            "text": "成长系统",
+            "level": 2
+          },
+          {
+            "id": "常用入口与在线地图",
+            "text": "常用入口与在线地图",
+            "level": 2
+          },
+          {
+            "id": "公共规则",
+            "text": "公共规则",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "slug": "daily",
+        "title": "生存日常手册",
+        "description": "签到、任务、职业技能与赚钱路线说明。",
+        "section": "玩法指南",
+        "order": 2,
+        "html": "<p>生存服的玩法入口集中在主菜单 <code>/menu</code>。日常收益主要来自签到、任务、职业工资和资源出售。</p>\n<h2 id=\"每日签到\">每日签到</h2>\n<p>打开 <code>/menu</code> 点击<strong>每日签到</strong>（或输入 <code>/rewards</code>）领取每日奖励。连续签到奖励递增，签到里程碑可解锁宠物蛋（见下文）。</p>\n<h2 id=\"任务板\">任务板</h2>\n<p>输入 <code>/quests</code> 或在 <code>/menu</code> 中打开任务板，分为两条线：</p>\n<ul>\n<li><strong>新手引导链</strong>：砍树 → 挖石 → 铁器 → 建家 → 狩猎 → 钻石，共六个阶段，完成后自动发放奖励，不会重置</li>\n<li><strong>每日任务</strong>：每天早上 <strong>6:00</strong> 刷新，包含挖矿、狩猎、钓鱼、农活四类，每天各一条</li>\n</ul>\n<h2 id=\"职业与技能\">职业与技能</h2>\n<ul>\n<li><strong>职业广场</strong>（<code>/jobs</code>）：领取一份职业后，从事对应工作可获得额外工资，随时可以更换</li>\n<li><strong>技能面板</strong>（<code>/skills</code>）：查看挖矿、农耕、战斗、钓鱼等技能的等级与加成</li>\n</ul>\n<h2 id=\"赚钱路线\">赚钱路线</h2>\n<ol>\n<li><strong>系统收购商店</strong>：出售基础资源换金币，收入稳定</li>\n<li><strong>玩家商店</strong>：租铺位开店，自定义收购与售价</li>\n<li><strong>拍卖行</strong>：使用 <code>/ah</code> 挂单，或参与限时竞价</li>\n<li><strong>钓鱼出售</strong>：出售鱼获，稀有鱼价值更高，见<a href=\"/minecraft/docs/fishing\">钓鱼完全指南</a></li>\n</ol>\n<h2 id=\"其他日常功能\">其他日常功能</h2>\n<ul>\n<li><strong>宠物</strong>：<code>/pets</code> 打开宠物菜单；老虎、骷髅、烈焰、岩浆怪、掠夺者、海蛇、吸血鬼共七只宠物通过签到里程碑依次解锁（第 7、14、21、28 天分别解锁）</li>\n<li><strong>礼包码</strong>：输入 <code>/code</code> 后填写兑换码领取奖励，例如新手码 <code>WELCOME</code></li>\n<li><strong>跨服回家</strong>：支持设置多个家点传送；回大厅输入 <code>/hub</code></li>\n<li><strong>粒子特效</strong>：<code>/menu</code> 中的粒子工坊（或 <code>/pp</code>）可切换随身特效</li>\n</ul>",
+        "toc": [
+          {
+            "id": "每日签到",
+            "text": "每日签到",
+            "level": 2
+          },
+          {
+            "id": "任务板",
+            "text": "任务板",
+            "level": 2
+          },
+          {
+            "id": "职业与技能",
+            "text": "职业与技能",
+            "level": 2
+          },
+          {
+            "id": "赚钱路线",
+            "text": "赚钱路线",
+            "level": 2
+          },
+          {
+            "id": "其他日常功能",
+            "text": "其他日常功能",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "slug": "fishing",
+        "title": "钓鱼完全指南",
+        "description": "水域分类、鱼类图鉴、卖鱼加成与钓鱼大赛规则说明。",
+        "section": "玩法指南",
+        "order": 3,
+        "html": "<p>钓鱼是生存服的独立玩法，包含十个水域分类和一百种鱼类，每条鱼都有独立名称、稀有度和图鉴记录。</p>\n<p>入口：主菜单 <code>/menu</code> 中的<strong>钓鱼小屋</strong>，或输入 <code>/fish</code>（别名 <code>/lfish</code>）。</p>\n<h2 id=\"水域与鱼种\">水域与鱼种</h2>\n<p>大陆水域被划分为十个分类，不同水域出产不同的鱼类（如河边、湖心、深海、熔岩等）。想收集完整图鉴需要前往不同水域垂钓。</p>\n<h2 id=\"鱼类图鉴\">鱼类图鉴</h2>\n<p>钓获的鱼会自动记入图鉴并显示稀有度与段位。普通鱼主要用作食材和出售换钱，稀有鱼偏向收藏。</p>\n<h2 id=\"卖鱼与加成\">卖鱼与加成</h2>\n<ul>\n<li>背包中的鱼获可随时出售换钱</li>\n<li><strong>批量出售有加成</strong>：攒够一批再统一出售比单条零卖更划算</li>\n<li>钓鱼搭配钓鱼职业技能工资，是前期稳定的收入来源之一</li>\n</ul>\n<h2 id=\"鱼饵与钓点\">鱼饵与钓点</h2>\n<ul>\n<li><strong>鱼饵</strong>：使用鱼饵可提升钓获高品质鱼类的概率</li>\n<li><strong>钓点</strong>：地图部分水域分布有特定钓点，在对应钓点垂钓更容易出稀有鱼</li>\n</ul>\n<h2 id=\"鱼笼\">鱼笼</h2>\n<p>鱼笼为赞助专属道具，可放置在水中定期自动收获鱼获，适合离线或挂机时使用。</p>\n<h2 id=\"钓鱼大赛\">钓鱼大赛</h2>\n<p>不定期开放，常见赛制包括：</p>\n<ul>\n<li><strong>最大鱼</strong>：单条重量或尺寸最高</li>\n<li><strong>最稀有</strong>：钓获稀有度最高</li>\n<li><strong>总重竞重</strong>：规定时间内总重量最高</li>\n</ul>\n<p>比赛期间屏幕上方会显示 Boss 血条倒计时，开赛时间通过 QQ 群公告通知。</p>",
+        "toc": [
+          {
+            "id": "水域与鱼种",
+            "text": "水域与鱼种",
+            "level": 2
+          },
+          {
+            "id": "鱼类图鉴",
+            "text": "鱼类图鉴",
+            "level": 2
+          },
+          {
+            "id": "卖鱼与加成",
+            "text": "卖鱼与加成",
+            "level": 2
+          },
+          {
+            "id": "鱼饵与钓点",
+            "text": "鱼饵与钓点",
+            "level": 2
+          },
+          {
+            "id": "鱼笼",
+            "text": "鱼笼",
+            "level": 2
+          },
+          {
+            "id": "钓鱼大赛",
+            "text": "钓鱼大赛",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "slug": "ssc",
+        "title": "幻形者诅咒指南",
+        "description": "Shape Shifter Curse 整合服的诅咒机制、任务线与模组方向。",
+        "section": "玩法指南",
+        "order": 4,
+        "html": "<p>幻形者诅咒（SSC）是以 <strong>Shape Shifter Curse</strong> 为核心的 Fabric 1.20.1 冒险整合服，围绕诅咒变身、探索与战斗展开。</p>\n<h2 id=\"诅咒与变身\">诅咒与变身</h2>\n<ul>\n<li><strong>触发</strong>：进入世界后可能受到诅咒影响，具体触发条件（时间、天气、特定生物等）需要自行观察</li>\n<li><strong>形态差异</strong>：不同变身形态拥有不同能力与弱点，例如移动速度、夜视能力或操作限制</li>\n<li><strong>本能影响</strong>：部分形态会附带饥饿、畏光或行为冲动等负面效果，需要注意管理</li>\n<li><strong>解除与控制</strong>：世界内存在解除或控制诅咒的手段，可通过探索与任务线解锁</li>\n</ul>\n<p>新手建议：出生后先准备食物与火把，在天黑前挖好庇护所。</p>\n<h2 id=\"地形与世界生成\">地形与世界生成</h2>\n<p>地形由 <strong>Terralith</strong> 重塑，包含黑森林、结晶洞窟、苔原等特殊群系，探索范围与地形变化比原版更大。</p>\n<h2 id=\"任务与战斗\">任务与战斗</h2>\n<ul>\n<li><strong>Simple Quests 任务线</strong>：引导前期生存、诅咒机制认知与探索方向，跟随任务可避免卡关</li>\n<li><strong>Spell Engine 魔法</strong>：包含法杖、法术构建与属性搭配，可通过任务线获得第一根法杖</li>\n<li><strong>战斗强度</strong>：夜间敌对生物较强，前期避免无装备外出</li>\n</ul>\n<h2 id=\"主要模组方向\">主要模组方向</h2>\n<ul>\n<li><strong>Create 机械</strong>：流水线自动化、机械装置与机械炮塔</li>\n<li><strong>Ad Astra 太空</strong>：制造火箭并前往月球等天体</li>\n<li><strong>Aether 天境</strong>：建造天境之门前往天堂维度探索</li>\n</ul>\n<h2 id=\"多人开荒建议\">多人开荒建议</h2>\n<p>双人或多人结伴开荒效率更高：一人变身失控时，队友可以协助控制或带回基地。找队友可在 <a href=\"https://qm.qq.com/q/bbhpq1IXu\" target=\"_blank\" rel=\"noopener noreferrer\">QQ 群 120371716</a> 喊话组队。</p>\n<p><strong>客户端要求</strong>：Java 版 Fabric 1.20.1，服务器地址 <code>ssc.fuzstar.net</code>，必装模组见群公告。详细进服步骤见<a href=\"/minecraft/docs/getting-started\">新手入门指南</a>。</p>",
+        "toc": [
+          {
+            "id": "诅咒与变身",
+            "text": "诅咒与变身",
+            "level": 2
+          },
+          {
+            "id": "地形与世界生成",
+            "text": "地形与世界生成",
+            "level": 2
+          },
+          {
+            "id": "任务与战斗",
+            "text": "任务与战斗",
+            "level": 2
+          },
+          {
+            "id": "主要模组方向",
+            "text": "主要模组方向",
+            "level": 2
+          },
+          {
+            "id": "多人开荒建议",
+            "text": "多人开荒建议",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "slug": "changed",
+        "title": "兽化实验室指南",
+        "description": "基于 Changed 的 Forge 主题剧情服机制、任务与生存要点。",
+        "section": "玩法指南",
+        "order": 5,
+        "html": "<p>兽化实验室是基于 <strong>Changed</strong> 及其社区扩展（TrueTransfur、additional_transfurs、ChangedSynergy 等）搭建的 Forge 1.20.1 主题剧情服。</p>\n<blockquote>\n<p>别被抓到。被抓到就会被转形为它们的一员。</p>\n</blockquote>\n<h2 id=\"核心机制-转形-transfur\">核心机制：转形（Transfur）</h2>\n<ul>\n<li><strong>接触源</strong>：世界中存在白色胶状生物、乳胶池、特殊方块与陷阱，接触后可能触发转形</li>\n<li><strong>形态与控制</strong>：转形后的形态由接触源决定（如猫科、鲨鱼等），部分状态下玩家控制权会受限</li>\n<li><strong>解除转形</strong>：解除手段存在但稀缺，寻找解除方法是主要目标之一</li>\n<li><strong>习性观察</strong>：不同转形源有固定活动区域与行为规律，接近前先观察</li>\n</ul>\n<h2 id=\"任务与剧情\">任务与剧情</h2>\n<p>使用 <strong>Heracles 任务系统</strong>串联实验室探索线，从苏醒点推进至深层区域。任务书同时承担新手教程与剧情提示的作用，遇到卡关先翻任务书。</p>\n<h2 id=\"世界与生物\">世界与生物</h2>\n<ul>\n<li><strong>Alex's Mobs</strong>：加入蜜獾等真实系及幻想系新生物，部分掠食者会主动追击玩家</li>\n<li><strong>Serene Seasons</strong>：季节影响探索，冬季湖面结冰、作物停止生长</li>\n<li><strong>Yung's 系列</strong>：重制原版地下矿井、地牢等结构，探索内容更多</li>\n</ul>\n<h2 id=\"探索要点\">探索要点</h2>\n<ol>\n<li>走廊拐角减速，避免正面撞上胶状生物</li>\n<li>注意听环境音：胶状生物在安静环境中的行动声音较明显</li>\n<li>组队探索时一人引开注意力、一人开路更稳；单人则以潜行和规避为主</li>\n<li>死亡后任务进度保留，可从苏醒点重新出发</li>\n</ol>\n<p><strong>客户端要求</strong>：Java 版 Forge 1.20.1，服务器地址 <code>changed.fuzstar.net</code>，模组清单见群公告。进服步骤见<a href=\"/minecraft/docs/getting-started\">新手入门指南</a>。</p>",
+        "toc": [
+          {
+            "id": "核心机制-转形-transfur",
+            "text": "核心机制：转形（Transfur）",
+            "level": 2
+          },
+          {
+            "id": "任务与剧情",
+            "text": "任务与剧情",
+            "level": 2
+          },
+          {
+            "id": "世界与生物",
+            "text": "世界与生物",
+            "level": 2
+          },
+          {
+            "id": "探索要点",
+            "text": "探索要点",
+            "level": 2
+          }
+        ]
+      }
+    ],
+    "news": [
+      {
+        "slug": "2026-12-06-economy-shop-auction",
+        "title": "拍卖行上线｜系统商店全面中文化",
+        "description": "全球挂单拍卖行 /ah 上线，一口价 + 限时竞价、3% 交易税回收金币；系统商店 315 件商品全中文命名，GUI 与提示彻底汉化。",
+        "date": "2026-12-06T00:00:00.000Z",
+        "tag": "更新",
+        "html": "<p>生存服的经济系统今天补上了最后两块拼图：<strong>全球拍卖行</strong>和<strong>看得懂的系统商店</strong>。从今天起，东西不仅能卖，还能卖得明白。</p>\n<h2 id=\"全球拍卖行-ah\">全球拍卖行 /ah</h2>\n<p>游戏内敲 <code>/ah</code>，打开全服通用挂单货架——跟街边箱子店（QuickShop）不是一回事：箱子店得占地、得等人路过，拍卖行是<strong>离线挂单、全服可见、支持搜索</strong>。</p>\n<ul>\n<li><strong>一口价 + 限时竞价</strong>：一口价挂 48 小时，竞价 2 小时、压哨出价自动延时 60 秒</li>\n<li><strong>拆量购买</strong>：不用整组买，散装友好</li>\n<li><strong>3% 交易税</strong>：每笔成交自动销毁金币，又多了一个回收口</li>\n<li><strong>成交自动到账</strong>：卖完不用跑回去领，钱直接进背包余额</li>\n<li><strong>赞助专属 20 槽位</strong>：普通玩家 10 个挂单位，赞助组翻倍</li>\n</ul>\n<p>主菜单第 5 排也加了金锭图标的「拍卖行」按钮，点一下直达。挂单用不着实体展示框——没有满世界飘标签的视觉噪音，干净。</p>\n<h2 id=\"系统商店-shop-全面中文化\">系统商店 /shop 全面中文化</h2>\n<p>之前打开商店，分类叫 &quot;Gear&quot;、商品叫 &quot;Diamond Sword&quot;、按钮写着 &quot;Next Page&quot;——英文客户端看着还算正常，中文玩家就比较出戏了。这次翻了个底朝天：</p>\n<ul>\n<li><strong>9 个分类全中文</strong>：方块、彩色方块、染料、食物、装备、矿物、生物掉落、自然、红石</li>\n<li><strong>315 件商品全中文命名</strong>：钻石剑、浅蓝混凝土、闪烁的西瓜片……按原版官方译名对照，颜色材质组合也一个不落</li>\n<li><strong>GUI 全中文</strong>：购买/出售菜单、翻页按钮、数量设置、确认/取消、价格显示，全部换上中文</li>\n<li><strong>提示消息全中文</strong>：买不起、卖不掉、库存售罄、限购次数，说的都是人话</li>\n</ul>\n<p>有个技术细节值得说一句：商品显示名走的是<strong>客户端语言</strong>，服务端语言文件管不到。这次是给每件商品单独配了中文展示名——你用英文客户端进游戏，商店里的东西照样显示中文，而且背包里的原版物品还能正常出售，两不耽误。</p>\n<h2 id=\"权限与交易修复\">权限与交易修复</h2>\n<ul>\n<li>修复了系统商店 /shop 打不开、商品点购买提示无权限的问题</li>\n<li>商店与拍卖行的玩家权限现已在生存服正确生效，重进游戏即可</li>\n</ul>\n<hr>\n<p>从产出到流通，星港经济这条链现在是：<strong>职业/任务产币 → 系统商店平价回收 → 拍卖行玩家自由流通（抽税）→ QuickShop 街边小店 → 地租抽水</strong>。钱有进有出，市场才活得起来。</p>\n<p>拍卖行刚开张，挂单规则和税率会按运行情况微调。有建议或者发现 bug，欢迎 QQ 群喊一声。祝各位交易顺利。</p>",
+        "toc": [
+          {
+            "id": "全球拍卖行-ah",
+            "text": "全球拍卖行 /ah",
+            "level": 2
+          },
+          {
+            "id": "系统商店-shop-全面中文化",
+            "text": "系统商店 /shop 全面中文化",
+            "level": 2
+          },
+          {
+            "id": "权限与交易修复",
+            "text": "权限与交易修复",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "slug": "2026-12-06-pets-and-codes",
+        "title": "宠物系统上线｜礼包码与全面汉化",
+        "description": "七只宠物蛋终于有了获取途径，签到里程碑即可集齐；三组礼包码上线，EcoPets 与 Reforges 界面全面汉化，曾经吃灰的宠物系统正式复活。",
+        "date": "2026-12-06T00:00:00.000Z",
+        "tag": "更新",
+        "html": "<p>上午把经济系统补齐，下午轮到<strong>玩法</strong>。这次修的是一个藏了很久的问题：宠物插件早就在服务器里躺着，配置也做好了，但玩家压根拿不到宠物蛋——七只宠物，纯摆设。今天这事儿了结了。</p>\n<h2 id=\"七只宠物-终于能养了\">七只宠物，终于能养了</h2>\n<p>EcoPets 里其实早就配好了七只宠物：老虎、骷髅、烈焰、岩浆怪、掠夺者、海蛇、吸血鬼。每只都有自己的等级、效果和升级奖励。问题是宠物蛋全部设为不可合成，也没有任何发放渠道——等于一扇锁着的门，钥匙从来没发出去过。</p>\n<p>这里有个小坑：烈焰和老虎共用同一种蛋材质，靠内部数据区分。所以直接在商店里卖原版蛋是不行的，买回去也孵不出东西。这次走了正确的发放方式，确保每只蛋都是货真价实、能放置解锁的。</p>\n<h3 id=\"获取方式-每日签到里程碑\">获取方式：每日签到里程碑</h3>\n<p>第 7 天领老虎，第 14 天骷髅 + 烈焰，第 21 天海蛇 + 掠夺者，第 28 天吸血鬼 + 岩浆怪——七只全在签到里，坚持签到就能集齐。宠物蛋不单独发放、也不在商店售卖，想养齐就得踏踏实实签到。</p>\n<p>拿到蛋之后，往地上一放就解锁，按 <code>/pets</code> 打开宠物菜单切换、查看等级进度。养满级还有额外奖励等着你。</p>\n<h2 id=\"礼包码系统上线\">礼包码系统上线</h2>\n<p>游戏里敲 <code>/code</code>，输入代码就能领奖——新手福利、赞助专属、周末活动，一共三组码：</p>\n<div class=\"table-wrap\"><table>\n<thead>\n<tr>\n<th>兑换码</th>\n<th>内容</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>WELCOME</code></td>\n<td>100 小鱼干 + 铁镐/面包/火把 + 老虎宠物蛋（每人一次）</td>\n</tr>\n<tr>\n<td><code>SPONSOR</code></td>\n<td>500 小鱼干 + 附魔金苹果 + 10 级吸血鬼宠物（赞助专属）</td>\n</tr>\n<tr>\n<td><code>WEEKEND</code></td>\n<td>抽奖码：70% 得 80 小鱼干，30% 得 200 小鱼干</td>\n</tr>\n</tbody>\n</table>\n</div><p>每组码每人限领一次，大小写不敏感，赞助码需要对应权限。<code>WEEKEND</code> 是活动码，年底过期——以后搞活动随时可以发新码，不用改插件。</p>\n<h2 id=\"汉化补漏\">汉化补漏</h2>\n<p>EcoPets 和 Reforges 的消息文件早就是中文了，但<strong>界面按钮和说明文字是写死在配置里的</strong>，之前一直漏着。这次一并翻了：宠物菜单的&quot;效果&quot;&quot;进度&quot;&quot;点击激活&quot;&quot;收回宠物&quot;&quot;确认收回&quot;，重铸菜单的&quot;重铸物品&quot;&quot;价格&quot;&quot;此物品无法重铸&quot;……全部换上中文。</p>\n<p>顺手拆了个雷：Reforges 原配置里有个没闭合引号的字符串，这次触发了解析错误，已修好。</p>\n<hr>\n<p>现在生存服的玩法轮廓越来越清楚了：白天做职业任务赚小鱼干，签到攒宠物，礼包码领启动资源，装备靠重铸和附魔慢慢养，东西拿去商店或拍卖行流通。<strong>宠物是长线陪伴，礼包码是即时惊喜</strong>，两条线一起把日常填得更满。</p>\n<p>组队养宠、全套图鉴收集这些玩法后面看情况加。有任何建议或者发现哪只宠物领不到，QQ 群反馈。</p>",
+        "toc": [
+          {
+            "id": "七只宠物-终于能养了",
+            "text": "七只宠物，终于能养了",
+            "level": 2
+          },
+          {
+            "id": "获取方式-每日签到里程碑",
+            "text": "获取方式：每日签到里程碑",
+            "level": 3
+          },
+          {
+            "id": "礼包码系统上线",
+            "text": "礼包码系统上线",
+            "level": 2
+          },
+          {
+            "id": "汉化补漏",
+            "text": "汉化补漏",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "slug": "2026-12-05-bans-and-sponsor-live",
+        "title": "封禁公示与赞助名单上线",
+        "description": "官网新增封禁公示页（直连处罚数据库）与爱发电感谢名单，处罚全程公开透明。",
+        "date": "2026-12-05T00:00:00.000Z",
+        "tag": "更新",
+        "html": "<p>官网这次更新加了两块内容：</p>\n<p><strong><a href=\"/minecraft/bans\">封禁公示</a></strong>——处罚记录直接读自服务器处罚数据库，谁被封了、为什么、多久、谁处理的，全部摊开。页面每 30 秒自动刷新，临时封禁到期会自动标记为&quot;已到期&quot;。有异议走 QQ 群申诉，管理组看得比谁都仔细。</p>\n<p><strong><a href=\"https://ifdian.net/a/nocturnemax\" target=\"_blank\" rel=\"noopener noreferrer\">爱发电主页</a></strong>——想给星港添灯油，可以在这里找到我们。每一份支持都记在心里。</p>\n<p>两块内容都是自动更新的，不需要任何人手动维护——这也正是它们该有的样子。</p>",
+        "toc": []
+      },
+      {
+        "slug": "2026-12-05-survival-winter-update",
+        "title": "生存服冬季大更新：主菜单、任务线、Boss 与钓鱼玩法上线",
+        "description": "主菜单 /menu 一键直达、新手任务链与每日任务、六只自定义 Boss、百鱼图鉴钓鱼系统、坐躺爬姿势与死亡坟墓——冬季的星港热闹起来了。",
+        "date": "2026-12-05T00:00:00.000Z",
+        "tag": "更新",
+        "html": "<p>星港入冬第一天，生存服迎来一波大更新。老规矩，功能全部中文化，进来就能玩。</p>\n<h2 id=\"主菜单-menu\">主菜单 /menu</h2>\n<p>游戏内敲 <code>/menu</code>，六行玻璃边框的主菜单把所有玩法入口串成一页：<strong>职业广场</strong>（边玩边赚）、<strong>技能面板</strong>、<strong>任务板</strong>、<strong>每日签到</strong>、<strong>钓鱼小屋</strong>、<strong>粒子工坊</strong>。赞助殿堂也挂在菜单里，赞助者进门就是金色入口。</p>\n<h2 id=\"任务系统\">任务系统</h2>\n<p>任务板分两条线：</p>\n<ul>\n<li><strong>新手引导链</strong>：砍树 → 挖石 → 铁器 → 建家 → 狩猎 → 钻石，六个任务一气呵成，完成自动发奖励，不重置</li>\n<li><strong>每日任务</strong>：每天早上 6:00 刷新，挖矿、狩猎、钓鱼、农活各一条，日拱一卒</li>\n</ul>\n<p>任务完成有全屏播报和音效，进度在任务板里一目了然。</p>\n<h2 id=\"六只自定义-boss\">六只自定义 Boss</h2>\n<p>野外偶遇请自求多福——<strong>沼泽哀魂、余烬之狐、霜狱守卫、空心之王、潮汐潜行者、虚空幼体</strong>已入驻生存服，各自镇守沼泽、洞穴与海岸线，有自己的战斗喊话和小怪掉落。两名 Boss 会定时现身固定场地，蹲点请提前踩好刷新点。</p>\n<h2 id=\"钓鱼系统上线\">钓鱼系统上线</h2>\n<p>钓鱼不再是等浮标——全新的钓鱼玩法包含：</p>\n<ul>\n<li><strong>十个水域分类、一百种鱼</strong>：从极光鳟到深海巨物，全中文图鉴，稀有度与段位齐全</li>\n<li><strong>一键卖鱼</strong>：满背包鱼获一键出手，批量卖还有加成</li>\n<li><strong>鱼类图鉴</strong>：钓过的每一条都会记录在册</li>\n<li><strong>钓鱼大赛</strong>：最大鱼、最稀有、总重竞重等多种赛制</li>\n<li><strong>鱼笼</strong>（赞助专属）：挂机放笼，睡一觉起来收鱼</li>\n</ul>\n<h2 id=\"姿势系统\">姿势系统</h2>\n<p>新装 GSit，玩家可以 <code>/sit</code> 坐楼梯、<code>/lay</code> 躺平（躺着也能帮跳过夜晚）、<code>/crawl</code> 爬行钻一格缝，还能和好友叠罗汉。空手右键楼梯、台阶、地毯直接坐下。</p>\n<h2 id=\"死亡坟墓\">死亡坟墓</h2>\n<p>在<strong>下界、末地与资源世界</strong>死亡不再心碎——GravesX 会在原地立起刻着你名字的墓碑，物品和经验原封保存，回去挖掘即可找回。主世界保持休闲设定（物品不掉落），自然也无坟可挖。</p>\n<h2 id=\"季节显示修复\">季节显示修复</h2>\n<p>头顶 TAB 栏现在会显示生存世界的<strong>当前季节与气温</strong>。是的，星港已经是冬天了，室外作物会停止生长——囤粮过冬，或者搬到有暖气的室内农场。</p>\n<hr>\n<p>以上功能均已生效。Boss 场地坐标与钓鱼大赛赛制会持续调整，有 bug 或建议欢迎到 QQ 群反馈。冬季活动与功能持续开放中。</p>",
+        "toc": [
+          {
+            "id": "主菜单-menu",
+            "text": "主菜单 /menu",
+            "level": 2
+          },
+          {
+            "id": "任务系统",
+            "text": "任务系统",
+            "level": 2
+          },
+          {
+            "id": "六只自定义-boss",
+            "text": "六只自定义 Boss",
+            "level": 2
+          },
+          {
+            "id": "钓鱼系统上线",
+            "text": "钓鱼系统上线",
+            "level": 2
+          },
+          {
+            "id": "姿势系统",
+            "text": "姿势系统",
+            "level": 2
+          },
+          {
+            "id": "死亡坟墓",
+            "text": "死亡坟墓",
+            "level": 2
+          },
+          {
+            "id": "季节显示修复",
+            "text": "季节显示修复",
+            "level": 2
+          }
+        ]
+      },
+      {
+        "slug": "2026-12-05-website-launch",
+        "title": "官网正式上线",
+        "description": "暖绒星港官网 mc.fuzstar.net 上线：服务器状态、加入指南、规则与封禁公示都在这里。",
+        "date": "2026-12-05T00:00:00.000Z",
+        "tag": "公告",
+        "html": "<p>星港有自己的官网了。</p>\n<p>以前找加入方式、查规则、看服务器状态，全靠翻群公告——现在这些都有了固定的地方：</p>\n<ul>\n<li><strong><a href=\"/minecraft/join\">加入说明</a></strong>：Java / 基岩版地址、客户端要求，三步进服</li>\n<li><strong><a href=\"/minecraft/rules\">规则</a></strong>：相处之道与处理标准，进服前建议读一遍</li>\n<li><strong><a href=\"/minecraft/bans\">封禁公示</a></strong>：处罚记录直接读自服务器数据库，实时公开</li>\n<li><strong>首页状态面板</strong>：三个服的在线状态和玩家数，实时刷新</li>\n</ul>\n<p>以后服务器有更新、有活动，都会发在<a href=\"/minecraft/news\">动态</a>里，群公告同步。收藏好这个地址，星港的大门一直开着。</p>",
+        "toc": []
+      }
+    ]
+  }
+}

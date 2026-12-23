@@ -1,0 +1,11 @@
+# 友链与合作。
+# 加一条：复制下面这段改内容。没有条目就整份文件只剩注释，页面上不会显示友链区。
+# logo 图片放进 public/logos/，这里写 /logos/文件名。
+# category 是分组名，留空会归到"其他"这组。
+# 合作方式的说明文字在 content/zh/site.yaml 的 collaboration 字段里。
+
+- name: FurCraft
+  url: https://furcraft.top/
+  description: 在方块世界中，与毛毛共绘未来
+  logo: ''
+  category: 方块世界

@@ -1,0 +1,151 @@
+# 站点全局信息。
+# 页面上的域名、邮箱、群链接、岗位全部从这份文件读，改完这里全站跟着变。
+# 引号里是空的就代表还没填：页面要么整块不显示，要么显示一句友好的空状态，
+# 不会替你编内容，也不会把文件路径这类内部信息露给访客。
+#
+# recruitNote、roles[].duty、roles[].requirement、collaboration 这几个字段按 markdown 写，
+# 能用小标题（#### 标题）、列表（- 一项）、加粗（**字**），构建时渲染成页面排版。
+# 其余字段是纯文本，写什么显示什么。
+
+# 组织本体
+org:
+  name: FuzzStar # 英文名，用在字标和搜索引擎标题里
+  nameZh: 星绒社区 # 中文名
+  badge: 非官方兽圈社区 # 首页标题上方那个小标签，留空就不显示
+  tagline: 把散在各处的同好，聚到一处。
+  intro: 星绒社区（FuzzStar）是一个非官方的福瑞同好组织。现在主要聚在 QQ 群、QQ 频道和 Discord；线下聚会与社区 APP 都在筹备中。
+
+# 站点地址与对外联系方式
+url: https://fuzstar.org
+email: max@fuzstar.org # 对外联系邮箱
+
+# ICP 备案号，拿到之后填这里，填了页脚才会显示备案信息
+icp: ""
+icpUrl: https://beian.miit.gov.cn
+
+# "加入我们"页开头那句。这页底下有两条路（进社群、进工作团队），
+# 用一句中性的话交代清楚，别让只想进群的人以为下面那些门槛跟自己有关。
+joinLead: 想找人聊两句，就进社群；想一起做点事，就进工作团队。
+
+# 社区群。首页和"加入我们"页都从这里渲染，顺序就是页面上的顺序
+groups:
+  - platform: qq # qq / qqchannel / discord / telegram，决定卡片上显示哪个图标
+    name: FuzzStar
+    handle: "120371716" # QQ 群号，填了会做成"点击复制"
+    url: https://qm.qq.com/q/bbhpq1IXu
+    note: 国内首选添加，人员多
+  - platform: qqchannel
+    name: 星绒社区Official
+    handle: "pd10171931" # 频道号，填了会做成"点击复制"
+    url: https://pd.qq.com/s/guxzvqx9i
+    note: 官方 QQ 频道，可发帖
+  - platform: discord
+    name: FuzzStar
+    handle: "" # Discord 没有群号就留空，复制按钮会自动隐藏
+    url: https://discord.gg/GAAKPFD9K
+    note: 习惯使用 Discord 可添加
+
+# 招募通用要求，显示在"加入我们"页部门列表上方
+recruitNote: |-
+  以下基本要求为硬性条件，**不满足者不通过**：
+
+  - 年龄 **15+**
+  - 熟悉 **WPS / 飞书**
+  - 每天至少可投入 **1.5 小时**
+  - 心理成熟，能听懂人话
+
+# 招募报名问卷
+recruitForm:
+  title: 星绒社区-组织招募（2026年第二次招募）
+  url: https://saas.docs.qq.com/form/page/DQkhtS0pPZkpNQkNZTHBUcHdi
+
+recruitSteps:
+  - title: 填写问卷
+    desc: 在腾讯文档问卷中提交报名意向与个人信息
+  - title: 基础审核
+    desc: 核对年龄、时间投入与协作工具等基本要求
+  - title: 部门沟通
+    desc: 与目标部门沟通匹配度，技术部需参加技术测试
+  - title: 入组参与
+    desc: 审核通过后进入对应部门开始工作
+
+# 招人的部门列表。每个部门有 duty（做什么）和 requirement（能力要求），留空则不显示那一栏。
+# slots 留空则不显示人数徽章；note 是标题旁边的补充说明（如"需技术测试"）。
+roles:
+  - title: 内容与宣传部
+    slots: ""
+    note: ""
+    duty: |-
+      写招募文案与推文，制作海报、长图与短视频。
+    requirement: |-
+      - 熟悉平台投放与排版
+      - 有合规与口径意识
+
+  - title: 外联与合作部
+    slots: ""
+    note: ""
+    duty: |-
+      对接福瑞社群、兽展与画师，开展联合招募与互推。
+    requirement: |-
+      - 能谈合作、维护关系
+      - 有沟通谈判与资源整合能力
+
+  - title: 社群运营部
+    slots: ""
+    note: ""
+    duty: |-
+      设计入会流程与招募规则，运营招募群答疑，负责新人引导转化。
+    requirement: |-
+      - 有社群沟通与活动引流能力
+      - 具备档案管理和数据统计能力
+
+  - title: 技术部
+    slots: ""
+    note: 需技术测试
+    duty: |-
+      以常规开发为主，承担网页、社区、App / 小程序和 MC 对接，可使用 vibecoding 辅助。
+    requirement: |-
+      - 会 Git / GitHub 协作
+      - 有服务器与数据安全常识和保密意识
+      - 须通过技术测试
+
+  - title: 活动与项目执行部
+    slots: ""
+    note: ""
+    duty: |-
+      策划并执行宣讲、体验服、破冰、主题招募周等活动，管理报名、流程、志愿者与现场应急。
+    requirement: |-
+      - 有排期与预算能力
+      - 具备协调推进与活动复盘能力
+
+  - title: MC服务器运营组
+    slots: ""
+    note: ""
+    duty: |-
+      设计生存服入服门槛与白名单 / 审核流程，负责游戏内引导、新手保护期与体验活动转化。
+    requirement: |-
+      - 能处理规则宣导与玩家答疑
+      - 能处理举报与权限管理
+
+# 首页那条"友链与合作"横幅上的一句话摘要，纯文本。
+# 完整说明在下面的 collaboration 里，太长，塞不进横幅。
+collaborationLead: 友链互换、活动联办、内容互推，都欢迎来谈。
+
+# "友链与合作"页底部的合作说明，按 markdown 写
+collaboration: |-
+  星绒社区欢迎兽圈里的组织、社团、展会、创作者站点来谈合作，目前主要做三类事。
+
+  **友链互换**：内容正常、能长期维护的兽圈相关站点都可以换。把名称、网址、一句话简介和图标发到下面的邮箱，我们看过一遍再挂上去。
+
+  **活动联办**：线下聚会、线上活动都能聊，但得先把各方负责什么、费用怎么分、遇到突发情况谁来处理讲清楚，谈拢了再对外公布。
+
+  **内容互推**：帮忙转个公告、留个友链位这类，形式灵活，具体再谈。
+
+  合作不用签什么，觉得合适就一起做；哪天不合适了，两边说一声停下就行。
+
+# 首页顶部欢迎横幅。on: true 才显示；text 是横幅文案，link 可以跳转（留空就只是文字）。
+# 访客关掉后浏览器会记住，不再打扰。
+banner:
+  on: true
+  text: 星绒社区官网全新上线，欢迎常来坐坐。
+  link: /news

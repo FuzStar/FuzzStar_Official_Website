@@ -1,0 +1,103 @@
+# 工作人员名单。
+# 加人：复制下面的一段改内容。顺序就是页面上从左到右的顺序。
+# 头像：填 /avatars/文件名 用本地图片；留空但填了 qq，就取该 QQ 的当前头像。
+# 用不到的字段留空字符串，页面上那一行会自动不显示。
+# slug：船员档案详情页地址 /members/<slug>，只填小写英文/数字/连字符，不填会按序号生成。
+# 可选扩展字段（填了才会在船员档案里出现，不填不会编内容）：
+#   motto: 一句个人签名
+#   joined: 加入社区的时间，比如 2026-03
+#   tags: [擅长的事, 兴趣标签]
+#   detail: |
+#     详细介绍，支持 Markdown（小标题、列表、加粗、链接、图片）。
+#   projects:
+#     - { name: 项目名, role: 担任角色, desc: 一句话说明, url: https://... }
+# 这份文件里一个人都不留，工作人员页就会显示"名单还没公开"的空状态。
+
+- slug: wuming
+  name: 无名 # 昵称，必填
+  avatar: "" # 留空时若有 qq 号，取该 QQ 的当前头像
+  role: 总负责人 # 职位，比如 站长 / 运营 / 美术 / 技术
+  bio: 负责社区的整体方向与日常事务。
+  qq: "3750620867" # 页面上点击即可复制；不想公开就留空
+  email: max@fuzstar.org
+  links: # 自定义链接，没有就写 []
+    - label: Telegram
+      url: https://t.me/nocturnemax
+      icon: simple-icons:telegram
+    - label: Discord
+      value: "@0x4e6f6374" # 只有用户名、没有链接的，填 value，卡片上不可点击
+      icon: simple-icons:discord
+    - label: GitHub
+      url: https://github.com/0x4E6F6374
+      icon: simple-icons:github
+    - label: 个人主页
+      url: https://0xnm.cn
+      icon: lucide:globe
+
+- slug: tianmeng
+  name: 天·梦
+  avatar: /avatars/tianmeng.jpg
+  role: 宣传与管理
+  bio: 负责社区的各种事务，宣传与管理。
+  qq: "248809043"
+  email: 2722744241@qq.com
+  links:
+    - label: Discord
+      value: "@tianmeng_awa"
+      icon: simple-icons:discord
+    - label: GitHub
+      url: https://github.com/whb2722744241-ctrl
+      icon: simple-icons:github
+
+- slug: lanlin
+  name: 蓝鳞
+  avatar: "" # 使用 QQ 头像 API
+  role: 社区管理
+  bio: 性格挺温柔，特别好相处，基本上和谁都能快很愉快的相处！平常叫咱鳞鳞也可以哦！雷点是聊H和玩扫furry之类的烂梗，负责社区管理，擅长计算机之类的东西。欢迎大家扩列，加好友前先仔细阅读简介哦！
+  qq: "3024991083"
+  tags: [社区管理, 计算机]
+  links:
+    - label: B站
+      url: https://b23.tv/XVESgN6
+
+- slug: lanxiaodong
+  name: 蓝小冬
+  avatar: "" # 使用 QQ 头像 API
+  role: 技术部
+  bio: 我坚信爱无边界，尊重每一份真挚情感。痴迷医学与生命科学，向往用专业守护健康，喜欢沉醉于蓝天与机型的浪漫；深耕编程领域，曾斩获蓝桥杯省级三等奖，在代码世界探索无限可能始终以真诚、包容的态度待人，期待结识更多同好。
+  qq: "2198556731"
+  tags: [编程, 医学与生命科学, 航空]
+  links:
+    - label: B站
+      url: https://b23.tv/WPyvoam
+    - label: 抖音
+      url: https://v.douyin.com/RUNuy9i5LKk/
+    - label: "X (@xiaodong114514)"
+      url: https://x.com/xiaodong114514
+
+- slug: naling
+  name: 纳棂
+  avatar: "" # 使用 QQ 头像 API
+  role: 技术部
+  bio: 一只普通又有点特别的纳棂
+  qq: "1523089466"
+  email: furrynaling@outlook.com
+  links:
+    - label: QQ 名片加好友
+      url: https://qm.qq.com/q/nrrroqRh28
+    - label: 备用邮箱
+      url: mailto:furrynaling@gmail.com
+    - label: Telegram (@furrynaling)
+      url: https://t.me/furrynaling
+    - label: 网站 naling.net
+      url: https://naling.net
+    - label: 网站 furrynaling.com
+      url: https://furrynaling.com
+    - label: 网站 纳棂.中国
+      url: https://xn--u1vz18b.xn--fiqs8s/
+    - label: 快手
+      url: https://v.kuaishou.com/K3yV1YNp
+    - label: TikTok
+      url: https://www.tiktok.com/@furrynaling?_r=1&_t=ZS-99IGUBrAw8S
+    - label: GitHub
+      url: https://github.com/furrynaling-alt

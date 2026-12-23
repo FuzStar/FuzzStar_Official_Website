@@ -1,0 +1,332 @@
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { ArrowUpRight, Compass, Search } from 'lucide-react'
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react'
+import { useNavigate } from 'react-router'
+import { mc, members, minecraftGuide, notices } from '@/content'
+import { cn } from '@/lib/utils'
+
+interface SearchItem {
+  id: string
+  title: string
+  subtitle: string
+  category: string
+  to: string
+  keywords: string
+}
+
+const stripHtml = (html: string) =>
+  html
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/\s+/g, ' ')
+    .trim()
+
+let cachedIndex: SearchItem[] | null = null
+
+function getSearchIndex(): SearchItem[] {
+  if (cachedIndex) return cachedIndex
+  const items: SearchItem[] = [
+    { id: 'p-home', title: '首页 · 夜港海图', subtitle: '回到星港首页，看实时船况与泊位导览', category: '页面', to: '/', keywords: 'home 首页 海图 船况' },
+    { id: 'p-about', title: '关于我们', subtitle: '星绒社区是什么、在做的事与联系方式', category: '页面', to: '/about', keywords: 'about 关于 社区 简介' },
+    { id: 'p-members', title: '成员名册', subtitle: '工作人员与船员档案', category: '页面', to: '/members', keywords: 'members 成员 船员 工作人员 团队' },
+    { id: 'p-news', title: '新闻与公告', subtitle: '社区动态、活动安排与招募消息', category: '页面', to: '/news', keywords: 'news 新闻 公告 动态' },
+    { id: 'p-friends', title: '友链与合作', subtitle: '友好社区、友情链接与商务合作方式', category: '页面', to: '/friends', keywords: 'friends 友链 链接 合作 赞助' },
+    { id: 'p-join', title: '加入我们（社群与招新）', subtitle: '加 QQ 群 / QQ 频道 / Discord，或报名工作团队', category: '页面', to: '/join', keywords: 'join 加入 招新 招募 群 qq 频道 discord 问卷' },
+    { id: 'm-home', title: '方块世界首页', subtitle: '生存服、幻形者诅咒、兽化实验室三个世界介绍', category: 'MC', to: '/minecraft', keywords: 'minecraft mc 方块世界 服务器' },
+    { id: 'm-docs', title: '文档中心', subtitle: '方块世界全部指南与说明书目录', category: 'MC', to: '/minecraft/docs', keywords: 'docs 文档 教程 指南' },
+    { id: 'm-news', title: '星港动态（MC 新闻）', subtitle: '服务器更新日志与活动记录', category: 'MC', to: '/minecraft/news', keywords: 'mc news 动态 更新' },
+    { id: 'm-guide', title: '指令教程', subtitle: '常用服务器指令与使用说明', category: 'MC', to: '/minecraft/guide', keywords: 'guide 指令 命令 教程' },
+    { id: 'm-rules', title: '服务器规则与处罚阶梯', subtitle: '红线行为、违规分级处理与申诉', category: 'MC', to: '/minecraft/rules', keywords: 'rules 规则 处罚 封禁 规矩' },
+    { id: 'm-join', title: '如何加入服务器（连接地址与端口）', subtitle: 'Java 版 / 基岩版地址、端口、皮肤站登录说明', category: 'MC', to: '/minecraft/join', keywords: 'join 连接 地址 端口 ip 基岩 java 外置登录 littleskin 离线' },
+    { id: 'm-bans', title: '封禁公示查询', subtitle: '在线查询玩家封禁状态与历史记录', category: 'MC', to: '/minecraft/bans', keywords: 'bans 封禁 查询 黑名单' },
+  ]
+
+  for (const m of members) {
+    items.push({
+      id: `crew-${m.slug}`,
+      title: `${m.name} · ${m.role}`,
+      subtitle: m.motto || m.bio,
+      category: '船员',
+      to: `/members/${m.slug}`,
+      keywords: `${m.tags.join(' ')} ${m.qq || ''}`.trim(),
+    })
+  }
+
+  for (const doc of mc.docs) {
+    const base = `/minecraft/docs/${doc.slug}`
+    items.push({
+      id: `doc-${doc.slug}`,
+      title: doc.title,
+      subtitle: doc.description || `${doc.section}文档`,
+      category: '文档',
+      to: base,
+      keywords: `${doc.section} ${stripHtml(doc.html).slice(0, 1500)}`,
+    })
+    for (const heading of doc.toc || []) {
+      items.push({
+        id: `toc-${doc.slug}-${heading.id}`,
+        title: heading.text,
+        subtitle: `${doc.title} · 小节`,
+        category: '小节',
+        to: `${base}#${heading.id}`,
+        keywords: `${doc.title} ${doc.section}`,
+      })
+    }
+    for (const faq of doc.faqItems || []) {
+      items.push({
+        id: `faq-${doc.slug}-${faq.id}`,
+        title: faq.q,
+        subtitle: stripHtml(faq.html).slice(0, 90),
+        category: '问答',
+        to: `/minecraft/docs/${doc.slug}#${faq.id}`,
+        keywords: `${doc.title} ${stripHtml(faq.html).slice(0, 300)}`,
+      })
+    }
+  }
+
+  for (const notice of notices) {
+    items.push({
+      id: `notice-${notice.slug}`,
+      title: notice.title,
+      subtitle: `${notice.date} · ${notice.summary || stripHtml(notice.html).slice(0, 70)}`,
+      category: notice.type === 'notice' ? '公告' : '文章',
+      to: `/news/${notice.slug}`,
+      keywords: `${notice.date} ${notice.summary} ${stripHtml(notice.html).slice(0, 800)}`,
+    })
+  }
+
+  for (const item of mc.news) {
+    items.push({
+      id: `mcnews-${item.slug}`,
+      title: item.title,
+      subtitle: `${item.date} · ${item.description || ''}`,
+      category: item.tag ? `动态 · ${item.tag}` : '动态',
+      to: `/minecraft/news/${item.slug}`,
+      keywords: `${item.tag} ${item.date} ${stripHtml(item.html).slice(0, 800)}`,
+    })
+  }
+
+  for (const section of minecraftGuide.sections) {
+    for (const group of section.groups) {
+      for (const entry of group.entries) {
+        items.push({
+          id: `cmd-${entry.cmd}`,
+          title: entry.cmd,
+          subtitle: `${group.title || section.title} · ${stripHtml(entry.desc)}`,
+          category: '指令',
+          to: `/minecraft/guide#${section.id}`,
+          keywords: `${section.title} ${group.title} ${stripHtml(entry.desc)}`,
+        })
+      }
+    }
+  }
+
+  cachedIndex = items
+  return items
+}
+
+function searchItems(index: SearchItem[], rawQuery: string): SearchItem[] {
+  const query = rawQuery.trim().toLowerCase()
+  if (!query) {
+    const preferred = ['p-join', 'm-join', 'm-docs', 'm-guide', 'm-bans', 'm-home']
+    return preferred.map((id) => index.find((i) => i.id === id)).filter((i): i is SearchItem => Boolean(i))
+  }
+  const tokens = query.split(/\s+/).filter(Boolean)
+  const scored: { item: SearchItem; score: number }[] = []
+  for (const item of index) {
+    const title = item.title.toLowerCase()
+    const haystack = `${title} ${item.subtitle.toLowerCase()} ${item.keywords.toLowerCase()}`
+    if (!tokens.every((t) => haystack.includes(t))) continue
+    let score = 0
+    if (title.includes(query)) score += 60
+    if (title.startsWith(query)) score += 25
+    for (const token of tokens) {
+      if (title.includes(token)) score += 20
+    }
+    if (item.category === '页面' || item.category === '文档' || item.category === 'MC') score += 8
+    scored.push({ item, score })
+  }
+  return scored
+    .sort((a, b) => b.score - a.score || a.item.title.length - b.item.title.length)
+    .slice(0, 40)
+    .map((s) => s.item)
+}
+
+interface SearchCompassProps {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+}
+
+export function SearchCompass({ open, onOpenChange }: SearchCompassProps) {
+  const [query, setQuery] = useState('')
+  const [activeIndex, setActiveIndex] = useState(0)
+  const inputRef = useRef<HTMLInputElement>(null)
+  const listRef = useRef<HTMLDivElement>(null)
+  const navigate = useNavigate()
+  const reduced = useReducedMotion()
+
+  const index = useMemo(() => getSearchIndex(), [])
+  const results = useMemo(() => searchItems(index, query), [index, query])
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        onOpenChange(!open)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open, onOpenChange])
+
+  useEffect(() => {
+    if (!open) return
+    setQuery('')
+    setActiveIndex(0)
+    const prevActive = document.activeElement as HTMLElement | null
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const timer = setTimeout(() => inputRef.current?.focus(), 30)
+    return () => {
+      clearTimeout(timer)
+      document.body.style.overflow = prevOverflow
+      prevActive?.focus?.()
+    }
+  }, [open])
+
+  useEffect(() => {
+    setActiveIndex(0)
+  }, [query])
+
+  const go = (item?: SearchItem) => {
+    if (!item) return
+    onOpenChange(false)
+    navigate(item.to)
+  }
+
+  const onInputKeyDown = (e: ReactKeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'ArrowDown') {
+      e.preventDefault()
+      setActiveIndex((i) => (results.length ? (i + 1) % results.length : 0))
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault()
+      setActiveIndex((i) => (results.length ? (i - 1 + results.length) % results.length : 0))
+    } else if (e.key === 'Enter') {
+      e.preventDefault()
+      go(results[activeIndex])
+    } else if (e.key === 'Escape') {
+      e.preventDefault()
+      onOpenChange(false)
+    }
+  }
+
+  useEffect(() => {
+    if (!open) return
+    const active = listRef.current?.querySelector<HTMLElement>(`[data-index="${activeIndex}"]`)
+    active?.scrollIntoView({ block: 'nearest' })
+  }, [activeIndex, open])
+
+  return (
+    <AnimatePresence>
+      {open && (
+        <div className="fixed inset-0 z-50 flex items-start justify-center px-4 pt-[10vh] sm:pt-[14vh]">
+          <motion.div
+            initial={reduced ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: reduced ? 0 : 0.15 }}
+            className="absolute inset-0 bg-black/70 backdrop-blur-sm"
+            onClick={() => onOpenChange(false)}
+          />
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="全站搜索"
+            initial={reduced ? false : { opacity: 0, y: 10, scale: 0.99 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 6, scale: 0.99 }}
+            transition={{ duration: reduced ? 0 : 0.16, ease: 'easeOut' }}
+            className="ticket relative flex max-h-[76vh] w-full max-w-2xl flex-col overflow-hidden border-amber-500/40 bg-wharf-950 shadow-2xl"
+          >
+            <div className="flex items-center gap-3 border-b border-wharf-600 bg-wharf-900 px-5 py-4">
+              <Search className="size-5 shrink-0 text-amber-400" />
+              <input
+                ref={inputRef}
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                onKeyDown={onInputKeyDown}
+                placeholder="搜索文档小节、FAQ、指令、公告、成员…"
+                className="min-w-0 flex-1 bg-transparent text-base text-salt-50 placeholder:text-salt-500 focus:outline-none"
+              />
+              <button
+                type="button"
+                onClick={() => onOpenChange(false)}
+                className="border border-wharf-600 px-2 py-0.5 font-num text-[11px] text-salt-500 transition-colors hover:border-amber-500 hover:text-amber-300"
+              >
+                ESC
+              </button>
+            </div>
+
+            <div ref={listRef} className="min-h-0 flex-1 overflow-y-auto p-2.5" role="listbox" aria-label="搜索结果">
+              {results.length > 0 ? (
+                <>
+                  <div className="px-3 py-2 font-num text-[11px] tracking-wider text-salt-500">
+                    {query.trim() ? `匹配 ${results.length} 条结果` : '常用航线'}
+                  </div>
+                  {results.map((item, i) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      data-index={i}
+                      role="option"
+                      aria-selected={i === activeIndex}
+                      onMouseEnter={() => setActiveIndex(i)}
+                      onClick={() => go(item)}
+                      className={cn(
+                        'flex w-full items-start justify-between gap-4 px-3 py-3 text-left transition-colors',
+                        i === activeIndex ? 'bg-wharf-800 text-amber-300' : 'text-salt-100',
+                      )}
+                    >
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-baseline gap-2">
+                          <span className="text-sm font-medium text-salt-50">{item.title}</span>
+                          <span className="border border-wharf-600 px-1.5 py-0.5 text-[10px] leading-none text-amber-400">
+                            {item.category}
+                          </span>
+                        </div>
+                        {item.subtitle && (
+                          <p className="mt-1 line-clamp-1 text-xs text-salt-500">{item.subtitle}</p>
+                        )}
+                      </div>
+                      <ArrowUpRight
+                        className={cn('mt-1 size-4 shrink-0', i === activeIndex ? 'text-amber-300' : 'text-salt-500/40')}
+                      />
+                    </button>
+                  ))}
+                </>
+              ) : (
+                <div className="flex flex-col items-center py-12 text-center">
+                  <Compass className="size-8 text-wharf-500" />
+                  <p className="mt-3 text-sm text-salt-300">这片海域没搜到相关记录</p>
+                  <p className="mt-1 text-xs text-salt-500">换个关键词试试，比如“领地”“外置登录”“端口”或“招新”。</p>
+                </div>
+              )}
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-wharf-600 bg-wharf-900 px-5 py-2.5 font-num text-[11px] text-salt-500">
+              <div className="flex items-center gap-4">
+                <span>↑↓ 选择</span>
+                <span>↵ 前往</span>
+                <span>ESC 关闭</span>
+              </div>
+              <span className="text-salt-500/70">HARBOR COMPASS</span>
+            </div>
+          </motion.div>
+        </div>
+      )}
+    </AnimatePresence>
+  )
+}
