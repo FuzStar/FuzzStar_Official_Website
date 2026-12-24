@@ -9,6 +9,7 @@ import { ScrollProgress } from '@/components/magicui/scroll-progress'
 import { SearchCompass } from '@/components/SearchCompass'
 import { SplashScreen } from '@/components/SplashScreen'
 import { BackToTop } from '@/components/BackToTop'
+import { Snowfall } from '@/components/Snowfall'
 import { siteNav } from '@/nav'
 
 const HarborScene = lazy(() => import('@/scene/HarborScene').then((m) => ({ default: m.HarborScene })))
@@ -115,6 +116,7 @@ export function Layout() {
           </Suspense>
         </div>
       )}
+      <Snowfall />
 
       {banner && !bannerClosed && (
         <div className="border-b border-amber-500/30 bg-wharf-800">

@@ -63,30 +63,102 @@ function useMediaQuery(query: string) {
   return matches
 }
 
+// 冰情：北京时间 12-01 起上冻，01-31 封港（进度 1），02 月整月逐渐解冻，03-01 完全复流。
+// 只在挂载时计算一次，一次访问内冰情不变——缓慢的结冰是跨天的叙事。
+function iceProgress(): number {
+  let month = 0
+  let day = 0
+  try {
+    const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Shanghai', month: 'numeric', day: 'numeric' })
+    const parts = fmt.formatToParts(new Date())
+    month = Number(parts.find((p) => p.type === 'month')?.value ?? 0)
+    day = Number(parts.find((p) => p.type === 'day')?.value ?? 0)
+  } catch {
+    const now = new Date()
+    month = now.getMonth() + 1
+    day = now.getDate()
+  }
+  if (month === 12) {
+    const daysIn = day - 1
+    const total = 31 + 31 // 12 月上冻 61 天到 1-31 封港
+    return Math.min(1, daysIn / total)
+  }
+  if (month === 1) return Math.min(1, (day - 1 + 30) / 61)
+  if (month === 2) {
+    const days = new Date(new Date().getFullYear(), 3, 0).getDate()
+    return Math.max(0, 1 - (day - 1) / days)
+  }
+  return 0
+}
+
+const WATER_COLOR = new THREE.Color('#191b1a')
+const ICE_COLOR = new THREE.Color('#39454b')
+
+function IcePatches({ progress }: { progress: number }) {
+  const patches = useMemo(() => {
+    const rand = (() => {
+      // 固定种子：同一批访客看到的浮冰分布一致
+      let s = 20261224
+      return () => {
+        s = (s * 16807) % 2147483647
+        return s / 2147483647
+      }
+    })()
+    return Array.from({ length: 7 }, (_, i) => ({
+      x: (rand() - 0.5) * 64,
+      z: (rand() - 0.5) * 64,
+      r: 2.5 + rand() * 4,
+      rot: rand() * Math.PI,
+      key: i,
+    }))
+  }, [])
+  if (progress < 0.04) return null
+  return (
+    <group>
+      {patches.map((p) => (
+        <mesh key={p.key} position={[p.x, 0.03, p.z]} rotation={[-Math.PI / 2, 0, p.rot]}>
+          <circleGeometry args={[p.r, 24]} />
+          <meshBasicMaterial color="#8fa6ad" transparent opacity={0.1 + progress * 0.16} depthWrite={false} />
+        </mesh>
+      ))}
+    </group>
+  )
+}
+
 function Water({ reduced }: { reduced: boolean }) {
+  const ice = useMemo(() => iceProgress(), [])
   const geometry = useMemo(() => {
     const geo = new THREE.PlaneGeometry(120, 120, 32, 32)
     geo.rotateX(-Math.PI / 2)
     return geo
   }, [])
   const base = useMemo(() => Float32Array.from(geometry.attributes.position.array), [geometry])
+  const material = useMemo(() => new THREE.MeshStandardMaterial(), [])
 
   useFrame(({ clock }) => {
-    if (reduced) return
+    if (reduced || ice >= 0.95) return
     const pos = geometry.attributes.position as THREE.BufferAttribute
+    const amp = (1 - ice) * 1
     const t = clock.elapsedTime * 0.45
     for (let i = 0; i < pos.count; i += 1) {
       const x = base[i * 3]
       const z = base[i * 3 + 2]
-      pos.setY(i, Math.sin(x * 0.28 + t) * 0.055 + Math.cos(z * 0.24 + t * 0.7) * 0.045)
+      pos.setY(i, (Math.sin(x * 0.28 + t) * 0.055 + Math.cos(z * 0.24 + t * 0.7) * 0.045) * amp)
     }
     pos.needsUpdate = true
   })
 
+  useMemo(() => {
+    material.color.copy(WATER_COLOR).lerp(ICE_COLOR, ice)
+    material.roughness = 0.42 + (0.16 - 0.42) * ice
+    material.metalness = 0.28 + (0.5 - 0.28) * ice
+  }, [material, ice])
+
   return (
-    <mesh geometry={geometry} position={[0, -0.05, 0]} receiveShadow>
-      <meshStandardMaterial color="#191b1a" roughness={0.42} metalness={0.28} />
-    </mesh>
+    <>
+      <mesh geometry={geometry} position={[0, -0.05, 0]} receiveShadow material={material} />
+      <IcePatches progress={ice} />
+    </>
   )
 }
 
