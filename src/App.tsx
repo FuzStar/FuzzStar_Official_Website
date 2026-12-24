@@ -4,6 +4,8 @@ import { Layout } from '@/components/Layout'
 import { About } from '@/pages/About'
 import { Charter } from '@/pages/Charter'
 import { Changjinhu } from '@/pages/Changjinhu'
+import { GuestbookAdmin } from '@/pages/admin/GuestbookAdmin'
+import { Guestbook } from '@/pages/Guestbook'
 import { NewYear, SpringFestival } from '@/pages/NewYear'
 import { Terms } from '@/pages/Terms'
 import { Friends } from '@/pages/Friends'
@@ -36,6 +38,7 @@ function resolvePageMeta(rawPathname: string) {
     '/join': { title: `加入我们 · ${site.org.nameZh}`, description: site.joinLead || DEFAULT_DESC, image: '/og/join.png' },
     '/charter': { title: `组织章程（草案公示）· ${site.org.nameZh}`, description: '星绒社区（FuzzStar）组织章程草案公示：成员身份、部门职责、行为边界、申诉与资产原则。', image: '/og/about.png' },
     '/terms': { title: `社区公约 · ${site.org.nameZh}`, description: '几条大家都要守的约定，简短，但认真算数。', image: '/og/terms.png' },
+    '/guestbook': { title: `夜港留言簿 · ${site.org.nameZh}`, description: '靠岸的船员留下一句话：星绒社区夜港留言簿，登录统一账号即可留言。', image: '/og-image.png' },
     '/changjinhu': { title: `长津湖战役胜利76周年纪念日 · ${site.org.nameZh}`, description: '铭记历史，缅怀先烈。纪念 1950 年 12 月 24 日长津湖战役胜利，致敬最可爱的人。', image: '/og-image.png' },
     '/new-year': { title: `2027 跨年倒计时 · ${site.org.nameZh}`, description: '夜港跨年倒计时：距离 2027 年 1 月 1 日零点（北京时间），一起来守岁。', image: '/og-image.png' },
     '/2027': { title: `2027 跨年倒计时 · ${site.org.nameZh}`, description: '夜港跨年倒计时：距离 2027 年 1 月 1 日零点（北京时间），一起来守岁。', image: '/og-image.png' },
@@ -49,6 +52,10 @@ function resolvePageMeta(rawPathname: string) {
     '/minecraft/rules': { title: `服务器规则 · ${mc.config.name}`, description: '入服前请读一遍：三条红线、分级处罚与举报处理规则。', image: '/og/minecraft.png' },
     '/minecraft/join': { title: `加入说明 · ${mc.config.name}`, description: 'Java 版与基岩版连接地址、正版与外置登录方式说明。', image: '/og/minecraft.png' },
     '/minecraft/bans': { title: `封禁公示 · ${mc.config.name}`, description: '当前生效与历史封禁记录公开查询。', image: '/og/minecraft.png' },
+  }
+
+  if (pathname === '/admin/guestbook') {
+    return { title: `留言板管理台 · ${site.org.nameZh}`, description: '留言板内部管理页面。', image: '/og-image.png', noindex: true }
   }
 
   if (staticMeta[pathname]) return { ...staticMeta[pathname], noindex: false }
@@ -150,6 +157,8 @@ export default function App() {
           <Route path="/charter" element={<Charter />} />
           <Route path="/terms" element={<Terms />} />
           <Route path="/changjinhu" element={<Changjinhu />} />
+          <Route path="/admin/guestbook" element={<GuestbookAdmin />} />
+          <Route path="/guestbook" element={<Guestbook />} />
           <Route path="/new-year" element={<NewYear />} />
           <Route path="/2027" element={<NewYear />} />
           <Route path="/spring-festival" element={<SpringFestival />} />

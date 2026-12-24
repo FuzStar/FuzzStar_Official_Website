@@ -4,9 +4,17 @@ dist/
 .workbuddy/
 
 *.local
+.env
+.env.*
+!.env.example
+!.env.production
 *.log
 .DS_Store
 Thumbs.db
 
 # 本地章程讨论原稿（含内部批注，不上公开仓库）
 CHARTER-DRAFT.md
+
+# 留言板后端本地密钥与 SQLite 数据库
+server/guestbook/.env
+server/guestbook/data/

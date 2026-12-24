@@ -248,6 +248,7 @@ export function Layout() {
             <span>{site.org.nameZh}</span>
           </div>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
+            <Link to="/guestbook" className="transition-colors hover:text-amber-300">夜港留言簿</Link>
             <Link to="/charter" className="transition-colors hover:text-amber-300">组织章程</Link>
             <Link to="/terms" className="transition-colors hover:text-amber-300">社区公约</Link>
           </div>

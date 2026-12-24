@@ -1,0 +1,33 @@
+# 放置为 /etc/systemd/system/fz-guestbook.service
+# 使用前：假设后端代码部署在 /opt/fz-guestbook（内含 src/ 与 .env），并创建好 data 目录归属运行用户：
+#   sudo mkdir -p /opt/fz-guestbook/data
+#   sudo chown -R www-data:www-data /opt/fz-guestbook/data
+#   sudo chmod 600 /opt/fz-guestbook/.env
+# 启用：
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now fz-guestbook
+#   sudo systemctl status fz-guestbook
+
+[Unit]
+Description=FuzzStar Guestbook API (boardapi.fuzstar.org)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/fz-guestbook
+EnvironmentFile=/opt/fz-guestbook/.env
+ExecStart=/usr/bin/node /opt/fz-guestbook/src/index.mjs
+User=www-data
+Group=www-data
+Restart=on-failure
+RestartSec=3
+
+# 基础权限收敛（允许写入数据库目录，其余文件系统只读）
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/fz-guestbook/data
+
+[Install]
+WantedBy=multi-user.target

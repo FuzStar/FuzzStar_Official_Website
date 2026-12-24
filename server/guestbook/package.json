@@ -1,0 +1,14 @@
+{
+  "name": "fuzstar-guestbook-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "星绒社区官网留言板后端（Node.js 内置模块 + FurID OIDC 登录）",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "start": "node src/index.mjs",
+    "test": "node test/smoke.mjs"
+  }
+}

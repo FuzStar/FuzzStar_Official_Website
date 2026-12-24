@@ -49,6 +49,8 @@ function buildRouteMetas() {
     { path: '/spring-festival', title: `2027 春节倒计时 · ${brandZh}`, description: '夜港春节守岁倒计时：距离 2027 年 2 月 6 日正月初一零点（北京时间，除夕 2 月 5 日），一起来过年。', image: '/og-image.png' },
     { path: '/chunjie', title: `2027 春节倒计时 · ${brandZh}`, description: '夜港春节守岁倒计时：距离 2027 年 2 月 6 日正月初一零点（北京时间，除夕 2 月 5 日），一起来过年。', image: '/og-image.png' },
     { path: '/changjinhu', title: `长津湖战役胜利76周年纪念日 · ${brandZh}`, description: '铭记历史，缅怀先烈。纪念 1950 年 12 月 24 日长津湖战役胜利，致敬最可爱的人。', image: '/og-image.png' },
+    { path: '/guestbook', title: `夜港留言簿 · ${brandZh}`, description: '靠岸的船员留下一句话：星绒社区夜港留言簿，登录统一账号即可留言。', image: '/og-image.png' },
+    { path: '/admin/guestbook', title: `留言板管理台 · ${brandZh}`, description: '留言板内部管理页面。', image: '/og-image.png', noindex: true },
     { path: '/minecraft', title: `${mcName} · ${brandZh}`, description: mc.config?.seo?.description || mc.config?.intro || defaultDesc, image: '/og/minecraft.png' },
     { path: '/minecraft/docs', title: `文档中心 · ${mcName}`, description: '从客户端准备到各服玩法机制，方块世界的官方说明书都在这里。', image: '/og/minecraft.png' },
     { path: '/minecraft/news', title: `星港动态 · ${mcName}`, description: `${mcName}的版本更新、维护通知与活动记录。`, image: '/og/minecraft.png' },
