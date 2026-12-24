@@ -10,13 +10,10 @@ import {
   MessageSquare,
   RefreshCw,
   Send,
-  Settings2,
   ShieldCheck,
   Trash2,
-  X,
 } from 'lucide-react'
 
-const API_STORAGE_KEY = 'fz-gb-api'
 const ENV_API_BASE = (import.meta.env.VITE_GUESTBOOK_API || '').trim()
 const PAGE_SIZE = 20
 
@@ -75,15 +72,7 @@ function Avatar({ url, name }: { url: string | null; name: string }) {
 
 export function Guestbook() {
   const [searchParams, setSearchParams] = useSearchParams()
-  const [apiInput, setApiInput] = useState(() => {
-    try {
-      return localStorage.getItem(API_STORAGE_KEY) || localStorage.getItem('fz-gb-admin-api') || ENV_API_BASE
-    } catch {
-      return ENV_API_BASE
-    }
-  })
-  const [apiBase, setApiBase] = useState(() => apiInput.trim().replace(/\/+$/, ''))
-  const [showApiSettings, setShowApiSettings] = useState(!apiBase)
+  const apiBase = ENV_API_BASE.replace(/\/+$/, '')
 
   const [user, setUser] = useState<SessionUser | null>(null)
   const [isAdmin, setIsAdmin] = useState(false)
@@ -152,7 +141,7 @@ export function Guestbook() {
     async (base: string, targetPage: number) => {
       if (!base) {
         setLoadingList(false)
-        setListError('尚未配置留言板接口地址，请点击右上角「接口设置」填写。')
+        setListError('留言板接口尚未配置，请联系社区管理组。')
         return
       }
       setLoadingList(true)
@@ -200,22 +189,6 @@ export function Guestbook() {
     window.addEventListener('focus', onFocus)
     return () => window.removeEventListener('focus', onFocus)
   }, [apiBase, fetchMe])
-
-  function saveApiBase() {
-    const clean = apiInput.trim().replace(/\/+$/, '')
-    setApiInput(clean)
-    setApiBase(clean)
-    try {
-      if (clean) localStorage.setItem(API_STORAGE_KEY, clean)
-      else localStorage.removeItem(API_STORAGE_KEY)
-    } catch {
-      // ignore storage failure
-    }
-    setShowApiSettings(false)
-    setPage(1)
-    void fetchMe(clean)
-    void fetchMessages(clean, 1)
-  }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -324,54 +297,8 @@ export function Guestbook() {
               <RefreshCw className={`size-3.5 ${loadingList ? 'animate-spin' : ''}`} />
               刷新
             </button>
-            <button
-              type="button"
-              onClick={() => {
-                setApiInput(apiBase)
-                setShowApiSettings((v) => !v)
-              }}
-              className="inline-flex items-center gap-1.5 border border-wharf-600 bg-wharf-900 px-3 py-2 text-xs text-salt-100 transition-colors hover:border-amber-500/50 hover:text-amber-300"
-            >
-              <Settings2 className="size-3.5" />
-              接口设置
-            </button>
           </div>
         </div>
-
-        {showApiSettings && (
-          <div className="mt-5 border border-amber-500/40 bg-wharf-900 p-4">
-            <div className="flex items-center justify-between gap-3">
-              <div className="text-sm font-semibold text-salt-100">留言板接口地址</div>
-              <button
-                type="button"
-                onClick={() => setShowApiSettings(false)}
-                className="text-salt-300 hover:text-salt-100"
-                aria-label="关闭接口设置"
-              >
-                <X className="size-4" />
-              </button>
-            </div>
-            <p className="mt-1 text-xs text-salt-300">
-              默认由 <code className="font-mono text-amber-300">VITE_GUESTBOOK_API</code> 提供，临时改地址会存在当前浏览器本地。
-            </p>
-            <div className="mt-3 flex flex-col gap-2 sm:flex-row">
-              <input
-                type="url"
-                value={apiInput}
-                onChange={(e) => setApiInput(e.target.value)}
-                placeholder="https://boardapi.fuzstar.org"
-                className="flex-1 border border-wharf-600 bg-wharf-950 px-3 py-2 font-mono text-xs text-salt-100 outline-none focus:border-amber-400"
-              />
-              <button
-                type="button"
-                onClick={saveApiBase}
-                className="border border-amber-500 bg-amber-500/15 px-4 py-2 text-xs font-semibold text-amber-200 transition-colors hover:bg-amber-500/25"
-              >
-                保存并连接
-              </button>
-            </div>
-          </div>
-        )}
 
         {notice && (
           <div className="mt-5 border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200">{notice}</div>

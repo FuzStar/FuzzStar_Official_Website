@@ -158,12 +158,15 @@ export function normalizeProfile(claims, issuerUrl) {
   const usernameClaim = typeof claims.preferred_username === 'string' ? claims.preferred_username : typeof claims.username === 'string' ? claims.username : ''
   const username = usernameClaim.slice(0, 64)
 
+  const rawAvatar = [claims.picture, claims.avatar_url, claims.avatar].find(
+    (v) => typeof v === 'string' && v.trim().length > 0 && v.length <= 512,
+  )
   let avatar = null
-  if (typeof claims.picture === 'string' && claims.picture.length > 0 && claims.picture.length <= 512) {
+  if (typeof rawAvatar === 'string') {
     try {
-      const u = claims.picture.startsWith('/') && !claims.picture.startsWith('//')
-        ? new URL(claims.picture, issuerUrl)
-        : new URL(claims.picture)
+      const u = rawAvatar.startsWith('/') && !rawAvatar.startsWith('//')
+        ? new URL(rawAvatar, issuerUrl)
+        : new URL(rawAvatar)
       const isLocalHttp = u.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(u.hostname)
       if (u.protocol === 'https:' || isLocalHttp) avatar = u.href
     } catch {

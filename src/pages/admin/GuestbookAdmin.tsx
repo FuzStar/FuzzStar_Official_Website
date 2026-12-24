@@ -17,7 +17,6 @@ import {
   MessageSquare,
   RefreshCw,
   Search,
-  Settings2,
   ShieldCheck,
   Trash2,
   UserX,
@@ -25,7 +24,6 @@ import {
   X,
 } from 'lucide-react'
 
-const API_STORAGE_KEY = 'fz-gb-admin-api'
 const TOKEN_SESSION_KEY = 'fz-gb-admin-token'
 const ENV_API_BASE = (import.meta.env.VITE_GUESTBOOK_API || '').trim()
 
@@ -89,15 +87,7 @@ function Avatar({ src, name }: { src: string | null; name: string }) {
 }
 
 export function GuestbookAdmin() {
-  const [apiInput, setApiInput] = useState(() => {
-    try {
-      return localStorage.getItem(API_STORAGE_KEY) || ENV_API_BASE
-    } catch {
-      return ENV_API_BASE
-    }
-  })
-  const [apiBase, setApiBase] = useState(() => apiInput.trim().replace(/\/+$/, ''))
-  const [showApiSettings, setShowApiSettings] = useState(false)
+  const apiBase = ENV_API_BASE.replace(/\/+$/, '')
 
   const [token, setToken] = useState(() => {
     try {
@@ -314,25 +304,6 @@ export function GuestbookAdmin() {
 
   const mutedSet = useMemo(() => new Set(mutes.map((m) => m.userSub)), [mutes])
 
-  const saveApiBase = (e: FormEvent) => {
-    e.preventDefault()
-    const clean = apiInput.trim().replace(/\/+$/, '')
-    if (clean && !/^https?:\/\//i.test(clean)) {
-      pushToast('error', 'API 地址需以 http:// 或 https:// 开头')
-      return
-    }
-    setApiInput(clean)
-    try {
-      if (clean) localStorage.setItem(API_STORAGE_KEY, clean)
-      else localStorage.removeItem(API_STORAGE_KEY)
-    } catch {
-      /* ignore */
-    }
-    if (clean === apiBase) void checkAuth(clean)
-    else setApiBase(clean)
-    setShowApiSettings(false)
-  }
-
   const unlockWithToken = async (e: FormEvent) => {
     e.preventDefault()
     const t = tokenInput.trim()
@@ -454,44 +425,12 @@ export function GuestbookAdmin() {
           <h1 className="sign-title mt-2 text-3xl sm:text-4xl">留言板管理台</h1>
           <p className="mt-2 text-sm text-salt-300">管理社区留言与禁言名单。本页不被搜索引擎索引，也不会出现在公开导航中。</p>
         </div>
-        <button
-          type="button"
-          onClick={() => setShowApiSettings((v) => !v)}
-          className="inline-flex self-start items-center gap-2 border border-wharf-600 bg-wharf-950 px-3.5 py-2 text-xs text-salt-300 transition-colors hover:border-amber-500/60 hover:text-amber-300 sm:self-auto"
-        >
-          <Settings2 className="size-3.5" />
-          接口地址设置
-        </button>
       </div>
 
-      {/* API 地址设置 */}
-      {(showApiSettings || !apiBase) && (
-        <form onSubmit={saveApiBase} className="mt-6 border border-wharf-600 bg-wharf-950 p-5">
-          <label htmlFor="gb-api-base" className="block text-sm font-medium text-salt-100">
-            留言板后端 API 地址
-          </label>
-          <p className="mt-1 text-xs text-salt-500">
-            例如 <span className="font-mono text-salt-300">https://boardapi.fuzstar.org</span>（不带末尾斜杠）。也可在构建时配置环境变量{' '}
-            <span className="font-mono text-salt-300">VITE_GUESTBOOK_API</span> 预填。后端 <span className="font-mono text-salt-300">SITE_ORIGINS</span>{' '}
-            需包含当前站点域名。
-          </p>
-          <div className="mt-3 flex flex-col gap-2 sm:flex-row">
-            <input
-              id="gb-api-base"
-              type="url"
-              value={apiInput}
-              onChange={(e) => setApiInput(e.target.value)}
-              placeholder="https://你的留言板接口域名"
-              className="min-w-0 flex-1 border border-wharf-600 bg-wharf-900 px-3 py-2 font-mono text-sm text-salt-100 outline-none placeholder:text-salt-500 focus:border-amber-500"
-            />
-            <button
-              type="submit"
-              className="border border-amber-500/60 bg-amber-500/15 px-4 py-2 text-sm text-amber-200 transition-colors hover:bg-amber-500/25"
-            >
-              保存并连接
-            </button>
-          </div>
-        </form>
+      {!apiBase && (
+        <div className="mt-6 border border-red-500/40 bg-red-500/10 p-4 text-sm text-red-200">
+          未配置留言板接口地址：请在构建环境设置 <span className="font-mono">VITE_GUESTBOOK_API</span> 后重新部署前端。
+        </div>
       )}
 
       {authError && (
