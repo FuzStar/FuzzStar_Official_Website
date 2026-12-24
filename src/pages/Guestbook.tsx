@@ -7,12 +7,12 @@ import {
   Loader2,
   LogIn,
   LogOut,
-  MessageSquare,
   RefreshCw,
   Send,
   ShieldCheck,
   Trash2,
 } from 'lucide-react'
+import { BerthHero } from '@/components/BerthHero'
 
 const ENV_API_BASE = (import.meta.env.VITE_GUESTBOOK_API || '').trim()
 const PAGE_SIZE = 20
@@ -51,6 +51,7 @@ function formatTime(iso: string): string {
 
 function Avatar({ url, name }: { url: string | null; name: string }) {
   const [broken, setBroken] = useState(false)
+  useEffect(() => setBroken(false), [url])
   if (url && !broken) {
     return (
       <img
@@ -59,12 +60,12 @@ function Avatar({ url, name }: { url: string | null; name: string }) {
         loading="lazy"
         referrerPolicy="no-referrer"
         onError={() => setBroken(true)}
-        className="size-10 shrink-0 rounded-full border border-wharf-600 bg-wharf-950 object-cover"
+        className="size-11 shrink-0 rounded-md border border-wharf-500 bg-wharf-950 object-cover sm:size-12"
       />
     )
   }
   return (
-    <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-amber-500/40 bg-amber-500/10 font-semibold text-amber-300">
+    <span className="sign-title flex size-11 shrink-0 items-center justify-center rounded-md border border-wharf-500 bg-wharf-900 text-xl text-amber-300 sm:size-12">
       {Array.from(name || '客')[0]}
     </span>
   )
@@ -274,17 +275,151 @@ export function Guestbook() {
   }
 
   return (
-    <div className="wharf-wide py-10 sm:py-14">
-      <div className="mx-auto max-w-4xl">
-        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-wharf-700 pb-6">
-          <div>
-            <div className="font-mono text-xs tracking-widest text-amber-400">HARBOR LOGBOOK · 船员留言簿</div>
-            <h1 className="mt-2 text-2xl font-bold text-salt-100 sm:text-3xl">夜港留言簿</h1>
-            <p className="mt-2 text-sm text-salt-300">
-              靠岸的船员留下一句话。登录后发言，彼此友善，不说违心话也不扔垃圾广告。
-            </p>
+    <div className="pb-20">
+      <BerthHero
+        code="08"
+        label="船员留言簿"
+        title="夜港留言簿"
+        subtitle="靠岸的船员留下一句话。登录后发言，彼此友善，不说违心话也不扔垃圾广告。"
+      />
+
+      <div className="bg-wharf-900 pt-10 sm:pt-14">
+        <div className="mx-auto max-w-4xl px-5 sm:px-8">
+          {notice && (
+            <div className="mb-6 border border-emerald-500/40 bg-wharf-800 px-4 py-3 text-sm text-emerald-200">{notice}</div>
+          )}
+
+          <div className="ticket p-5 sm:p-7">
+            <div className="mb-5 flex items-center justify-between border-b border-dashed border-wharf-600 pb-3">
+              <span className="font-num text-[11px] font-semibold tracking-wider text-amber-400">CREW PASS · 船员通行证</span>
+              <span className="font-num text-[11px] text-salt-300">PORT OF FUZZSTAR</span>
+            </div>
+
+            {!authChecked ? (
+              <div className="flex items-center gap-2 py-2 text-sm text-salt-300">
+                <Loader2 className="size-4 animate-spin" />
+                正在确认登录状态…
+              </div>
+            ) : user ? (
+              <form onSubmit={handleSubmit}>
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <Avatar url={user.avatar} name={user.nickname} />
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <span className="sign-title text-xl text-salt-50">{user.nickname}</span>
+                        {isAdmin && (
+                          <span className="inline-flex items-center gap-1 border border-amber-500/40 bg-wharf-900 px-1.5 py-0.5 text-[11px] text-amber-300">
+                            <ShieldCheck className="size-3" />
+                            管理组
+                          </span>
+                        )}
+                      </div>
+                      <div className="mt-0.5 text-xs text-salt-300">已登录 · 昵称由 FurID 统一身份提供</div>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    {isAdmin && (
+                      <Link
+                        to="/admin/guestbook"
+                        className="inline-flex items-center gap-1 border border-wharf-500 bg-wharf-900 px-3 py-1.5 text-xs text-amber-300 transition-colors hover:border-amber-500"
+                      >
+                        <ShieldCheck className="size-3.5" />
+                        进入管理台
+                      </Link>
+                    )}
+                    <button
+                      type="button"
+                      onClick={handleLogout}
+                      className="inline-flex items-center gap-1 border border-wharf-500 bg-wharf-900 px-3 py-1.5 text-xs text-salt-300 transition-colors hover:border-amber-500 hover:text-amber-300"
+                    >
+                      <LogOut className="size-3.5" />
+                      退出登录
+                    </button>
+                  </div>
+                </div>
+
+                {muted ? (
+                  <div className="mt-5 border border-red-500/40 bg-wharf-900 px-4 py-3 text-sm text-red-200">
+                    你当前处于留言区禁言状态，如有疑问请联系社区管理组。
+                  </div>
+                ) : (
+                  <>
+                    <div className="mt-5">
+                      <textarea
+                        value={content}
+                        onChange={(e) => setContent(e.target.value)}
+                        maxLength={300}
+                        rows={4}
+                        placeholder="写下一句想说的话……（1～300 字，不支持外链，友善交流）"
+                        className="w-full resize-y border border-wharf-600 bg-wharf-950 p-3.5 text-[15px] leading-relaxed text-salt-100 placeholder:text-salt-500 focus:border-amber-500 focus:outline-none"
+                      />
+                      <label className="hidden" aria-hidden="true">
+                        请勿填写此栏
+                        <input
+                          type="text"
+                          value={honeypot}
+                          onChange={(e) => setHoneypot(e.target.value)}
+                          tabIndex={-1}
+                          autoComplete="off"
+                        />
+                      </label>
+                    </div>
+                    <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+                      <span className="font-num text-xs text-salt-300 tabular-nums">
+                        <span className={Array.from(content).length >= 270 ? 'text-amber-400' : ''}>
+                          {Array.from(content).length}
+                        </span>
+                        /300
+                      </span>
+                      <button
+                        type="submit"
+                        disabled={!content.trim() || submitting || cooldown > 0}
+                        className="inline-flex items-center gap-2 border border-amber-500 bg-amber-500 px-5 py-2.5 text-sm font-semibold text-wharf-950 transition-colors hover:bg-amber-400 disabled:cursor-not-allowed disabled:border-wharf-600 disabled:bg-wharf-700 disabled:text-salt-300"
+                      >
+                        {submitting ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />}
+                        {cooldown > 0 ? `请等 ${cooldown} 秒` : '发布留言'}
+                      </button>
+                    </div>
+                  </>
+                )}
+              </form>
+            ) : (
+              <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex items-start gap-3.5">
+                  <span className="flex size-11 shrink-0 items-center justify-center border border-amber-500/30 bg-wharf-900 text-amber-400">
+                    <Anchor className="size-5" />
+                  </span>
+                  <div>
+                    <div className="sign-title text-lg text-salt-50 sm:text-xl">登录后才能留言，看留言不用登录</div>
+                    <p className="mt-1 text-xs leading-relaxed text-salt-300">使用社区统一账号登录，昵称与头像自动同步，他人无法冒充。</p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  disabled={!apiBase}
+                  onClick={() => {
+                    window.location.href = `${apiBase}/auth/login?return_to=${encodeURIComponent('/guestbook')}`
+                  }}
+                  className="inline-flex w-full items-center justify-center gap-2 border border-amber-500 bg-amber-500 px-5 py-2.5 text-sm font-semibold text-wharf-950 transition-colors hover:bg-amber-400 disabled:opacity-50 sm:w-auto sm:shrink-0"
+                >
+                  <LogIn className="size-4" />
+                  登录后留言
+                </button>
+              </div>
+            )}
+            {formError && (
+              <div className="mt-4 border border-red-500/40 bg-wharf-900 px-4 py-2.5 text-xs text-red-200">{formError}</div>
+            )}
           </div>
-          <div className="flex items-center gap-2">
+
+          <div className="mt-12 flex items-center gap-3 sm:gap-4">
+            <h2 className="sign-kicker shrink-0">船员留言 · LOGBOOK</h2>
+            <span className="font-num text-xs text-salt-300 tabular-nums">{total}</span>
+            <span className="h-px flex-1 bg-wharf-600" />
+            <span className="font-num text-xs text-salt-300 tabular-nums">
+              第 {page} / {pages} 页
+            </span>
             <button
               type="button"
               onClick={() => {
@@ -292,218 +427,96 @@ export function Guestbook() {
                 void fetchMe(apiBase)
               }}
               disabled={loadingList || !apiBase}
-              className="inline-flex items-center gap-1.5 border border-wharf-600 bg-wharf-900 px-3 py-2 text-xs text-salt-100 transition-colors hover:border-amber-500/50 hover:text-amber-300 disabled:opacity-50"
+              aria-label="刷新留言"
+              className="inline-flex items-center gap-1.5 border border-wharf-600 bg-wharf-800 px-2.5 py-1 text-xs text-salt-300 transition-colors hover:border-amber-500 hover:text-amber-300 disabled:opacity-50"
             >
               <RefreshCw className={`size-3.5 ${loadingList ? 'animate-spin' : ''}`} />
-              刷新
+              <span className="hidden sm:inline">刷新</span>
             </button>
           </div>
-        </div>
 
-        {notice && (
-          <div className="mt-5 border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200">{notice}</div>
-        )}
+          {listError && (
+            <div className="mt-6 border border-red-500/40 bg-wharf-800 px-4 py-3 text-sm text-red-200">{listError}</div>
+          )}
 
-        <div className="mt-6 border border-wharf-600 bg-wharf-900/90 p-5 sm:p-6">
-          {!authChecked ? (
-            <div className="flex items-center gap-2 text-sm text-salt-300">
+          {loadingList && messages.length === 0 ? (
+            <div className="mt-6 flex items-center justify-center gap-2 border border-wharf-600 bg-wharf-800 py-14 text-sm text-salt-300">
               <Loader2 className="size-4 animate-spin" />
-              正在确认登录状态…
+              正在装载留言…
             </div>
-          ) : user ? (
-            <form onSubmit={handleSubmit}>
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <Avatar url={user.avatar} name={user.nickname} />
-                  <div>
-                    <div className="flex items-center gap-2 font-semibold text-salt-100">
-                      {user.nickname}
-                      {isAdmin && (
-                        <span className="inline-flex items-center gap-1 border border-amber-500/40 bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-normal text-amber-300">
-                          <ShieldCheck className="size-3" />
-                          管理组
-                        </span>
-                      )}
-                    </div>
-                    <div className="text-xs text-salt-500">已登录 · 昵称由统一身份账号提供</div>
-                  </div>
-                </div>
-                <div className="flex items-center gap-2">
-                  {isAdmin && (
-                    <Link
-                      to="/admin/guestbook"
-                      className="inline-flex items-center gap-1 border border-wharf-600 bg-wharf-950 px-2.5 py-1.5 text-xs text-amber-300 transition-colors hover:border-amber-500/50"
-                    >
-                      <ShieldCheck className="size-3.5" />
-                      进入管理台
-                    </Link>
-                  )}
-                  <button
-                    type="button"
-                    onClick={handleLogout}
-                    className="inline-flex items-center gap-1 border border-wharf-600 bg-wharf-950 px-2.5 py-1.5 text-xs text-salt-300 transition-colors hover:text-salt-100"
-                  >
-                    <LogOut className="size-3.5" />
-                    退出登录
-                  </button>
-                </div>
-              </div>
-
-              {muted ? (
-                <div className="mt-4 border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-200">
-                  你当前处于留言区禁言状态，如有疑问请联系社区管理组。
-                </div>
-              ) : (
-                <>
-                  <div className="mt-4">
-                    <textarea
-                      value={content}
-                      onChange={(e) => setContent(e.target.value)}
-                      maxLength={300}
-                      rows={4}
-                      placeholder="写下一句想说的话……（1～300 字，不支持外链，友善交流）"
-                      className="w-full resize-y border border-wharf-600 bg-wharf-950 p-3 text-sm leading-relaxed text-salt-100 placeholder:text-salt-500 focus:border-amber-500/60 focus:outline-none"
-                    />
-                    <label className="hidden" aria-hidden="true">
-                      请勿填写此栏
-                      <input
-                        type="text"
-                        value={honeypot}
-                        onChange={(e) => setHoneypot(e.target.value)}
-                        tabIndex={-1}
-                        autoComplete="off"
-                      />
-                    </label>
-                  </div>
-                  <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-                    <span className="font-mono text-xs text-salt-500">{Array.from(content).length}/300</span>
-                    <button
-                      type="submit"
-                      disabled={!content.trim() || submitting || cooldown > 0}
-                      className="inline-flex items-center gap-2 border border-amber-500 bg-amber-500 px-5 py-2 text-sm font-semibold text-wharf-950 transition-colors hover:bg-amber-400 disabled:cursor-not-allowed disabled:border-wharf-600 disabled:bg-wharf-800 disabled:text-salt-500"
-                    >
-                      {submitting ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />}
-                      {cooldown > 0 ? `请等 ${cooldown} 秒` : '发布留言'}
-                    </button>
-                  </div>
-                </>
-              )}
-            </form>
+          ) : !listError && messages.length === 0 ? (
+            <div className="mt-6 border border-dashed border-wharf-500 bg-wharf-800 px-6 py-12 text-center">
+              <span className="mx-auto flex size-12 items-center justify-center border border-wharf-600 bg-wharf-900 text-amber-400">
+                <Anchor className="size-5" />
+              </span>
+              <p className="sign-title mt-4 text-xl text-salt-50">港口还很安静</p>
+              <p className="mt-2 text-sm text-salt-300">第一条船员日志虚位以待，登船后写下你的话。</p>
+            </div>
           ) : (
-            <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-              <div>
-                <div className="flex items-center gap-2 font-semibold text-salt-100">
-                  <Anchor className="size-4 text-amber-400" />
-                  登录后才能留言，看留言不用登录
-                </div>
-                <p className="mt-1 text-xs text-salt-300">使用社区统一账号登录，昵称会自动同步，他人无法冒充。</p>
-              </div>
+            <div className="mt-6 space-y-4">
+              {messages.map((m) => (
+                <article key={m.id} className="ticket group p-5 sm:p-6">
+                  <div className="flex items-start gap-3.5 sm:gap-4">
+                    <Avatar url={m.avatar} name={m.nickname} />
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <h3 className="sign-title text-lg text-salt-50 transition-colors group-hover:text-amber-300">{m.nickname}</h3>
+                        {m.isMine && (
+                          <button
+                            type="button"
+                            onClick={() => void handleDelete(m.id)}
+                            className="inline-flex items-center gap-1 text-xs text-salt-300 transition-colors hover:text-red-300"
+                          >
+                            <Trash2 className="size-3.5" />
+                            删除
+                          </button>
+                        )}
+                      </div>
+                      <p className="mt-2 whitespace-pre-wrap break-words text-[15px] leading-7 text-salt-100">{m.content}</p>
+                      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-wharf-600 pt-3 text-xs text-salt-300">
+                        <span className="font-num tracking-wide tabular-nums">LOG NO. {String(m.id).padStart(4, '0')}</span>
+                        <time className="font-num tabular-nums">{formatTime(m.createdAt)}</time>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+
+          {pages > 1 && (
+            <div className="mt-8 flex items-center justify-center gap-3">
               <button
                 type="button"
-                disabled={!apiBase}
-                onClick={() => {
-                  window.location.href = `${apiBase}/auth/login?return_to=${encodeURIComponent('/guestbook')}`
-                }}
-                className="inline-flex items-center gap-2 border border-amber-500 bg-amber-500 px-4 py-2.5 text-sm font-semibold text-wharf-950 transition-colors hover:bg-amber-400 disabled:opacity-50"
+                disabled={page <= 1 || loadingList}
+                onClick={() => setPage((p) => Math.max(1, p - 1))}
+                className="inline-flex items-center gap-1 border border-wharf-600 bg-wharf-800 px-3 py-2 text-xs text-salt-100 transition-colors hover:border-amber-500 hover:text-amber-300 disabled:opacity-40"
               >
-                <LogIn className="size-4" />
-                登录后留言
+                <ChevronLeft className="size-4" />
+                上一页
+              </button>
+              <span className="font-num text-xs text-salt-300 tabular-nums">
+                {page} / {pages}
+              </span>
+              <button
+                type="button"
+                disabled={page >= pages || loadingList}
+                onClick={() => setPage((p) => p + 1)}
+                className="inline-flex items-center gap-1 border border-wharf-600 bg-wharf-800 px-3 py-2 text-xs text-salt-100 transition-colors hover:border-amber-500 hover:text-amber-300 disabled:opacity-40"
+              >
+                下一页
+                <ChevronRight className="size-4" />
               </button>
             </div>
           )}
-          {formError && (
-            <div className="mt-4 border border-red-500/40 bg-red-500/10 px-4 py-2.5 text-xs text-red-200">{formError}</div>
-          )}
+
+          <p className="mt-10 border-t border-wharf-700 pt-6 text-center text-xs text-salt-300">
+            留言内容仅代表作者本人观点 · 如有违规内容请联系管理组处理 ·{' '}
+            <Link to="/terms" className="text-amber-300 underline-offset-2 hover:underline">
+              社区公约
+            </Link>
+          </p>
         </div>
-
-        <div className="mt-8 flex items-center justify-between">
-          <div className="flex items-center gap-2 text-sm font-semibold text-salt-100">
-            <MessageSquare className="size-4 text-amber-400" />
-            船员留言
-            <span className="font-mono text-xs font-normal text-salt-500">({total})</span>
-          </div>
-          <span className="font-mono text-xs text-salt-500">
-            第 {page} / {pages} 页
-          </span>
-        </div>
-
-        {listError && (
-          <div className="mt-4 border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-200">{listError}</div>
-        )}
-
-        {loadingList && messages.length === 0 ? (
-          <div className="mt-4 flex items-center justify-center gap-2 border border-wharf-700 bg-wharf-900/60 py-16 text-sm text-salt-300">
-            <Loader2 className="size-4 animate-spin" />
-            正在装载留言…
-          </div>
-        ) : !listError && messages.length === 0 ? (
-          <div className="mt-4 border border-dashed border-wharf-600 bg-wharf-900/50 py-16 text-center">
-            <Anchor className="mx-auto size-7 text-salt-500" />
-            <p className="mt-3 text-sm text-salt-300">港口还很安静，第一条留言等你写下。</p>
-          </div>
-        ) : (
-          <div className="mt-4 space-y-3">
-            {messages.map((m) => (
-              <article key={m.id} className="border border-wharf-700 bg-wharf-900/85 p-4 transition-colors hover:border-wharf-500 sm:p-5">
-                <div className="flex items-start gap-3">
-                  <Avatar url={m.avatar} name={m.nickname} />
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-semibold text-salt-100">{m.nickname}</span>
-                        <time className="font-mono text-xs text-salt-500">{formatTime(m.createdAt)}</time>
-                      </div>
-                      {m.isMine && (
-                        <button
-                          type="button"
-                          onClick={() => void handleDelete(m.id)}
-                          className="inline-flex items-center gap-1 text-xs text-salt-500 transition-colors hover:text-red-300"
-                        >
-                          <Trash2 className="size-3.5" />
-                          删除
-                        </button>
-                      )}
-                    </div>
-                    <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-relaxed text-salt-100">{m.content}</p>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        )}
-
-        {pages > 1 && (
-          <div className="mt-6 flex items-center justify-center gap-3">
-            <button
-              type="button"
-              disabled={page <= 1 || loadingList}
-              onClick={() => setPage((p) => Math.max(1, p - 1))}
-              className="inline-flex items-center gap-1 border border-wharf-600 bg-wharf-900 px-3 py-2 text-xs text-salt-100 disabled:opacity-40"
-            >
-              <ChevronLeft className="size-4" />
-              上一页
-            </button>
-            <span className="font-mono text-xs text-salt-300">
-              {page} / {pages}
-            </span>
-            <button
-              type="button"
-              disabled={page >= pages || loadingList}
-              onClick={() => setPage((p) => p + 1)}
-              className="inline-flex items-center gap-1 border border-wharf-600 bg-wharf-900 px-3 py-2 text-xs text-salt-100 disabled:opacity-40"
-            >
-              下一页
-              <ChevronRight className="size-4" />
-            </button>
-          </div>
-        )}
-
-        <p className="mt-8 text-center text-xs text-salt-500">
-          留言内容仅代表作者本人观点 · 如有违规内容请联系管理组处理 ·{' '}
-          <Link to="/terms" className="text-salt-300 underline-offset-2 hover:text-amber-300 hover:underline">
-            社区公约
-          </Link>
-        </p>
       </div>
     </div>
   )
