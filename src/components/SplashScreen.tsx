@@ -5,6 +5,8 @@ import { Stamp } from '@/components/ChartDecor'
 import { useDialogA11y } from '@/hooks/useDialogA11y'
 
 const STORAGE_KEY = 'fz-splash-seen'
+const HOLD_MS = 900
+const IDLE_AUTO_CLOSE_MS = 12000
 
 function shouldPlayInitial(forceReplay: boolean) {
   try {
@@ -42,9 +44,47 @@ export function SplashScreen() {
   const dialogRef = useRef<HTMLDivElement>(null)
   useDialogA11y(open, dialogRef, close, { initialFocus: () => dialogRef.current })
 
+  // 长按确认：按住任意处约 1 秒登岸，进度线实时填充，松手即回退
+  const [holdProgress, setHoldProgress] = useState(0)
+  const holdRaf = useRef<number | null>(null)
+  const holdStart = useRef(0)
+
+  const stopHold = useCallback(() => {
+    if (holdRaf.current !== null) cancelAnimationFrame(holdRaf.current)
+    holdRaf.current = null
+    setHoldProgress(0)
+  }, [])
+
+  const startHold = useCallback(
+    (e: React.PointerEvent) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return
+      holdStart.current = performance.now()
+      const tick = () => {
+        const p = Math.min(1, (performance.now() - holdStart.current) / HOLD_MS)
+        setHoldProgress(p)
+        if (p >= 1) {
+          stopHold()
+          close()
+          return
+        }
+        holdRaf.current = requestAnimationFrame(tick)
+      }
+      holdRaf.current = requestAnimationFrame(tick)
+    },
+    [close, stopHold],
+  )
+
   useEffect(() => {
     if (!open) return
-    const timer = setTimeout(close, 2900)
+    return () => {
+      if (holdRaf.current !== null) cancelAnimationFrame(holdRaf.current)
+    }
+  }, [open])
+
+  useEffect(() => {
+    if (!open) return
+    // 兜底：没有任何交互时也不会把访客永远留在门口
+    const timer = setTimeout(close, IDLE_AUTO_CLOSE_MS)
     return () => clearTimeout(timer)
   }, [open, close])
 
@@ -57,7 +97,11 @@ export function SplashScreen() {
           role="dialog"
           aria-modal="true"
           aria-label="欢迎进入暖绒星港"
-          onClick={close}
+          onPointerDown={startHold}
+          onPointerUp={stopHold}
+          onPointerLeave={stopHold}
+          onPointerCancel={stopHold}
+          onContextMenu={(e) => e.preventDefault()}
           className="fixed inset-0 z-[100] flex cursor-pointer items-center justify-center overflow-hidden bg-[#120e0b] select-none"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, scale: 1.03, transition: { duration: 0.48, ease: [0.22, 1, 0.36, 1] } }}
@@ -135,14 +179,11 @@ export function SplashScreen() {
 
             <div className="mt-9 flex items-center gap-3">
               <div className="h-px flex-1 overflow-hidden bg-wharf-600">
-                <motion.div
-                  className="h-full bg-amber-400"
-                  initial={{ width: '0%' }}
-                  animate={{ width: '100%' }}
-                  transition={{ duration: 2.5, ease: 'easeInOut' }}
-                />
+                <div className="h-full bg-amber-400 transition-[width] duration-75" style={{ width: `${holdProgress * 100}%` }} />
               </div>
-              <span className="font-num text-[10px] tracking-widest text-salt-500">READY TO LAND</span>
+              <span className="font-num text-[10px] tracking-widest text-salt-500">
+                {holdProgress > 0 ? 'HOLDING…' : 'HOLD TO LAND'}
+              </span>
             </div>
 
             <motion.div
@@ -161,7 +202,7 @@ export function SplashScreen() {
             animate={{ opacity: 1 }}
             transition={{ delay: 0.9 }}
           >
-            点击任意处或按 ESC 立即登岸
+            按住任意处约 1 秒登岸 · 或按 ESC 跳过
           </motion.p>
         </motion.div>
       )}
