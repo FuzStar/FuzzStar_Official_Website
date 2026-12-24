@@ -18,3 +18,6 @@ CHARTER-DRAFT.md
 # 留言板后端本地密钥与 SQLite 数据库
 server/guestbook/.env
 server/guestbook/data/
+
+# 本地部署打包产物
+server/*.zip
