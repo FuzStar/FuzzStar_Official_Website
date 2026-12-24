@@ -12,4 +12,8 @@ export const siteNav: NavItem[] = [
   { to: '/minecraft', label: '方块世界', code: '04' },
   { to: '/friends', label: '友链', code: '05' },
   { to: '/join', label: '加入', code: '06' },
+  { to: '/charter', label: '章程', code: '07' },
+  { to: '/guestbook', label: '留言簿', code: '08' },
+  { to: '/help', label: '帮助', code: '09' },
+  { to: '/status', label: '状态', code: '10' },
 ]

@@ -43,6 +43,8 @@ function buildRouteMetas() {
     { path: '/friends', title: `友链与合作 · ${brandZh}`, description: site.collaborationLead || '友好社区与合作伙伴。', image: '/og/friends.png' },
     { path: '/join', title: `加入我们 · ${brandZh}`, description: site.joinLead || defaultDesc, image: '/og/join.png' },
     { path: '/charter', title: `组织章程（草案公示）· ${brandZh}`, description: '星绒社区（FuzzStar）组织章程草案公示：成员身份、部门职责、行为边界、申诉与资产原则。', image: '/og/about.png' },
+    { path: '/help', title: `帮助中心 · ${brandZh}`, description: '新人上船三步走、常见问题解答与联系管理组的方式，从注册账号到进服开黑一次说清。', image: '/og-image.png' },
+    { path: '/status', title: `服务状态 · ${brandZh}`, description: '星港各服务实时状态：官网、留言簿、统一身份与 MC 服务器在线情况，每分钟自动检测。', image: '/og-image.png' },
     { path: '/terms', title: `社区公约 · ${brandZh}`, description: '几条大家都要守的约定，简短，但认真算数。', image: '/og/terms.png' },
     { path: '/new-year', title: `2027 跨年倒计时 · ${brandZh}`, description: '夜港跨年倒计时：距离 2027 年 1 月 1 日零点（北京时间），一起来守岁。', image: '/og-image.png' },
     { path: '/2027', title: `2027 跨年倒计时 · ${brandZh}`, description: '夜港跨年倒计时：距离 2027 年 1 月 1 日零点（北京时间），一起来守岁。', image: '/og-image.png' },

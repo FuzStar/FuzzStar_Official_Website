@@ -147,7 +147,7 @@ export function Layout() {
             </span>
           </Link>
 
-          <nav className="ml-auto hidden items-center gap-6 md:flex" aria-label="主导航">
+          <nav className="ml-auto hidden items-center gap-6 xl:flex" aria-label="主导航">
             {siteNav.map((item) => (
               <NavLink
                 key={item.to}
@@ -199,7 +199,7 @@ export function Layout() {
 
           <button
             type="button"
-            className="ml-0 inline-flex size-9 items-center justify-center rounded-none border border-wharf-500 text-salt-100 md:hidden"
+            className="ml-0 inline-flex size-9 items-center justify-center rounded-none border border-wharf-500 text-salt-100 xl:hidden"
             aria-label="导航菜单"
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((v) => !v)}
@@ -210,7 +210,7 @@ export function Layout() {
         </div>
 
         {menuOpen && (
-          <nav className="border-t border-wharf-600 bg-wharf-950 px-5 py-3 md:hidden" aria-label="移动导航">
+          <nav className="border-t border-wharf-600 bg-wharf-950 px-5 py-3 xl:hidden" aria-label="移动导航">
             {siteNav.map((item) => (
               <NavLink
                 key={item.to}
