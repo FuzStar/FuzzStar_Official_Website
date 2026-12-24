@@ -1,8 +1,8 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { RefreshCw } from 'lucide-react'
 import { BerthHero } from '@/components/BerthHero'
 import { OnlinePlayers, useMcStatus } from '@/components/mc/McStatus'
-import { mc } from '@/content'
+import { eggs, mc } from '@/content'
 
 type ProbeState = 'checking' | 'up' | 'down' | 'limited'
 
@@ -123,6 +123,21 @@ export function StatusPage() {
     return () => clearInterval(timer)
   }, [checkAll])
 
+  // 彩蛋：连点官网那颗绿灯 5 下
+  const lightClicks = useRef({ count: 0, last: 0 })
+  const pokeLight = () => {
+    if (!eggs.light) return
+    const now = performance.now()
+    const slot = lightClicks.current
+    if (now - slot.last > 2000) slot.count = 0
+    slot.last = now
+    slot.count += 1
+    if (slot.count >= 5) {
+      slot.count = 0
+      window.dispatchEvent(new CustomEvent('fz-egg', { detail: eggs.light }))
+    }
+  }
+
   return (
     <div className="pb-20">
       <BerthHero
@@ -157,8 +172,13 @@ export function StatusPage() {
               const s = statuses[service.id] || { state: 'checking' as ProbeState }
               return (
                 <div key={service.id} className="ticket flex flex-wrap items-center justify-between gap-3 px-5 py-4">
-                  <div className="flex min-w-0 items-center gap-3.5">
-                    <span className={`size-2.5 shrink-0 rounded-full ${STATE_DOT[s.state]}`} />
+                  <div
+                    className="flex min-w-0 items-center gap-3.5"
+                    onClick={service.id === 'web' ? pokeLight : undefined}
+                  >
+                    <span
+                      className={`size-2.5 shrink-0 rounded-full ${STATE_DOT[s.state]} ${service.id === 'web' ? 'cursor-default' : ''}`}
+                    />
                     <div className="min-w-0">
                       <h3 className="text-[15px] font-medium text-salt-50">{service.name}</h3>
                       <p className="mt-0.5 truncate text-xs text-salt-300">{service.desc}</p>

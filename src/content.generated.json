@@ -488,7 +488,7 @@
       "name": "FurCraft",
       "url": "https://furcraft.top/",
       "description": "在方块世界中，与毛毛共绘未来",
-      "logo": "",
+      "logo": "https://furcraft.top/logo.png",
       "category": "方块世界"
     }
   ],
@@ -514,7 +514,11 @@
     "year": "这一行是留给手痒的人的。",
     "lost": "它没走丢，是你一直戳它。",
     "console": "星绒社区 FuzzStar，非官方的福瑞同好组织。\n能翻到这里，多半是同类。\n开发部、社区部正在招人，去「加入我们」页看看。",
-    "comment": "翻到这里了。要不要来开发部一起写？"
+    "comment": "翻到这里了。要不要来开发部一起写？",
+    "captain": "按了这么久，海关怀疑你是船长。印章收好。",
+    "burst": "暴雪模式，限时 12 秒。",
+    "light": "对，它一直亮着。",
+    "lighthouse": "灯塔说，它看见你了。"
   },
   "minecraft": {
     "name": "暖绒星港",

@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Snowflake } from 'lucide-react'
+import { eggs } from '@/content'
 
 // 限时冬季雪：北京时间每年 12 月 1 日至次年 2 月最后一天默认开启。
 // 用户可通过左下角按钮手动覆盖：localStorage `fz-snowfall` = 'on' | 'off'。
@@ -52,7 +53,41 @@ export function Snowfall() {
   const snowOn = pref === 'off' ? false : pref === 'on' ? !reduced : season && !reduced
   const buttonVisible = season || pref !== null
 
+  // 彩蛋：长按雪花按钮约 1.5 秒 → 暴雪 12 秒（粒子翻倍）
+  const [burst, setBurst] = useState(false)
+  const burstTimer = useRef<number | null>(null)
+  const pressTimer = useRef<number | null>(null)
+  const suppressClick = useRef(false)
+
+  const endPress = useCallback(() => {
+    if (pressTimer.current !== null) {
+      clearTimeout(pressTimer.current)
+      pressTimer.current = null
+    }
+  }, [])
+
+  const startPress = useCallback(() => {
+    if (!snowOn || !eggs.burst) return
+    pressTimer.current = window.setTimeout(() => {
+      suppressClick.current = true
+      setBurst(true)
+      window.dispatchEvent(new CustomEvent('fz-egg', { detail: eggs.burst }))
+      burstTimer.current = window.setTimeout(() => setBurst(false), 12000)
+    }, 1500)
+  }, [snowOn])
+
+  useEffect(() => {
+    return () => {
+      if (pressTimer.current !== null) clearTimeout(pressTimer.current)
+      if (burstTimer.current !== null) clearTimeout(burstTimer.current)
+    }
+  }, [])
+
   const toggle = () => {
+    if (suppressClick.current) {
+      suppressClick.current = false
+      return
+    }
     const next = snowOn ? 'off' : 'on'
     try {
       localStorage.setItem(PREF_KEY, next)
@@ -64,7 +99,7 @@ export function Snowfall() {
 
   const flakes = useMemo<Flake[]>(() => {
     if (!snowOn) return []
-    const count = window.innerWidth < 640 ? 28 : 48
+    const count = Math.round((window.innerWidth < 640 ? 28 : 48) * (burst ? 2.2 : 1))
     return Array.from({ length: count }, (_, i) => ({
       left: (i * 100) / count + Math.random() * (100 / count),
       size: 2 + Math.random() * 3.5,
@@ -74,7 +109,7 @@ export function Snowfall() {
       sway: (Math.random() * 12 - 6).toFixed(1),
       blur: Math.random() < 0.35 ? 1 : 0,
     }))
-  }, [snowOn])
+  }, [snowOn, burst])
 
   return (
     <>
@@ -121,11 +156,16 @@ export function Snowfall() {
         <button
           type="button"
           onClick={toggle}
+          onPointerDown={startPress}
+          onPointerUp={endPress}
+          onPointerLeave={endPress}
+          onPointerCancel={endPress}
+          onContextMenu={(e) => e.preventDefault()}
           aria-label={snowOn ? '关闭飘雪' : '开启飘雪'}
           title={snowOn ? '雪停了' : '再下一场雪'}
           className="fixed bottom-5 left-4 z-[30] inline-flex size-9 items-center justify-center rounded-none border border-wharf-500 bg-wharf-950/90 text-salt-300 transition-colors hover:border-amber-500 hover:text-amber-300"
         >
-          <Snowflake className={`size-4 ${snowOn ? 'text-amber-300' : ''}`} />
+          <Snowflake className={`size-4 ${burst ? 'animate-pulse' : ''} ${snowOn ? 'text-amber-300' : ''}`} />
         </button>
       )}
     </>

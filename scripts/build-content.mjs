@@ -133,6 +133,10 @@ const prepareEggs = (raw) => {
     lost: asText(raw?.lost?.text),
     console: asText(raw?.console),
     comment: asText(raw?.comment),
+    captain: asText(raw?.captain?.text),
+    burst: asText(raw?.burst?.text),
+    light: asText(raw?.light?.text),
+    lighthouse: asText(raw?.lighthouse?.text),
   }
 }
 

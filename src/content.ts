@@ -210,6 +210,10 @@ export interface EggsContent {
   lost: string
   console: string
   comment: string
+  captain: string
+  burst: string
+  light: string
+  lighthouse: string
 }
 
 export interface McConfig {

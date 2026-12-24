@@ -2,6 +2,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router'
 import { Stamp } from '@/components/ChartDecor'
+import { eggs } from '@/content'
 import { useDialogA11y } from '@/hooks/useDialogA11y'
 
 const STORAGE_KEY = 'fz-splash-seen'
@@ -47,8 +48,10 @@ export function SplashScreen() {
   // 长按核验：按住任意处约 1 秒完成身份核验，进度实时填充，松手即回退
   const [holdProgress, setHoldProgress] = useState(0)
   const [granted, setGranted] = useState(false)
+  const [captain, setCaptain] = useState(false)
   const holdRaf = useRef<number | null>(null)
   const holdStart = useRef(0)
+  const captainTimer = useRef<number | null>(null)
 
   const stopHold = useCallback(() => {
     if (holdRaf.current !== null) cancelAnimationFrame(holdRaf.current)
@@ -76,11 +79,37 @@ export function SplashScreen() {
     [close, granted, stopHold],
   )
 
+  const releaseHold = useCallback(() => {
+    if (captainTimer.current !== null) {
+      clearTimeout(captainTimer.current)
+      captainTimer.current = null
+    }
+    stopHold()
+    if (granted) close()
+  }, [granted, close, stopHold])
+
+  // 彩蛋：核验完成后不松手，再撑 2.5 秒——船长印章（门保持开着等你）。
+  // 不在触发时检查按住状态：弹窗淡出移除时浏览器会补发 pointerleave，会把状态误伤成「已松手」。
   useEffect(() => {
     if (!granted) return
-    const timer = setTimeout(close, 650)
-    return () => clearTimeout(timer)
+    if (!eggs.captain) {
+      const timer = setTimeout(close, 650)
+      return () => clearTimeout(timer)
+    }
+    captainTimer.current = window.setTimeout(() => {
+      setCaptain(true)
+      window.dispatchEvent(new CustomEvent('fz-egg', { detail: eggs.captain }))
+    }, 2500)
+    return () => {
+      if (captainTimer.current !== null) clearTimeout(captainTimer.current)
+    }
   }, [granted, close])
+
+  useEffect(() => {
+    if (!captain) return
+    const timer = setTimeout(close, 2200)
+    return () => clearTimeout(timer)
+  }, [captain, close])
 
   useEffect(() => {
     if (!open) return
@@ -106,9 +135,9 @@ export function SplashScreen() {
           aria-modal="true"
           aria-label="欢迎进入暖绒星港"
           onPointerDown={startHold}
-          onPointerUp={stopHold}
-          onPointerLeave={stopHold}
-          onPointerCancel={stopHold}
+          onPointerUp={releaseHold}
+          onPointerLeave={releaseHold}
+          onPointerCancel={releaseHold}
           onContextMenu={(e) => e.preventDefault()}
           className="fixed inset-0 z-[100] flex cursor-pointer items-center justify-center overflow-hidden bg-[#120e0b] select-none"
           initial={{ opacity: 1 }}
@@ -215,7 +244,7 @@ export function SplashScreen() {
               animate={{ scale: 1, opacity: 1, rotate: -12 }}
               transition={{ delay: 1.0, type: 'spring', stiffness: 380, damping: 19 }}
             >
-              <Stamp lines={['FUZZSTAR', 'CLEARED', '入港许可']} />
+              <Stamp lines={captain ? ['FUZZSTAR', 'CAPTAIN', '船长入港'] : ['FUZZSTAR', 'CLEARED', '入港许可']} />
             </motion.div>
           </motion.div>
 

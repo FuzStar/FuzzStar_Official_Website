@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState, type RefObject } from 'react'
 import { useNavigate } from 'react-router'
 import * as THREE from 'three'
 import { siteNav } from '@/nav'
+import { eggs } from '@/content'
 
 type Mode = 'full' | 'ambient'
 
@@ -352,18 +353,42 @@ function Lighthouse({ reduced }: { reduced: boolean }) {
   const lamp = useRef<THREE.MeshStandardMaterial>(null)
   const light = useRef<THREE.PointLight>(null)
   const sweep = useRef(0)
+  // 彩蛋：点击灯塔 → 光柱加速转三圈
+  const extra = useRef(0)
+  const extraTarget = useRef(0)
+  const flashLeft = useRef(0)
 
   useFrame(({ clock }, delta) => {
     if (reduced) return
     sweep.current += delta * (0.22 + Math.sin(clock.elapsedTime * 0.35) * 0.09)
-    if (beam.current) beam.current.rotation.y = sweep.current
+    extra.current += (extraTarget.current - extra.current) * Math.min(1, delta * 2.2)
+    if (beam.current) beam.current.rotation.y = sweep.current + extra.current
     const pulse = 0.5 + 0.5 * Math.sin(clock.elapsedTime * 1.1)
-    if (lamp.current) lamp.current.emissiveIntensity = 1.15 + pulse * 0.85
-    if (light.current) light.current.intensity = 13 + pulse * 6
+    flashLeft.current = Math.max(0, flashLeft.current - delta)
+    const flash = flashLeft.current > 0 ? 2.2 : 0
+    if (lamp.current) lamp.current.emissiveIntensity = 1.15 + pulse * 0.85 + flash
+    if (light.current) light.current.intensity = 13 + pulse * 6 + flash * 5
   })
 
+  const onLighthouseClick = (e: ThreeEvent<MouseEvent>) => {
+    e.stopPropagation()
+    if (!eggs.lighthouse) return
+    extraTarget.current += Math.PI * 6
+    flashLeft.current = 3
+    window.dispatchEvent(new CustomEvent('fz-egg', { detail: eggs.lighthouse }))
+  }
+
   return (
-    <group position={[3.5, 0, -16.5]}>
+    <group
+      position={[3.5, 0, -16.5]}
+      onClick={onLighthouseClick}
+      onPointerOver={() => {
+        if (eggs.lighthouse) document.body.style.cursor = 'pointer'
+      }}
+      onPointerOut={() => {
+        document.body.style.cursor = ''
+      }}
+    >
       <mesh position={[0, 0.15, 0]} receiveShadow>
         <cylinderGeometry args={[2.4, 3, 0.5, 10]} />
         <meshStandardMaterial color="#322b23" roughness={0.95} />

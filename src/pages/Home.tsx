@@ -142,7 +142,8 @@ export function Home() {
         <Suspense fallback={null}>
           <HarborScene mode="full" externalHovered={activeBerth} />
         </Suspense>
-        <div className="wharf-wide relative flex min-h-[92vh] flex-col justify-between pt-16">
+        {/* pointer-events-none：让点击穿透到 3D 场景（泊位、灯塔），交互元素单独恢复 */}
+        <div className="wharf-wide pointer-events-none relative flex min-h-[92vh] flex-col justify-between pt-16">
           <div className="max-w-4xl">
             <BlurFade blur="0px" offset={8} duration={0.35} delay={0.04}>
               <div className="flex items-center gap-4">
@@ -166,7 +167,7 @@ export function Home() {
               <p className="mt-6 max-w-lg text-base leading-relaxed text-salt-300">{site.org.intro}</p>
             </BlurFade>
             <BlurFade blur="0px" offset={8} duration={0.4} delay={0.5}>
-              <div className="mt-9 flex max-w-2xl flex-wrap items-center gap-2">
+              <div className="pointer-events-auto mt-9 flex max-w-2xl flex-wrap items-center gap-2">
                 <span className="mr-1.5 font-num text-[11px] tracking-widest text-salt-500">泊位签</span>
                 {siteNav.slice(1).map((item) => (
                   <Link
@@ -190,7 +191,7 @@ export function Home() {
             </BlurFade>
           </div>
 
-          <div className="-mx-5 mt-16 border-t-2 border-amber-500 bg-wharf-950/95 sm:-mx-8 lg:-mx-16">
+          <div className="pointer-events-auto -mx-5 mt-16 border-t-2 border-amber-500 bg-wharf-950/95 sm:-mx-8 lg:-mx-16">
             <div className="wharf-wide flex flex-col gap-6 py-6 lg:flex-row lg:items-center lg:justify-between">
               <div className="flex flex-wrap items-center gap-x-10 gap-y-4">
                 {stats.map((stat) => (

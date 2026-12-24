@@ -22,6 +22,23 @@ function useEasterEggs() {
     if (eggs.console) console.info(`%c${eggs.console}`, 'color:#df9a5c')
   }, [])
 
+  // 其他组件（开屏、飘雪、状态页、3D 场景）通过这个事件借用彩蛋 toast
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const onEgg = (e: Event) => {
+      const text = (e as CustomEvent<string>).detail
+      if (!text) return
+      setToast(text)
+      clearTimeout(timer)
+      timer = setTimeout(() => setToast(''), 3200)
+    }
+    window.addEventListener('fz-egg', onEgg)
+    return () => {
+      window.removeEventListener('fz-egg', onEgg)
+      clearTimeout(timer)
+    }
+  }, [])
+
   useEffect(() => {
     const sequence = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a']
     const keys = eggs.typing.keys
