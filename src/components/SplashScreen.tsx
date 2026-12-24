@@ -44,8 +44,9 @@ export function SplashScreen() {
   const dialogRef = useRef<HTMLDivElement>(null)
   useDialogA11y(open, dialogRef, close, { initialFocus: () => dialogRef.current })
 
-  // 长按确认：按住任意处约 1 秒登岸，进度线实时填充，松手即回退
+  // 长按核验：按住任意处约 1 秒完成身份核验，进度实时填充，松手即回退
   const [holdProgress, setHoldProgress] = useState(0)
+  const [granted, setGranted] = useState(false)
   const holdRaf = useRef<number | null>(null)
   const holdStart = useRef(0)
 
@@ -58,21 +59,28 @@ export function SplashScreen() {
   const startHold = useCallback(
     (e: React.PointerEvent) => {
       if (e.pointerType === 'mouse' && e.button !== 0) return
+      if (granted) return
       holdStart.current = performance.now()
       const tick = () => {
         const p = Math.min(1, (performance.now() - holdStart.current) / HOLD_MS)
         setHoldProgress(p)
         if (p >= 1) {
           stopHold()
-          close()
+          setGranted(true)
           return
         }
         holdRaf.current = requestAnimationFrame(tick)
       }
       holdRaf.current = requestAnimationFrame(tick)
     },
-    [close, stopHold],
+    [close, granted, stopHold],
   )
+
+  useEffect(() => {
+    if (!granted) return
+    const timer = setTimeout(close, 650)
+    return () => clearTimeout(timer)
+  }, [granted, close])
 
   useEffect(() => {
     if (!open) return
@@ -154,6 +162,18 @@ export function SplashScreen() {
               <span className="text-amber-400">BERTH 00</span>
             </div>
 
+            <div className="mt-6 flex items-center justify-between border border-dashed border-wharf-500 bg-wharf-900 px-3 py-2 font-num text-[11px] tracking-wider">
+              {granted ? (
+                <span className="text-emerald-400">✓ ACCESS GRANTED · 入港许可</span>
+              ) : (
+                <span className="text-amber-400">
+                  <span className="mr-1.5 inline-block animate-pulse">●</span>
+                  {holdProgress > 0 ? `VERIFYING… ${Math.round(holdProgress * 100)}%` : 'STANDBY · 待核验'}
+                </span>
+              )}
+              <span className="text-salt-500">核验通道 00</span>
+            </div>
+
             <div className="mt-8 mb-3 font-num text-xs tracking-[0.28em] text-amber-400">FUZZSTAR · 暖绒星港</div>
             <h2 className="sign-title flex text-5xl tracking-[0.06em] sm:text-6xl" aria-label="夜港迎客">
               {['夜', '港', '迎', '客'].map((char, i) => (
@@ -179,10 +199,13 @@ export function SplashScreen() {
 
             <div className="mt-9 flex items-center gap-3">
               <div className="h-px flex-1 overflow-hidden bg-wharf-600">
-                <div className="h-full bg-amber-400 transition-[width] duration-75" style={{ width: `${holdProgress * 100}%` }} />
+                <div
+                  className={`h-full transition-[width] duration-75 ${granted ? 'w-full bg-emerald-400' : 'bg-amber-400'}`}
+                  style={granted ? undefined : { width: `${holdProgress * 100}%` }}
+                />
               </div>
               <span className="font-num text-[10px] tracking-widest text-salt-500">
-                {holdProgress > 0 ? 'HOLDING…' : 'HOLD TO LAND'}
+                {granted ? 'CLEARED' : holdProgress > 0 ? 'HOLDING…' : 'HOLD TO LAND'}
               </span>
             </div>
 
@@ -202,7 +225,7 @@ export function SplashScreen() {
             animate={{ opacity: 1 }}
             transition={{ delay: 0.9 }}
           >
-            按住任意处约 1 秒登岸 · 或按 ESC 跳过
+            按住任意处完成身份核验 · 或按 ESC 跳过
           </motion.p>
         </motion.div>
       )}
