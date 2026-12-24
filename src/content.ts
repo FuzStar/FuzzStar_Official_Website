@@ -158,6 +158,39 @@ export interface ChangelogContent {
   entries: ChangelogEntry[]
 }
 
+export interface TimelineMilestone {
+  date: string
+  title: string
+  desc: string
+}
+
+export interface TimelineContent {
+  milestones: TimelineMilestone[]
+}
+
+export interface GalleryWork {
+  title: string
+  author: string
+  image: string
+  desc: string
+  date: string
+}
+
+export interface GalleryResource {
+  name: string
+  desc: string
+  size: string
+  date: string
+  url: string
+}
+
+export interface GalleryContent {
+  lead: string
+  works: GalleryWork[]
+  resources: GalleryResource[]
+}
+
+
 export interface Notice {
   slug: string
   title: string
@@ -268,4 +301,6 @@ export const eggs = raw.eggs as EggsContent
 export const minecraft = raw.minecraft as MinecraftContent
 export const minecraftGuide = raw.minecraftGuide as MinecraftGuideContent
 export const changelog = raw.changelog as ChangelogContent
+export const timeline = raw.timeline as TimelineContent
+export const gallery = raw.gallery as GalleryContent
 export const mc = raw.mc as McContent

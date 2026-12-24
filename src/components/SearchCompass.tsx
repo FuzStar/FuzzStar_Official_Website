@@ -66,6 +66,7 @@ function getSearchIndex(): SearchItem[] {
     { id: 'p-charter', title: '组织章程', subtitle: '组织架构、部门职责与行为边界的草案公示文本', category: '社区', to: '/charter', keywords: '章程 制度 规则 组织 架构 部门 charter' },
     { id: 'p-help', title: '帮助中心', subtitle: '新人上船三步走、常见问题与联系管理组', category: '社区', to: '/help', keywords: '帮助 faq 常见问题 新人 指南 教程 忘记密码 申诉 help' },
     { id: 'p-status', title: '服务状态', subtitle: '官网、留言簿、统一身份与 MC 服务器的实时在线情况', category: '社区', to: '/status', keywords: '状态 status 在线 探测 监控 服务 故障 uptime' },
+    { id: 'p-gallery', title: '作品与资源', subtitle: '船员作品展示、壁纸素材与资源下载', category: '社区', to: '/gallery', keywords: '作品墙 画廊 绘画 兽设 截图 壁纸 资源 下载 投稿 gallery' },
     { id: 'p-changjinhu', title: '长津湖战役胜利76周年纪念日', subtitle: '纪念 1950 年 12 月 24 日长津湖战役胜利，致敬最可爱的人', category: '纪念', to: '/changjinhu', keywords: '长津湖 抗美援朝 志愿军 纪念日 冰雕连 杨根思 12月24日 changjin memorial' },
     { id: 'p-charter', title: '组织章程（草案公示）', subtitle: '成员身份、部门职责、议事表决、行为边界与申诉规则', category: '章程', to: '/charter', keywords: '章程 宪章 规则 制度 议事 投票 charter' },
     { id: 'p-terms', title: '社区公约', subtitle: '相处方式、内容边界、隐私与版权约定', category: '公约', to: '/terms', keywords: '公约 条款 社区规范 隐私 版权 terms rules' },

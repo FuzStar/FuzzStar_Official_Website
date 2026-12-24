@@ -16,4 +16,5 @@ export const siteNav: NavItem[] = [
   { to: '/guestbook', label: '留言簿', code: '08' },
   { to: '/help', label: '帮助', code: '09' },
   { to: '/status', label: '状态', code: '10' },
+  { to: '/gallery', label: '作品墙', code: '11' },
 ]

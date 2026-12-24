@@ -7,6 +7,7 @@ import { Changjinhu } from '@/pages/Changjinhu'
 import { GuestbookAdmin } from '@/pages/admin/GuestbookAdmin'
 import { Guestbook } from '@/pages/Guestbook'
 import { Help } from '@/pages/Help'
+import { Gallery } from '@/pages/Gallery'
 import { StatusPage } from '@/pages/Status'
 import { NewYear, SpringFestival } from '@/pages/NewYear'
 import { Terms } from '@/pages/Terms'
@@ -41,6 +42,7 @@ function resolvePageMeta(rawPathname: string) {
     '/charter': { title: `组织章程（草案公示）· ${site.org.nameZh}`, description: '星绒社区（FuzzStar）组织章程草案公示：成员身份、部门职责、行为边界、申诉与资产原则。', image: '/og/about.png' },
     '/help': { title: `帮助中心 · ${site.org.nameZh}`, description: '新人上船三步走、常见问题解答与联系管理组的方式，从注册账号到进服开黑一次说清。', image: '/og-image.png' },
     '/status': { title: `服务状态 · ${site.org.nameZh}`, description: '星港各服务实时状态：官网、留言簿、统一身份与 MC 服务器在线情况，每分钟自动检测。', image: '/og-image.png' },
+    '/gallery': { title: `作品与资源 · ${site.org.nameZh}`, description: '船员们的绘画作品、截图与社区资源下载，持续收集中。', image: '/og-image.png' },
     '/terms': { title: `社区公约 · ${site.org.nameZh}`, description: '几条大家都要守的约定，简短，但认真算数。', image: '/og/terms.png' },
     '/guestbook': { title: `夜港留言簿 · ${site.org.nameZh}`, description: '靠岸的船员留下一句话：星绒社区夜港留言簿，登录统一账号即可留言。', image: '/og-image.png' },
     '/changjinhu': { title: `长津湖战役胜利76周年纪念日 · ${site.org.nameZh}`, description: '铭记历史，缅怀先烈。纪念 1950 年 12 月 24 日长津湖战役胜利，致敬最可爱的人。', image: '/og-image.png' },
@@ -161,6 +163,7 @@ export default function App() {
           <Route path="/charter" element={<Charter />} />
           <Route path="/help" element={<Help />} />
           <Route path="/status" element={<StatusPage />} />
+          <Route path="/gallery" element={<Gallery />} />
           <Route path="/terms" element={<Terms />} />
           <Route path="/changjinhu" element={<Changjinhu />} />
           <Route path="/admin/guestbook" element={<GuestbookAdmin />} />

@@ -3,7 +3,7 @@ import { motion, useReducedMotion } from 'motion/react'
 import { ArrowRight, Menu, Search, X } from 'lucide-react'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
-import { eggs, site } from '@/content'
+import { eggs, mc, site } from '@/content'
 import { cn } from '@/lib/utils'
 import { ScrollProgress } from '@/components/magicui/scroll-progress'
 import { SearchCompass } from '@/components/SearchCompass'
@@ -249,8 +249,14 @@ export function Layout() {
           </div>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
             <Link to="/guestbook" className="transition-colors hover:text-amber-300">夜港留言簿</Link>
+            <Link to="/gallery" className="transition-colors hover:text-amber-300">作品与资源</Link>
             <Link to="/charter" className="transition-colors hover:text-amber-300">组织章程</Link>
             <Link to="/terms" className="transition-colors hover:text-amber-300">社区公约</Link>
+            {mc.config.afdian?.url && (
+              <a href={mc.config.afdian.url} target="_blank" rel="noopener noreferrer" className="text-amber-400/90 transition-colors hover:text-amber-300">
+                支持我们
+              </a>
+            )}
           </div>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs">
             {eggs.night && new Date().getHours() < 5 && <span className="text-amber-400">{eggs.night}</span>}

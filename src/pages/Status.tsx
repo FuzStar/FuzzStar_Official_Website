@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { RefreshCw } from 'lucide-react'
 import { BerthHero } from '@/components/BerthHero'
-import { useMcStatus } from '@/components/mc/McStatus'
+import { OnlinePlayers, useMcStatus } from '@/components/mc/McStatus'
 import { mc } from '@/content'
 
 type ProbeState = 'checking' | 'up' | 'down' | 'limited'
@@ -209,6 +209,10 @@ export function StatusPage() {
                 </div>
               )
             })}
+          </div>
+
+          <div className="ticket mt-3 p-5">
+            <OnlinePlayers statusOf={statusOfServer} />
           </div>
 
           <p className="mt-10 border-t border-wharf-700 pt-6 text-center text-xs text-salt-300">

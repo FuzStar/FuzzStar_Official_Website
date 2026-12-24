@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { Link } from 'react-router'
-import { about } from '@/content'
+import { about, mc, timeline } from '@/content'
 import { BerthHero } from '@/components/BerthHero'
 import { Prose } from '@/components/Bits'
 import { useScrollSpy } from '@/hooks/useScrollSpy'
@@ -52,7 +52,7 @@ export function About() {
             </section>
           ))}
 
-          <div className="grid gap-4 border-t border-wharf-600 pt-10 sm:grid-cols-2">
+          <div className="grid gap-4 border-t border-wharf-600 pt-10 sm:grid-cols-2 lg:grid-cols-3">
             <Link to="/charter" className="group border border-wharf-600 bg-wharf-950 p-5 transition-colors hover:border-amber-500/60">
               <div className="sign-kicker text-xs text-amber-400">CHARTER · 草案公示</div>
               <div className="sign-title mt-2 text-xl group-hover:text-amber-300">组织章程 →</div>
@@ -63,9 +63,43 @@ export function About() {
               <div className="sign-title mt-2 text-xl group-hover:text-amber-300">社区公约 →</div>
               <p className="mt-2 text-sm leading-relaxed text-salt-400">相处方式、内容边界、隐私说明与版权约定——几条大家都要守的底线。</p>
             </Link>
+            {mc.config.afdian?.url && (
+              <a
+                href={mc.config.afdian.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group border border-wharf-600 bg-wharf-950 p-5 transition-colors hover:border-amber-500/60"
+              >
+                <div className="sign-kicker text-xs text-amber-400">AFDIAN · 爱发电</div>
+                <div className="sign-title mt-2 text-xl group-hover:text-amber-300">支持我们 →</div>
+                <p className="mt-2 text-sm leading-relaxed text-salt-400">服务器、域名和开发都在持续投入。喜欢星港的话，请作者喝杯奶茶。</p>
+              </a>
+            )}
           </div>
         </div>
       </div>
+
+      {timeline.milestones.length > 0 && (
+        <section className="border-t border-wharf-600 py-14">
+          <div className="flex items-center gap-4">
+            <h2 className="sign-kicker shrink-0">社区大事记 · MILESTONES</h2>
+            <span className="h-px flex-1 bg-wharf-600" />
+            <span className="font-num text-xs text-salt-300 tabular-nums">{timeline.milestones.length}</span>
+          </div>
+          <ol className="mt-10 max-w-2xl">
+            {timeline.milestones.map((m) => (
+              <li key={`${m.date}-${m.title}`} className="relative flex gap-6">
+                <span className="w-24 shrink-0 pt-0.5 font-num text-sm text-amber-400 tabular-nums">{m.date}</span>
+                <div className="relative flex-1 border-l border-wharf-600 pb-8 pl-6 last:pb-0">
+                  <span className="absolute -left-[5px] top-1.5 size-2.5 rounded-full border border-amber-500 bg-wharf-900" />
+                  <h3 className="sign-title text-lg text-salt-50">{m.title}</h3>
+                  {m.desc && <p className="mt-1.5 text-sm leading-relaxed text-salt-300">{m.desc}</p>}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
     </div>
   )
 }

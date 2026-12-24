@@ -316,6 +316,8 @@ const eggs = prepareEggs(readYaml('eggs.yaml'))
 const minecraft = prepareMinecraft(readYaml('minecraft.yaml'))
 const minecraftGuide = prepareGuide(readYaml('minecraft-guide.yaml'))
 const changelog = prepareChangelog(readYaml('changelog.yaml'))
+const timeline = readYaml('timeline.yaml') ?? { milestones: [] }
+const gallery = readYaml('gallery.yaml') ?? { lead: '', works: [], resources: [] }
 const terms = prepareAbout(readYaml('terms.yaml'))
 const charterPath = join(contentDir, 'charter.md')
 const charterRaw = existsSync(charterPath) ? matter(readFileSync(charterPath, 'utf8')) : null
@@ -329,13 +331,13 @@ const charter = {
   toc: charterRendered.toc.filter((item) => item.level === 2),
 }
 
-const data = { site, about, terms, charter, members, friends, notices, eggs, minecraft, minecraftGuide, changelog, mc }
+const data = { site, about, terms, charter, members, friends, notices, eggs, minecraft, minecraftGuide, changelog, timeline, gallery, mc }
 mkdirSync(resolve(root, 'src'), { recursive: true })
 writeFileSync(outFile, JSON.stringify(data, null, 2) + '\n', 'utf8')
 
 const siteUrl = (site.url || 'https://fuzstar.org').replace(/\/$/, '')
 const routes = [
-  '/', '/about', '/members', '/news', '/minecraft', '/friends', '/join', '/charter', '/terms', '/guestbook', '/help', '/status', '/new-year', '/spring-festival', '/changjinhu',
+  '/', '/about', '/members', '/news', '/minecraft', '/friends', '/join', '/charter', '/terms', '/guestbook', '/help', '/status', '/gallery', '/new-year', '/spring-festival', '/changjinhu',
   ...notices.map((n) => `/news/${n.slug}`),
   ...members.map((m) => `/members/${m.slug}`),
   '/minecraft/docs', '/minecraft/news', '/minecraft/guide', '/minecraft/changelog', '/minecraft/rules', '/minecraft/join', '/minecraft/bans',

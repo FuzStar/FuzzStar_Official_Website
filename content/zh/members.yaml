@@ -129,3 +129,11 @@
       url: https://github.com/BennerRock
     - label: 备用邮箱（QQ 邮箱）
       url: mailto:3834382448@qq.com
+
+- slug: suzhiyibai
+  name: 苏之易白
+  avatar: "" # 使用 QQ 头像 API
+  role: 社区成员
+  bio: 不要看我，我只是一个小狼，去找负责人去
+  qq: "3499183976"
+  links: []

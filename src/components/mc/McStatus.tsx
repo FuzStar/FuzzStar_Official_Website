@@ -7,6 +7,7 @@ export interface StatusInfo {
   onlineCount?: number
   maxPlayers?: number
   ping?: number
+  sample?: { name: string }[]
 }
 
 const emptyStatus: StatusInfo = { state: 'loading' }
@@ -25,15 +26,26 @@ async function fetchJson(url: string) {
 
 function toStatus(data: Record<string, unknown>): StatusInfo {
   if (!data.online) return { state: 'offline' }
-  const players = (data.players ?? {}) as { online?: number; max?: number }
+  const players = (data.players ?? {}) as {
+    online?: number
+    max?: number
+    sample?: { name?: string; nickname?: string }[]
+    list?: { name?: string; nickname?: string }[]
+  }
   const onlineCount = Number(players.online ?? 0)
   const maxPlayers = Number(players.max ?? 0)
+  const rawSample = players.sample || players.list || []
+  const sample = rawSample
+    .map((p) => ({ name: String(p.name ?? p.nickname ?? '').trim() }))
+    .filter((p) => p.name.length > 0 && p.name.length <= 24)
+    .slice(0, 40)
   return {
     state: 'online',
     onlineCount,
     maxPlayers,
     players: `${onlineCount} / ${maxPlayers}`,
     ping: typeof data.ping === 'number' ? Math.round(data.ping) : undefined,
+    sample,
   }
 }
 
@@ -107,6 +119,43 @@ export function McStatusDot({ state }: { state: StatusInfo['state'] }) {
   )
 }
 
+export function OnlinePlayers({ statusOf }: { statusOf: (id: string) => StatusInfo }) {
+  const names: string[] = []
+  for (const server of mc.servers) {
+    for (const p of statusOf(server.id).sample ?? []) {
+      if (!names.includes(p.name)) names.push(p.name)
+    }
+  }
+  return (
+    <div className="mt-4 border-t border-wharf-600 pt-4">
+      <div className="font-num text-[10px] font-semibold tracking-wider text-amber-400">此刻在线 · NOW ONLINE</div>
+      {names.length > 0 ? (
+        <div className="mt-3 flex flex-wrap gap-2">
+          {names.map((name) => (
+            <span
+              key={name}
+              className="inline-flex items-center gap-1.5 border border-wharf-600 bg-wharf-900 px-2 py-1 text-xs text-salt-100"
+            >
+              <img
+                src={`https://mc-heads.net/avatar/${encodeURIComponent(name)}/16`}
+                alt=""
+                width={16}
+                height={16}
+                loading="lazy"
+                referrerPolicy="no-referrer"
+                className="size-4"
+              />
+              {name}
+            </span>
+          ))}
+        </div>
+      ) : (
+        <p className="mt-3 text-xs text-salt-500">此刻没人在线，港口静悄悄。</p>
+      )}
+    </div>
+  )
+}
+
 export function McStatusPanel() {
   const statusOf = useMcStatus()
   return (
@@ -137,6 +186,7 @@ export function McStatusPanel() {
           )
         })}
       </div>
+      <OnlinePlayers statusOf={statusOf} />
       <p className="mt-3 text-xs text-salt-500">数据来自星港测速节点与公共查询服务，每分钟自动刷新。</p>
     </div>
   )

@@ -467,6 +467,20 @@
       "tags": [],
       "detail": "",
       "projects": []
+    },
+    {
+      "slug": "suzhiyibai",
+      "name": "苏之易白",
+      "avatar": "https://q1.qlogo.cn/g?b=qq&nk=3499183976&s=140",
+      "role": "社区成员",
+      "bio": "不要看我，我只是一个小狼，去找负责人去",
+      "qq": "3499183976",
+      "links": [],
+      "motto": "",
+      "joined": "",
+      "tags": [],
+      "detail": "",
+      "projects": []
     }
   ],
   "friends": [
@@ -917,6 +931,30 @@
         "migrate": "从开服版本直接重进服务器即可生效，不需要额外操作。"
       }
     ]
+  },
+  "timeline": {
+    "milestones": [
+      {
+        "date": "2026-09-27",
+        "title": "开发部、社区部开启招募",
+        "desc": "组织架构初具规模，第一次公开扩编。"
+      },
+      {
+        "date": "2026-12-23",
+        "title": "官网全新上线",
+        "desc": "fuzstar.org 正式启用，社区信息第一次有了统一对外的家。"
+      },
+      {
+        "date": "2026-12-24",
+        "title": "夜港留言簿与服务状态上线",
+        "desc": "FurID 统一账号打通留言板，全站服务状态开始实时监测。"
+      }
+    ]
+  },
+  "gallery": {
+    "lead": "船员们的画、截图和好用的东西都停在这个泊位，作品持续收集中。",
+    "works": [],
+    "resources": []
   },
   "mc": {
     "config": {
