@@ -57,6 +57,23 @@ export function loadConfig(env = process.env) {
     .filter(Boolean)
   const ipHashSecret = env.IP_HASH_SECRET || adminToken || ''
 
+  const cookieName = (env.SESSION_COOKIE_NAME || 'fz_guestbook_session').trim()
+  if (!/^[!#$%&'*+\-.^_`|~0-9A-Za-z]+$/.test(cookieName)) {
+    throw new Error('SESSION_COOKIE_NAME 包含非法字符')
+  }
+  const cookieDomain = (env.SESSION_COOKIE_DOMAIN || '').trim()
+  if (cookieDomain && !/^\.?[a-z0-9-]+(?:\.[a-z0-9-]+)*$/i.test(cookieDomain)) {
+    throw new Error('SESSION_COOKIE_DOMAIN 无效')
+  }
+  const defaultReturnPathRaw = (env.RETURN_PATH || '/guestbook').trim()
+  const defaultReturnPath =
+    defaultReturnPathRaw.startsWith('/') &&
+    !defaultReturnPathRaw.startsWith('//') &&
+    defaultReturnPathRaw.length <= 200 &&
+    !/[\u0000-\u001f\u007f\\]/.test(defaultReturnPathRaw)
+      ? defaultReturnPathRaw
+      : '/'
+
   const tokenAuthMethodRaw = (env.OIDC_TOKEN_AUTH_METHOD || 'auto').trim()
   const clientSecret = env.OIDC_CLIENT_SECRET || ''
   const tokenAuthMethod =
@@ -91,15 +108,12 @@ export function loadConfig(env = process.env) {
     },
     fetchTimeoutMs: intEnv(env, 'OIDC_FETCH_TIMEOUT_MS', 8000, { min: 1000, max: 60000 }),
     siteFrontendUrl,
-    defaultReturnPath: (() => {
-      const p = (env.RETURN_PATH || '/guestbook').trim()
-      return p.startsWith('/') && !p.startsWith('//') ? p : '/'
-    })(),
+    defaultReturnPath,
     allowedOrigins,
-    cookieName: (env.SESSION_COOKIE_NAME || 'fz_guestbook_session').trim(),
-    stateCookieName: `${(env.SESSION_COOKIE_NAME || 'fz_guestbook_session').trim()}_oauth`,
+    cookieName,
+    stateCookieName: `${cookieName}_oauth`,
     sessionTtlSec: intEnv(env, 'SESSION_TTL_SECONDS', 604800, { min: 60 }),
-    cookieDomain: (env.SESSION_COOKIE_DOMAIN || '').trim(),
+    cookieDomain,
     cookieSecure,
     adminToken,
     adminUserSubs,
@@ -131,18 +145,35 @@ export async function discoverOidc(config, fetchImpl = fetch) {
     throw new Error(`OIDC Discovery 返回 HTTP ${res.status}（${url}），请检查 OIDC_ISSUER 是否指向 FurID 正确地址`)
   }
   disc = await res.json()
+  if (!disc || typeof disc !== 'object' || Array.isArray(disc)) {
+    throw new Error('OIDC Discovery 响应格式无效')
+  }
+
+  const discoveredIssuer =
+    typeof disc.issuer === 'string' ? disc.issuer.replace(/\/+$/, '') : ''
+  if (!discoveredIssuer || discoveredIssuer !== config.issuer) {
+    throw new Error('OIDC Discovery 的 issuer 与 OIDC_ISSUER 不一致')
+  }
 
   const pick = (override, key) => {
     const value = override || disc[key]
-    if (typeof value !== 'string' || !value.startsWith('http')) {
+    if (typeof value !== 'string' || !value.trim()) {
       throw new Error(`OIDC 端点缺失或无效：${key}（可通过环境变量手动覆盖）`)
+    }
+    let parsed
+    try {
+      parsed = new URL(value)
+    } catch {
+      throw new Error(`OIDC 端点 URL 无效：${key}（可通过环境变量手动覆盖）`)
+    }
+    if (!['http:', 'https:'].includes(parsed.protocol)) {
+      throw new Error(`OIDC 端点协议不受支持：${key}（仅允许 http/https）`)
     }
     return value
   }
 
-  const issuer = typeof disc.issuer === 'string' && disc.issuer ? disc.issuer.replace(/\/+$/, '') : config.issuer
   return {
-    issuer,
+    issuer: config.issuer,
     authorizeUrl: pick(config.endpointOverrides.authorizeUrl, 'authorization_endpoint'),
     tokenUrl: pick(config.endpointOverrides.tokenUrl, 'token_endpoint'),
     userInfoUrl: pick(config.endpointOverrides.userInfoUrl, 'userinfo_endpoint'),

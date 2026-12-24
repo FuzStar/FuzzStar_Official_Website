@@ -6,6 +6,19 @@ import MarkdownIt from 'markdown-it'
 
 const md = new MarkdownIt({ html: false, linkify: true })
 
+// 只放行 http(s)、mailto、站内绝对路径与锚点，阻断 javascript:/data: 等危险协议
+md.validateLink = (url) => {
+  const value = String(url || '').trim()
+  if (!value) return false
+  if (value.startsWith('#') || (value.startsWith('/') && !value.startsWith('//'))) return true
+  try {
+    const parsed = new URL(value)
+    return ['http:', 'https:', 'mailto:'].includes(parsed.protocol)
+  } catch {
+    return !/^[a-z][a-z0-9+.-]*:/i.test(value)
+  }
+}
+
 md.renderer.rules.table_open = (tokens, idx, options, env, self) =>
   `<div class="table-wrap">${self.renderToken(tokens, idx, options)}`
 md.renderer.rules.table_close = (tokens, idx, options, env, self) =>
@@ -348,18 +361,17 @@ const routes = [
   ...mcDocs.map((d) => `/minecraft/docs/${d.slug}`),
   ...mcNews.map((n) => `/minecraft/news/${n.slug}`),
 ]
+const xmlEscape = (value = '') =>
+  String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-  ...routes.map((route) => `  <url><loc>${siteUrl}${route}</loc></url>`),
+  ...routes.map((route) => `  <url><loc>${xmlEscape(`${siteUrl}${route}`)}</loc></url>`),
   '</urlset>',
   '',
 ].join('\n')
 writeFileSync(resolve(root, 'public', 'sitemap.xml'), sitemap, 'utf8')
 writeFileSync(resolve(root, 'public', 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${siteUrl}/sitemap.xml\n`, 'utf8')
-
-const xmlEscape = (value = '') =>
-  String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const rssPlainText = (html = '') =>
   String(html).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
 const rssCdata = (text = '') => `<![CDATA[${String(text).replace(/]]>/g, ']]]]><![CDATA[>')}]]>`
