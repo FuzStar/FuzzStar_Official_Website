@@ -302,7 +302,7 @@ const readMcMarkdown = (dir) => {
     })
 }
 const mcDocs = readMcMarkdown('docs').sort((a, b) => (a.order ?? 99) - (b.order ?? 99))
-const mcNews = readMcMarkdown('news').sort((a, b) => String(b.date).localeCompare(String(a.date)))
+const mcNews = readMcMarkdown('news').sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
 const mc = {
   config: readMcJson('config.json', {}),
   servers: readMcJson('servers.json', []),

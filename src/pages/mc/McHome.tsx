@@ -51,7 +51,7 @@ export function McHome() {
         <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-start">
           <Reveal>
             <div className="sign-kicker">THREE WORLDS</div>
-            <h2 className="sign-title mt-3 text-3xl">三个世界，三种脾气</h2>
+            <h2 className="sign-title mt-3 text-3xl">四个世界，四种脾气</h2>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-salt-300">
               {config.slogan}。无白名单，选好想玩的服，填上地址就能进。
             </p>

@@ -63,5 +63,23 @@
     "fits": "熟悉 Changed 设定、想体验变身玩法的玩家。",
     "image": "/images/servers/changed.webp",
     "imageAlt": "地下实验室的走廊：青绿色培养罐、管线与昏暗的警示灯"
+  },
+  {
+    "id": "redstone",
+    "name": "生电服 · 红石港",
+    "nickname": "生电技术服",
+    "badge": "Java 版",
+    "tone": "rose",
+    "address": "redstone.fuzstar.net",
+    "version": "支持假人、JEI 配方查询与投影模组",
+    "tagline": "机器为纸，红石为墨",
+    "description": "星港群组里的生电技术服，专给想钻研机器和红石的玩家开的一块自留地。农场、刷怪塔、红石计算机，随便造。",
+    "features": [
+      "支持假人（Bot），一个人也能测机器、挂农场",
+      "内置 JEI 配方查询，合成材料一眼看全",
+      "支持投影模组（Litematica），照着投影贴贴乐",
+      "独立于生存服的 world，科技与生活互不打扰"
+    ],
+    "fits": "想造机器、玩红石、测设计的生电玩家。"
   }
 ]

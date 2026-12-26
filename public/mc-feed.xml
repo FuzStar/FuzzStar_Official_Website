@@ -5,8 +5,22 @@
     <link>https://fuzstar.org/minecraft/news</link>
     <description>方块世界服务器更新、维护与活动动态。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 24 Dec 2026 00:55:22 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 00:50:20 GMT</lastBuildDate>
     <atom:link href="https://fuzstar.org/mc-feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>群组服调整：大厅移除反作弊，生存与生电加入连锁挖矿</title>
+      <link>https://fuzstar.org/minecraft/news/2026-12-26-veinminer-and-anticheat</link>
+      <guid isPermaLink="true">https://fuzstar.org/minecraft/news/2026-12-26-veinminer-and-anticheat</guid>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[大厅服移除反作弊插件降低进服门槛；生存服与生电服均加入连锁挖矿，挖矿效率起飞。]]></description>
+    </item>
+    <item>
+      <title>群组服新增生电服：假人、JEI、投影全支持</title>
+      <link>https://fuzstar.org/minecraft/news/2026-12-25-redstone-server</link>
+      <guid isPermaLink="true">https://fuzstar.org/minecraft/news/2026-12-25-redstone-server</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[生电服 redstone.fuzstar.net 正式接入群组，支持假人挂机测机器、JEI 配方查询与投影模组建造；大厅服同步翻新。]]></description>
+    </item>
     <item>
       <title>拍卖行上线｜系统商店全面中文化</title>
       <link>https://fuzstar.org/minecraft/news/2026-12-06-economy-shop-auction</link>

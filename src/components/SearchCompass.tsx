@@ -57,7 +57,7 @@ function getSearchIndex(): SearchItem[] {
     { id: 'p-news', title: '新闻与公告', subtitle: '社区动态、活动安排与招募消息', category: '页面', to: '/news', keywords: 'news 新闻 公告 动态' },
     { id: 'p-friends', title: '友链与合作', subtitle: '友好社区、友情链接与商务合作方式', category: '页面', to: '/friends', keywords: 'friends 友链 链接 合作 赞助' },
     { id: 'p-join', title: '加入我们（社群与招新）', subtitle: '加 QQ 群 / QQ 频道 / Discord，或报名工作团队', category: '页面', to: '/join', keywords: 'join 加入 招新 招募 群 qq 频道 discord 问卷' },
-    { id: 'm-home', title: '方块世界首页', subtitle: '生存服、幻形者诅咒、兽化实验室三个世界介绍', category: 'MC', to: '/minecraft', keywords: 'minecraft mc 方块世界 服务器' },
+    { id: 'm-home', title: '方块世界首页', subtitle: '生存服、生电服、幻形者诅咒、兽化实验室四个世界介绍', category: 'MC', to: '/minecraft', keywords: 'minecraft mc 方块世界 服务器 生电 红石' },
     { id: 'm-docs', title: '文档中心', subtitle: '方块世界全部指南与说明书目录', category: 'MC', to: '/minecraft/docs', keywords: 'docs 文档 教程 指南' },
     { id: 'm-news', title: '星港动态（MC 新闻）', subtitle: '服务器更新日志与活动记录', category: 'MC', to: '/minecraft/news', keywords: 'mc news 动态 更新' },
     { id: 'p-newyear', title: '2027 跨年倒计时', subtitle: '夜港跨年船票，精确到北京时间的实时倒计时', category: '跨年', to: '/new-year', keywords: '跨年 新年 倒计时 2027 元旦 守岁 countdown new year' },
