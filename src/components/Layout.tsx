@@ -15,6 +15,19 @@ import { DesktopNav, MobileNav } from '@/components/NavMenu'
 
 const HarborScene = lazy(() => import('@/scene/HarborScene').then((m) => ({ default: m.HarborScene })))
 
+function ReactAtom({ className }: { className?: string }) {
+  return (
+    <svg viewBox="-11.5 -10.23174 23 20.46348" className={className} fill="none" aria-hidden="true">
+      <circle cx="0" cy="0" r="2.05" fill="currentColor" />
+      <g stroke="currentColor" strokeWidth="1">
+        <ellipse rx="11" ry="4.2" />
+        <ellipse rx="11" ry="4.2" transform="rotate(60)" />
+        <ellipse rx="11" ry="4.2" transform="rotate(120)" />
+      </g>
+    </svg>
+  )
+}
+
 function useEasterEggs() {
   const location = useLocation()
   const [toast, setToast] = useState('')
@@ -99,6 +112,7 @@ export function Layout() {
   const [bannerClosed, setBannerClosed] = useState(true)
   const [yearClicks, setYearClicks] = useState(0)
   const [yearToast, setYearToast] = useState('')
+  const [reactSpin, setReactSpin] = useState(0)
 
   useEffect(() => {
     setMenuOpen(false)
@@ -222,6 +236,24 @@ export function Layout() {
           <div className="flex items-center gap-3">
             <span className="sign-title text-base text-salt-100">{site.org.name}</span>
             <span>{site.org.nameZh}</span>
+            <button
+              type="button"
+              aria-label="本站由 React 驱动"
+              title="点一下"
+              onClick={() => {
+                setReactSpin((v) => v + 360)
+                window.dispatchEvent(new CustomEvent('fz-egg', { detail: 'React真是太好用了你知道吗？' }))
+              }}
+              className="inline-flex text-salt-600 transition-colors hover:text-[#61dafb]"
+            >
+              <motion.span
+                className="inline-flex"
+                animate={{ rotate: reactSpin }}
+                transition={{ duration: reducedMotion ? 0 : 0.6, ease: 'easeOut' }}
+              >
+                <ReactAtom className="size-3.5" />
+              </motion.span>
+            </button>
           </div>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
             <Link to="/guestbook" className="transition-colors hover:text-amber-300">夜港留言簿</Link>
