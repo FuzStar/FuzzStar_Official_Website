@@ -68,6 +68,9 @@ function formatTime(iso: string) {
 
 function Avatar({ src, name }: { src: string | null; name: string }) {
   const [broken, setBroken] = useState(false)
+  useEffect(() => {
+    setBroken(false)
+  }, [src])
   if (src && !broken) {
     return (
       <img
@@ -277,6 +280,14 @@ export function GuestbookAdmin() {
       const err = e as Error & { status?: number }
       if (err.status === 401) {
         setAccessMode(null)
+        if (token) {
+          setToken('')
+          try {
+            sessionStorage.removeItem(TOKEN_SESSION_KEY)
+          } catch {
+            /* ignore */
+          }
+        }
         pushToast('error', '管理凭证已失效，请重新登录或输入令牌')
       } else {
         pushToast('error', err.message)
@@ -284,7 +295,7 @@ export function GuestbookAdmin() {
     } finally {
       if (seq === loadSeq.current) setLoading(false)
     }
-  }, [accessMode, page, limit, statusFilter, query, request, pushToast])
+  }, [accessMode, page, limit, statusFilter, query, request, pushToast, token])
 
   useEffect(() => {
     void loadAll()
@@ -329,7 +340,8 @@ export function GuestbookAdmin() {
   }
 
   const lockAdmin = async (alsoLogoutFurid = false) => {
-    if (alsoLogoutFurid && apiBase) {
+    const mustLogoutFurid = alsoLogoutFurid || accessMode === 'session' || Boolean(me?.isAdmin)
+    if (mustLogoutFurid && apiBase) {
       try {
         await fetch(`${apiBase}/api/auth/logout`, { method: 'POST', credentials: 'include' })
       } catch {
@@ -345,8 +357,18 @@ export function GuestbookAdmin() {
     } catch {
       /* ignore */
     }
-    void checkAuth(apiBase, '')
-    pushToast('info', alsoLogoutFurid ? '已退出 FurID 并锁定管理台' : '已锁定管理台（清除本页令牌）')
+    if (apiBase) {
+      try {
+        const meRes = await fetch(`${apiBase}/api/auth/me`, { credentials: 'include' })
+        const meData = (await meRes.json().catch(() => ({ authenticated: false }))) as MeInfo
+        setMe(meData)
+      } catch {
+        setMe(null)
+      }
+    } else {
+      setMe(null)
+    }
+    pushToast('info', mustLogoutFurid ? '已退出 FurID 并锁定管理台' : '已锁定管理台（清除本页令牌）')
   }
 
   const changeStatus = async (m: AdminMessage, next: 'visible' | 'hidden') => {

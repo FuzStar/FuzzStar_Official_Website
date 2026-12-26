@@ -4,7 +4,9 @@ import { openDatabase } from './db.mjs'
 import { createJwksVerifier, exchangeCode, fetchUserInfo, normalizeProfile, pkceChallenge, randomToken, sha256Hex } from './oidc.mjs'
 
 const MAX_BODY_BYTES = 16 * 1024
-const URL_RE = /https?:\/\/|www\.|\b[a-z0-9-]+\.(?:com|net|org|xyz|top|vip|cc|icu)\b/i
+const MAX_PAGE = 100_000
+const MAX_RATE_BUCKETS = 50_000
+const URL_RE = /https?:\/\/|www\.|\b[a-z0-9-]+\.(?:com|net|org|xyz|top|vip|cc|icu|cn|io|dev|app|me|gg|tv|co|info|site|online|link|club|shop|store|tech|pro|live|life|fun|space|website|art|design)\b|\b(?:\d{1,3}\.){3}\d{1,3}\b/i
 
 function parseCookies(req) {
   const header = req.headers.cookie || ''
@@ -44,12 +46,16 @@ function codePointLength(str) {
 
 export function createGuestbookServer(config, endpoints, { fetchImpl = fetch } = {}) {
   const db = openDatabase(config.dbPath)
-  const verifyIdToken = createJwksVerifier(endpoints.jwksUrl, fetchImpl)
+  const verifyIdToken = createJwksVerifier(endpoints.jwksUrl, fetchImpl, { timeoutMs: config.fetchTimeoutMs })
   const buckets = new Map()
   const ipHashSecret = config.ipHashSecret || randomToken(32)
 
   function hitBucket(key, limit, windowMs) {
     const now = Date.now()
+    if (!buckets.has(key) && buckets.size >= MAX_RATE_BUCKETS) {
+      for (const [k, b] of buckets) if (b.resetAt <= now) buckets.delete(k)
+      if (buckets.size >= MAX_RATE_BUCKETS) return false
+    }
     let b = buckets.get(key)
     if (!b || b.resetAt <= now) {
       b = { count: 0, resetAt: now + windowMs }
@@ -129,7 +135,7 @@ export function createGuestbookServer(config, endpoints, { fetchImpl = fetch } =
   }
 
   function isAdmin(req) {
-    const h = req.headers.authorization || ''
+    const h = typeof req.headers.authorization === 'string' ? req.headers.authorization : ''
     if (config.adminToken && h.startsWith('Bearer ') && safeEqual(h.slice(7), config.adminToken)) return true
     return isAdminSession(sessionFromReq(req))
   }
@@ -294,11 +300,16 @@ export function createGuestbookServer(config, endpoints, { fetchImpl = fetch } =
           })
           let userInfo = {}
           try {
-            userInfo = await fetchUserInfo(endpoints, tokens.access_token, config.fetchTimeoutMs, fetchImpl)
+            const rawUserInfo = await fetchUserInfo(endpoints, tokens.access_token, config.fetchTimeoutMs, fetchImpl)
+            if (rawUserInfo && typeof rawUserInfo === 'object' && !Array.isArray(rawUserInfo)) userInfo = rawUserInfo
           } catch {
             // userinfo 暂不可用时回退使用已验签的 id_token claims
           }
-          const profile = normalizeProfile({ ...idClaims, ...userInfo }, endpoints.issuer)
+          // 防止 userinfo 响应被替换成另一个主体，造成账号混淆/会话接管
+          if (userInfo.sub !== undefined && userInfo.sub !== idClaims.sub) {
+            throw new Error('userinfo sub 与 id_token sub 不一致')
+          }
+          const profile = normalizeProfile({ ...idClaims, ...userInfo, sub: idClaims.sub }, endpoints.issuer)
 
           const sessionToken = randomToken(32)
           const now = Date.now()
@@ -335,7 +346,7 @@ export function createGuestbookServer(config, endpoints, { fetchImpl = fetch } =
         if (!hitBucket(`read:${ipHash(req)}`, config.readRatePerMin, 60_000)) {
           return send(429, { error: '刷新太频繁，请稍后再看' })
         }
-        const page = Math.max(1, Number.parseInt(url.searchParams.get('page') || '1', 10) || 1)
+        const page = Math.min(MAX_PAGE, Math.max(1, Number.parseInt(url.searchParams.get('page') || '1', 10) || 1))
         const limit = Math.min(50, Math.max(1, Number.parseInt(url.searchParams.get('limit') || '20', 10) || 20))
         const total = Number(db.publicCount.get().c)
         const rows = db.publicMessages.all(limit, (page - 1) * limit)
@@ -422,10 +433,15 @@ export function createGuestbookServer(config, endpoints, { fetchImpl = fetch } =
         if (!config.adminToken && !(Array.isArray(config.adminUserSubs) && config.adminUserSubs.length)) {
           return send(503, { error: '管理接口未启用（服务端未配置 ADMIN_TOKEN 或 ADMIN_USER_SUBS）' })
         }
-        if (!isAdmin(req)) return send(401, { error: '管理员凭证无效或无管理员权限' })
+        if (!isAdmin(req)) {
+          if (!hitBucket(`admin-fail:${ipHash(req)}`, 10, 60_000)) {
+            return send(429, { error: '管理员凭证尝试过于频繁，请稍后再试' })
+          }
+          return send(401, { error: '管理员凭证无效或无管理员权限' })
+        }
 
         if (path === '/api/admin/messages' && req.method === 'GET') {
-          const page = Math.max(1, Number.parseInt(url.searchParams.get('page') || '1', 10) || 1)
+          const page = Math.min(MAX_PAGE, Math.max(1, Number.parseInt(url.searchParams.get('page') || '1', 10) || 1))
           const limit = Math.min(100, Math.max(1, Number.parseInt(url.searchParams.get('limit') || '50', 10) || 50))
           const statusParam = url.searchParams.get('status') || 'all'
           const status = ['all', 'visible', 'hidden'].includes(statusParam) ? statusParam : 'all'
@@ -483,7 +499,14 @@ export function createGuestbookServer(config, endpoints, { fetchImpl = fetch } =
         }
         const muteMatch = path.match(/^\/api\/admin\/mutes\/([^/]+)$/)
         if (muteMatch && req.method === 'DELETE') {
-          db.deleteMute.run(decodeURIComponent(muteMatch[1]))
+          let userSub = ''
+          try {
+            userSub = decodeURIComponent(muteMatch[1]).trim()
+          } catch {
+            return send(400, { error: 'userSub 编码无效' })
+          }
+          if (!userSub || userSub.length > 128) return send(400, { error: 'userSub 无效' })
+          db.deleteMute.run(userSub)
           return send(200, { ok: true })
         }
       }

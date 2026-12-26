@@ -95,7 +95,7 @@ export function openDatabase(dbPath) {
     getMute: db.prepare('SELECT * FROM user_mutes WHERE user_sub = ?'),
     listMutes: db.prepare('SELECT * FROM user_mutes ORDER BY created_at DESC'),
     upsertMute: db.prepare(
-      'INSERT INTO user_mutes (user_sub, reason, created_at) VALUES (?, ?, ?) ON CONFLICT(user_sub) DO UPDATE SET reason = excluded.reason',
+      'INSERT INTO user_mutes (user_sub, reason, created_at) VALUES (?, ?, ?) ON CONFLICT(user_sub) DO UPDATE SET reason = excluded.reason, created_at = excluded.created_at',
     ),
     deleteMute: db.prepare('DELETE FROM user_mutes WHERE user_sub = ?'),
   }

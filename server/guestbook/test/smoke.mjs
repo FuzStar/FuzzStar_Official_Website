@@ -17,6 +17,8 @@ pubJwk.use = 'sig'
 
 const authCodes = new Map()
 let idTokenKidOverride = null
+let idTokenAzpOverride = null
+let userInfoSubOverride = null
 
 const mockFurid = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost')
@@ -91,6 +93,7 @@ const mockFurid = http.createServer(async (req, res) => {
         aud: saved.clientId,
         iat: now,
         exp: now + 300,
+        ...(idTokenAzpOverride ? { azp: idTokenAzpOverride } : {}),
         nickname: '小福狸<测试>',
         preferred_username: 'furry_tester',
         picture: '/avatars/test-pic.webp',
@@ -111,7 +114,7 @@ const mockFurid = http.createServer(async (req, res) => {
       return sendJson(401, { error: 'invalid_token' })
     }
     return sendJson(200, {
-      sub: 'user-uuid-0001',
+      sub: userInfoSubOverride || 'user-uuid-0001',
       preferred_username: 'furry_tester',
       nickname: '小福狸<测试>',
       picture: '/avatars/test-pic.webp',
@@ -177,6 +180,23 @@ try {
     if (j.size) headers.Cookie = cookieStr(j)
     return fetch(`${API}${path}`, { ...opts, headers, redirect: 'manual' })
   }
+  const freshLoginCallback = async () => {
+    const r1 = await fetch(`${API}/auth/login`, { redirect: 'manual' })
+    const r2 = await fetch(r1.headers.get('location'), { redirect: 'manual' })
+    const cb = new URL(r2.headers.get('location'))
+    return apiFetch(`${cb.pathname}${cb.search}`, {}, cookieHeaderFrom(r1))
+  }
+
+  await step('拒绝与配置不一致的 OIDC Discovery issuer 与伪造端点', async () => {
+    const fakeFetch = async () => new Response(JSON.stringify({
+      issuer: 'https://evil.example',
+      authorization_endpoint: 'https://evil.example/auth',
+      token_endpoint: 'https://evil.example/token',
+      userinfo_endpoint: 'https://evil.example/userinfo',
+      jwks_uri: 'https://evil.example/jwks',
+    }), { status: 200, headers: { 'Content-Type': 'application/json' } })
+    await assert.rejects(() => discoverOidc(config, fakeFetch), /issuer/)
+  })
 
   await step('健康检查与公开读取未登录也可访问', async () => {
     assert.equal((await fetch(`${API}/api/health`)).status, 200)
@@ -265,6 +285,26 @@ try {
     const res = await apiFetch(`${cb.pathname}${cb.search}`, {}, cookieHeaderFrom(r1))
     assert.match(res.headers.get('location'), /login_error=auth_failed/)
     idTokenKidOverride = null
+  })
+
+  await step('拒绝 azp 与客户端不一致的 id_token', async () => {
+    idTokenAzpOverride = 'other-client'
+    try {
+      const res = await freshLoginCallback()
+      assert.match(res.headers.get('location'), /login_error=auth_failed/)
+    } finally {
+      idTokenAzpOverride = null
+    }
+  })
+
+  await step('拒绝 userinfo sub 与 id_token 不一致的账号混淆', async () => {
+    userInfoSubOverride = 'attacker-sub'
+    try {
+      const res = await freshLoginCallback()
+      assert.match(res.headers.get('location'), /login_error=auth_failed/)
+    } finally {
+      userInfoSubOverride = null
+    }
   })
 
   await step('正常发留言 + 昵称自动取自 FurID 身份', async () => {
@@ -375,6 +415,9 @@ try {
     assert.equal((await blocked.json()).code, 'MUTED')
 
     await fetch(`${API}/api/admin/mutes/user-uuid-0001`, { method: 'DELETE', headers: adminHeaders })
+
+    const badEncoded = await fetch(`${API}/api/admin/mutes/%E0%A4%A`, { method: 'DELETE', headers: adminHeaders })
+    assert.equal(badEncoded.status, 400)
   })
 
   await step('FurID 会话管理员白名单、关键词搜索、驼峰禁言列表与 503 开关', async () => {
@@ -426,6 +469,17 @@ try {
     config.adminUserSubs.length = 0
     assert.equal((await apiFetch('/api/admin/messages')).status, 503)
     config.adminToken = savedToken
+  })
+
+  await step('管理接口连续错误凭证触发限流', async () => {
+    let lastStatus = 0
+    for (let i = 0; i < 12; i += 1) {
+      const res = await fetch(`${API}/api/admin/messages`, { headers: { Authorization: `Bearer wrong-${i}` } })
+      lastStatus = res.status
+      if (lastStatus === 429) break
+      assert.equal(res.status, 401)
+    }
+    assert.equal(lastStatus, 429)
   })
 
   await step('登出后会话立即失效', async () => {

@@ -20,22 +20,33 @@ function decodePart(part) {
   return JSON.parse(Buffer.from(part, 'base64url').toString('utf8'))
 }
 
-export function createJwksVerifier(jwksUrl, fetchImpl = fetch) {
+export function createJwksVerifier(jwksUrl, fetchImpl = fetch, { timeoutMs = 8000 } = {}) {
   let cachedKeys = new Map()
   let fetchedAt = 0
 
   async function loadKeys(force = false) {
     if (!force && cachedKeys.size > 0 && Date.now() - fetchedAt < 10 * 60 * 1000) return cachedKeys
+    // 未知 kid 触发的强制刷新在 5 秒内只放行一次，避免随机 kid 放大成对 JWKS 的请求风暴
+    if (force && fetchedAt && Date.now() - fetchedAt < 5000) return cachedKeys
     const res = await fetchImpl(jwksUrl, {
       headers: { Accept: 'application/json' },
-      signal: AbortSignal.timeout(8000),
+      signal: AbortSignal.timeout(timeoutMs),
     })
     if (!res.ok) throw new Error(`JWKS 拉取失败：HTTP ${res.status}`)
     const body = await res.json()
     if (!Array.isArray(body.keys)) throw new Error('JWKS 响应缺少 keys 数组')
     const next = new Map()
     for (const jwk of body.keys) {
-      if (jwk.kty === 'RSA' && jwk.kid) next.set(jwk.kid, jwk)
+      if (
+        jwk &&
+        jwk.kty === 'RSA' &&
+        typeof jwk.kid === 'string' &&
+        jwk.kid &&
+        (jwk.use === undefined || jwk.use === 'sig') &&
+        (jwk.alg === undefined || jwk.alg === 'RS256')
+      ) {
+        next.set(jwk.kid, jwk)
+      }
     }
     cachedKeys = next
     fetchedAt = Date.now()
@@ -52,6 +63,9 @@ export function createJwksVerifier(jwksUrl, fetchImpl = fetch) {
       payload = decodePart(p)
     } catch {
       throw new Error('id_token 编码解析失败')
+    }
+    if (!header || typeof header !== 'object' || Array.isArray(header) || !payload || typeof payload !== 'object' || Array.isArray(payload)) {
+      throw new Error('id_token 结构无效')
     }
     // 只接受 RS256，防止 none 或 HMAC 算法混淆攻击
     if (header.alg !== 'RS256') throw new Error(`不支持的 id_token 签名算法：${header.alg}`)
@@ -79,8 +93,11 @@ export function createJwksVerifier(jwksUrl, fetchImpl = fetch) {
     if (payload.iss !== issuer) throw new Error(`id_token issuer 不匹配：${payload.iss}`)
     const aud = Array.isArray(payload.aud) ? payload.aud : [payload.aud]
     if (!aud.includes(clientId)) throw new Error('id_token aud 与客户端不匹配')
-    if (aud.length > 1 && payload.azp && payload.azp !== clientId) throw new Error('id_token azp 不匹配')
-    if (typeof payload.exp !== 'number' || payload.exp < now - 10) throw new Error('id_token 已过期')
+    // OIDC Core 3.1.3.7：多受众必须带 azp；只要 azp 存在就必须等于本客户端
+    if (aud.length > 1 && typeof payload.azp !== 'string') throw new Error('id_token 缺少 azp')
+    if (payload.azp !== undefined && payload.azp !== clientId) throw new Error('id_token azp 不匹配')
+    if (typeof payload.exp !== 'number' || !Number.isFinite(payload.exp) || payload.exp < now - 10) throw new Error('id_token 已过期')
+    if (payload.nbf !== undefined && (typeof payload.nbf !== 'number' || !Number.isFinite(payload.nbf))) throw new Error('id_token nbf 无效')
     if (typeof payload.nbf === 'number' && payload.nbf > now + 10) throw new Error('id_token 尚未生效')
     if (typeof payload.sub !== 'string' || !payload.sub) throw new Error('id_token 缺少 sub')
 
@@ -156,7 +173,7 @@ export function normalizeProfile(claims, issuerUrl) {
     `用户${sub.slice(0, 6)}`
   const nickname = Array.from(rawNick.replace(/[\u0000-\u001f\u007f<>]/g, '').trim()).slice(0, 20).join('') || `用户${sub.slice(0, 6)}`
   const usernameClaim = typeof claims.preferred_username === 'string' ? claims.preferred_username : typeof claims.username === 'string' ? claims.username : ''
-  const username = usernameClaim.slice(0, 64)
+  const username = Array.from(usernameClaim.replace(/[\u0000-\u001f\u007f<>]/g, '').trim()).slice(0, 64).join('')
 
   const rawAvatar = [claims.picture, claims.avatar_url, claims.avatar].find(
     (v) => typeof v === 'string' && v.trim().length > 0 && v.length <= 512,
