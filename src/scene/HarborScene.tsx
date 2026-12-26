@@ -1,10 +1,11 @@
 import { Html } from '@react-three/drei'
 import { Canvas, useFrame, type ThreeEvent } from '@react-three/fiber'
-import { useEffect, useMemo, useRef, useState, type RefObject } from 'react'
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type RefObject } from 'react'
 import { useNavigate } from 'react-router'
 import * as THREE from 'three'
 import { siteNav } from '@/nav'
 import { eggs } from '@/content'
+import { useTheme } from '@/theme'
 
 type Mode = 'full' | 'ambient'
 
@@ -22,10 +23,92 @@ const berths: Berth[] = siteNav.map((item, i) => ({
   position: [i % 2 === 0 ? 0.3 : 6.7, 0, 7 - i * 3.4],
 }))
 
-const HARBOR_BG = '#161310'
-const BEACON = '#df913b'
-const BEACON_LIGHT = '#f4c17d'
-const RUST = '#ad5438'
+interface Palette {
+  bg: string
+  beacon: string
+  beaconLight: string
+  rust: string
+  water: string
+  ice: string
+  icePatch: string
+  woodDark: string
+  woodMid: string
+  woodLight: string
+  silhouetteFar: string
+  silhouetteNear: string
+  sail: string
+  hemiSky: string
+  hemiGround: string
+  hemiIntensity: number
+  dirColor: string
+  dirIntensity: number
+  lampBase: number
+  lightBase: number
+  beamOpacity: number
+  driftOpacity: number
+  glintOpacity: number
+  mistOpacity: number
+  windowOpacity: number
+}
+
+const NIGHT: Palette = {
+  bg: '#161310',
+  beacon: '#df913b',
+  beaconLight: '#f4c17d',
+  rust: '#ad5438',
+  water: '#191b1a',
+  ice: '#39454b',
+  icePatch: '#8fa6ad',
+  woodDark: '#322b23',
+  woodMid: '#443a30',
+  woodLight: '#5c4f41',
+  silhouetteFar: '#26211b',
+  silhouetteNear: '#1d1915',
+  sail: '#e7dfd0',
+  hemiSky: '#7d9aa0',
+  hemiGround: '#100e0c',
+  hemiIntensity: 0.85,
+  dirColor: '#e7dfd0',
+  dirIntensity: 0.85,
+  lampBase: 1.15,
+  lightBase: 13,
+  beamOpacity: 0.06,
+  driftOpacity: 0.75,
+  glintOpacity: 0.12,
+  mistOpacity: 0.16,
+  windowOpacity: 0.55,
+}
+
+const DAY: Palette = {
+  bg: '#e8e1d3',
+  beacon: '#c26a16',
+  beaconLight: '#df913b',
+  rust: '#a8472a',
+  water: '#6d8e96',
+  ice: '#b4c9ce',
+  icePatch: '#d9e4e6',
+  woodDark: '#a58c6e',
+  woodMid: '#c2a987',
+  woodLight: '#d6c1a2',
+  silhouetteFar: '#9fb0b3',
+  silhouetteNear: '#7f9498',
+  sail: '#faf7f1',
+  hemiSky: '#dce8ec',
+  hemiGround: '#c9bda8',
+  hemiIntensity: 1.6,
+  dirColor: '#fff6e6',
+  dirIntensity: 1.45,
+  lampBase: 0.35,
+  lightBase: 2.5,
+  beamOpacity: 0.025,
+  driftOpacity: 0.35,
+  glintOpacity: 0.08,
+  mistOpacity: 0.1,
+  windowOpacity: 0.35,
+}
+
+const PaletteContext = createContext<Palette>(NIGHT)
+const usePalette = () => useContext(PaletteContext)
 
 function useReducedMotion() {
   const [reduced, setReduced] = useState(() =>
@@ -92,10 +175,8 @@ function iceProgress(): number {
   return 0
 }
 
-const WATER_COLOR = new THREE.Color('#191b1a')
-const ICE_COLOR = new THREE.Color('#39454b')
-
 function IcePatches({ progress }: { progress: number }) {
+  const p = usePalette()
   const patches = useMemo(() => {
     const rand = (() => {
       // 固定种子：同一批访客看到的浮冰分布一致
@@ -116,10 +197,10 @@ function IcePatches({ progress }: { progress: number }) {
   if (progress < 0.04) return null
   return (
     <group>
-      {patches.map((p) => (
-        <mesh key={p.key} position={[p.x, 0.03, p.z]} rotation={[-Math.PI / 2, 0, p.rot]}>
-          <circleGeometry args={[p.r, 24]} />
-          <meshBasicMaterial color="#8fa6ad" transparent opacity={0.1 + progress * 0.16} depthWrite={false} />
+      {patches.map((patch) => (
+        <mesh key={patch.key} position={[patch.x, 0.03, patch.z]} rotation={[-Math.PI / 2, 0, patch.rot]}>
+          <circleGeometry args={[patch.r, 24]} />
+          <meshBasicMaterial color={p.icePatch} transparent opacity={0.1 + progress * 0.16} depthWrite={false} />
         </mesh>
       ))}
     </group>
@@ -127,6 +208,7 @@ function IcePatches({ progress }: { progress: number }) {
 }
 
 function Water({ reduced }: { reduced: boolean }) {
+  const p = usePalette()
   const ice = useMemo(() => iceProgress(), [])
   const geometry = useMemo(() => {
     const geo = new THREE.PlaneGeometry(120, 120, 32, 32)
@@ -150,10 +232,11 @@ function Water({ reduced }: { reduced: boolean }) {
   })
 
   useMemo(() => {
-    material.color.copy(WATER_COLOR).lerp(ICE_COLOR, ice)
+    material.color.set(p.water).lerp(new THREE.Color(p.ice), ice)
     material.roughness = 0.42 + (0.16 - 0.42) * ice
     material.metalness = 0.28 + (0.5 - 0.28) * ice
-  }, [material, ice])
+    material.needsUpdate = true
+  }, [material, ice, p])
 
   return (
     <>
@@ -164,6 +247,7 @@ function Water({ reduced }: { reduced: boolean }) {
 }
 
 function Ripple({ position, reduced, onDone }: { position: [number, number, number]; reduced: boolean; onDone: () => void }) {
+  const p = usePalette()
   const ref = useRef<THREE.Mesh>(null)
   const mat = useRef<THREE.MeshBasicMaterial>(null)
   const age = useRef(0)
@@ -180,12 +264,13 @@ function Ripple({ position, reduced, onDone }: { position: [number, number, numb
   return (
     <mesh ref={ref} position={position} rotation={[-Math.PI / 2, 0, 0]}>
       <ringGeometry args={[0.42, 0.48, 40]} />
-      <meshBasicMaterial ref={mat} color={BEACON_LIGHT} transparent opacity={0.5} side={THREE.DoubleSide} depthWrite={false} />
+      <meshBasicMaterial ref={mat} color={p.beaconLight} transparent opacity={0.5} side={THREE.DoubleSide} depthWrite={false} />
     </mesh>
   )
 }
 
 function DriftingLights({ reduced }: { reduced: boolean }) {
+  const p = usePalette()
   const group = useRef<THREE.Group>(null)
   const lights = useMemo(
     () => [
@@ -211,7 +296,7 @@ function DriftingLights({ reduced }: { reduced: boolean }) {
       {lights.map((_, i) => (
         <mesh key={i} position={[0, 0.85, 0]}>
           <sphereGeometry args={[0.11, 8, 8]} />
-          <meshBasicMaterial color={BEACON_LIGHT} transparent opacity={0.75} />
+          <meshBasicMaterial color={p.beaconLight} transparent opacity={p.driftOpacity} />
         </mesh>
       ))}
     </group>
@@ -219,6 +304,7 @@ function DriftingLights({ reduced }: { reduced: boolean }) {
 }
 
 function HarborMist({ reduced }: { reduced: boolean }) {
+  const p = usePalette()
   const ref = useRef<THREE.Group>(null)
   useFrame(({ clock }) => {
     if (reduced || !ref.current) return
@@ -229,7 +315,7 @@ function HarborMist({ reduced }: { reduced: boolean }) {
       {[-14, -6, 2].map((z, i) => (
         <mesh key={z} position={[2, 1.5 + i * 0.3, z]} rotation={[-Math.PI / 2, 0, 0]}>
           <planeGeometry args={[28, 3.2]} />
-          <meshBasicMaterial color={HARBOR_BG} transparent opacity={0.16} depthWrite={false} />
+          <meshBasicMaterial color={p.bg} transparent opacity={p.mistOpacity} depthWrite={false} />
         </mesh>
       ))}
     </group>
@@ -237,6 +323,7 @@ function HarborMist({ reduced }: { reduced: boolean }) {
 }
 
 function MooredBoat({ reduced }: { reduced: boolean }) {
+  const p = usePalette()
   const ref = useRef<THREE.Group>(null)
   useFrame(({ clock }) => {
     if (reduced || !ref.current) return
@@ -248,33 +335,34 @@ function MooredBoat({ reduced }: { reduced: boolean }) {
     <group ref={ref} position={[6.4, 0.1, 2.2]} rotation={[0, -0.35, 0]}>
       <mesh position={[0, 0.2, 0]} castShadow>
         <boxGeometry args={[1.1, 0.42, 3.2]} />
-        <meshStandardMaterial color="#443a30" roughness={0.85} />
+        <meshStandardMaterial color={p.woodMid} roughness={0.85} />
       </mesh>
       <mesh position={[0, 0.45, 0]}>
         <boxGeometry args={[0.9, 0.14, 2.9]} />
-        <meshStandardMaterial color="#5c4f41" roughness={0.9} />
+        <meshStandardMaterial color={p.woodLight} roughness={0.9} />
       </mesh>
       <mesh position={[0, 1.35, -0.2]} castShadow>
         <cylinderGeometry args={[0.05, 0.06, 1.9, 6]} />
-        <meshStandardMaterial color="#5c4f41" roughness={0.9} />
+        <meshStandardMaterial color={p.woodLight} roughness={0.9} />
       </mesh>
       <mesh position={[0, 2.05, -0.2]}>
         <sphereGeometry args={[0.1, 8, 8]} />
-        <meshBasicMaterial color={BEACON_LIGHT} />
+        <meshBasicMaterial color={p.beaconLight} />
       </mesh>
       <mesh position={[0, 0.75, 1.15]}>
         <boxGeometry args={[0.7, 0.5, 0.6]} />
-        <meshStandardMaterial color="#322b23" roughness={0.9} />
+        <meshStandardMaterial color={p.woodDark} roughness={0.9} />
       </mesh>
       <mesh position={[0, 0.85, 1.46]}>
         <planeGeometry args={[0.4, 0.28]} />
-        <meshBasicMaterial color={BEACON} transparent opacity={0.75} />
+        <meshBasicMaterial color={p.beacon} transparent opacity={0.75} />
       </mesh>
     </group>
   )
 }
 
 function WarehouseSilhouettes() {
+  const p = usePalette()
   const blocks = useMemo(
     () => [
       { x: -12, z: -22, w: 7, h: 3.4, d: 4 },
@@ -289,16 +377,16 @@ function WarehouseSilhouettes() {
         <group key={i} position={[b.x, 0, b.z]}>
           <mesh position={[0, b.h / 2, 0]}>
             <boxGeometry args={[b.w, b.h, b.d]} />
-            <meshStandardMaterial color="#26211b" roughness={1} />
+            <meshStandardMaterial color={p.silhouetteFar} roughness={1} />
           </mesh>
           <mesh position={[0, b.h + 0.25, 0]}>
             <coneGeometry args={[b.w * 0.62, 0.5, 4]} />
-            <meshStandardMaterial color="#1d1915" roughness={1} />
+            <meshStandardMaterial color={p.silhouetteNear} roughness={1} />
           </mesh>
           {[-0.3, 0.3].map((offset, j) => (
             <mesh key={j} position={[b.w * offset, b.h * 0.55, b.d / 2 + 0.02]}>
               <planeGeometry args={[0.35, 0.28]} />
-              <meshBasicMaterial color={BEACON} transparent opacity={0.55} />
+              <meshBasicMaterial color={p.beacon} transparent opacity={p.windowOpacity} />
             </mesh>
           ))}
         </group>
@@ -308,30 +396,32 @@ function WarehouseSilhouettes() {
 }
 
 function WaterGlint({ reduced }: { reduced: boolean }) {
+  const p = usePalette()
   const ref = useRef<THREE.Mesh>(null)
   const mat = useRef<THREE.MeshBasicMaterial>(null)
   useFrame(({ clock }) => {
     if (reduced || !ref.current || !mat.current) return
     const pulse = 0.5 + 0.5 * Math.sin(clock.elapsedTime * 1.1)
-    mat.current.opacity = 0.08 + pulse * 0.12
+    mat.current.opacity = p.glintOpacity * (0.66 + pulse)
     ref.current.scale.set(1 + pulse * 0.15, 1, 1)
   })
   return (
     <mesh ref={ref} position={[3.5, 0.02, -8.5]} rotation={[-Math.PI / 2, 0, 0]}>
       <planeGeometry args={[2.6, 13]} />
-      <meshBasicMaterial ref={mat} color={BEACON_LIGHT} transparent opacity={0.12} depthWrite={false} />
+      <meshBasicMaterial ref={mat} color={p.beaconLight} transparent opacity={p.glintOpacity} depthWrite={false} />
     </mesh>
   )
 }
 
 function Pier() {
+  const p = usePalette()
   const planks = useMemo(() => Array.from({ length: 26 }, (_, i) => 12.4 - i * 0.92), [])
   return (
     <group>
       {planks.map((z) => (
         <mesh key={z} position={[3.5, 0.42, z]} castShadow receiveShadow>
           <boxGeometry args={[2.1, 0.14, 0.76]} />
-          <meshStandardMaterial color="#5c4f41" roughness={0.9} />
+          <meshStandardMaterial color={p.woodLight} roughness={0.9} />
         </mesh>
       ))}
       {[-0.85, 0.85].map((offset) => (
@@ -339,7 +429,7 @@ function Pier() {
           {[10.5, 4.5, -1.5, -7.5, -12].map((z) => (
             <mesh key={z} position={[3.5 + offset, 0.1, z]} castShadow>
               <cylinderGeometry args={[0.11, 0.13, 1.1, 8]} />
-              <meshStandardMaterial color="#443a30" roughness={0.95} />
+              <meshStandardMaterial color={p.woodMid} roughness={0.95} />
             </mesh>
           ))}
         </group>
@@ -349,6 +439,7 @@ function Pier() {
 }
 
 function Lighthouse({ reduced }: { reduced: boolean }) {
+  const p = usePalette()
   const beam = useRef<THREE.Group>(null)
   const lamp = useRef<THREE.MeshStandardMaterial>(null)
   const light = useRef<THREE.PointLight>(null)
@@ -366,8 +457,8 @@ function Lighthouse({ reduced }: { reduced: boolean }) {
     const pulse = 0.5 + 0.5 * Math.sin(clock.elapsedTime * 1.1)
     flashLeft.current = Math.max(0, flashLeft.current - delta)
     const flash = flashLeft.current > 0 ? 2.2 : 0
-    if (lamp.current) lamp.current.emissiveIntensity = 1.15 + pulse * 0.85 + flash
-    if (light.current) light.current.intensity = 13 + pulse * 6 + flash * 5
+    if (lamp.current) lamp.current.emissiveIntensity = p.lampBase + pulse * 0.85 + flash
+    if (light.current) light.current.intensity = p.lightBase + pulse * 6 + flash * 5
   })
 
   const onLighthouseClick = (e: ThreeEvent<MouseEvent>) => {
@@ -391,25 +482,25 @@ function Lighthouse({ reduced }: { reduced: boolean }) {
     >
       <mesh position={[0, 0.15, 0]} receiveShadow>
         <cylinderGeometry args={[2.4, 3, 0.5, 10]} />
-        <meshStandardMaterial color="#322b23" roughness={0.95} />
+        <meshStandardMaterial color={p.woodDark} roughness={0.95} />
       </mesh>
       <mesh position={[0, 3.2, 0]} castShadow>
         <cylinderGeometry args={[0.78, 1.28, 6, 12]} />
-        <meshStandardMaterial color="#e7dfd0" roughness={0.85} />
+        <meshStandardMaterial color={p.sail} roughness={0.85} />
       </mesh>
       <mesh position={[0, 6.35, 0]} castShadow>
         <cylinderGeometry args={[1.05, 1.05, 0.22, 12]} />
-        <meshStandardMaterial color="#443a30" roughness={0.7} metalness={0.2} />
+        <meshStandardMaterial color={p.woodMid} roughness={0.7} metalness={0.2} />
       </mesh>
       <mesh position={[0, 6.9, 0]}>
         <cylinderGeometry args={[0.62, 0.62, 0.9, 12]} />
-        <meshStandardMaterial ref={lamp} color={BEACON_LIGHT} emissive={BEACON} emissiveIntensity={1.5} />
+        <meshStandardMaterial ref={lamp} color={p.beaconLight} emissive={p.beacon} emissiveIntensity={1.5} />
       </mesh>
       <mesh position={[0, 7.62, 0]} castShadow>
         <coneGeometry args={[0.95, 0.7, 12]} />
-        <meshStandardMaterial color="#443a30" roughness={0.7} metalness={0.2} />
+        <meshStandardMaterial color={p.woodMid} roughness={0.7} metalness={0.2} />
       </mesh>
-      <pointLight ref={light} position={[0, 6.9, 0]} color={BEACON} intensity={16} distance={26} decay={1.8} />
+      <pointLight ref={light} position={[0, 6.9, 0]} color={p.beacon} intensity={p.lightBase + 3} distance={26} decay={1.8} />
 
       <group ref={beam} position={[0, 6.9, 0]}>
         {[0, Math.PI].map((angle) => (
@@ -420,9 +511,9 @@ function Lighthouse({ reduced }: { reduced: boolean }) {
           >
             <coneGeometry args={[1.25, 8.4, 12, 1, true]} />
             <meshBasicMaterial
-              color={BEACON_LIGHT}
+              color={p.beaconLight}
               transparent
-              opacity={0.06}
+              opacity={p.beamOpacity}
               side={THREE.DoubleSide}
               depthWrite={false}
             />
@@ -446,6 +537,7 @@ function Buoy({
   onHover: (code: string | null) => void
   onClick: (to: string) => void
 }) {
+  const p = usePalette()
   const ref = useRef<THREE.Group>(null)
   const lamp = useRef<THREE.MeshStandardMaterial>(null)
   const [rippleIds, setRippleIds] = useState<number[]>([])
@@ -495,11 +587,11 @@ function Buoy({
       <group ref={ref} position={berth.position}>
         <mesh position={[0, 0.28, 0]} castShadow>
           <cylinderGeometry args={[0.42, 0.52, 0.56, 10]} />
-          <meshStandardMaterial color={hovered ? '#5c4f41' : '#443a30'} roughness={0.78} />
+          <meshStandardMaterial color={hovered ? p.woodLight : p.woodMid} roughness={0.78} />
         </mesh>
         <mesh position={[0, 0.86, 0]} castShadow>
           <cylinderGeometry args={[0.09, 0.11, 0.8, 8]} />
-          <meshStandardMaterial color={RUST} roughness={0.9} />
+          <meshStandardMaterial color={p.rust} roughness={0.9} />
         </mesh>
         <mesh
           position={[0, 1.34, 0]}
@@ -512,7 +604,7 @@ function Buoy({
           }}
         >
           <sphereGeometry args={[hovered ? 0.24 : 0.19, 12, 12]} />
-          <meshStandardMaterial ref={lamp} color={BEACON_LIGHT} emissive={BEACON} emissiveIntensity={1.3} />
+          <meshStandardMaterial ref={lamp} color={p.beaconLight} emissive={p.beacon} emissiveIntensity={p.lampBase + 0.15} />
         </mesh>
         {hovered && (
           <Html center position={[0, 2.15, 0]} distanceFactor={14} style={{ pointerEvents: 'none' }}>
@@ -570,17 +662,18 @@ function CameraRig({
 }
 
 function HarborFallback({ mode }: { mode: Mode }) {
+  const palette = useTheme() === 'light' ? DAY : NIGHT
   return (
     <div className={`absolute inset-0 overflow-hidden bg-wharf-900 ${mode === 'ambient' ? 'opacity-40' : ''}`} aria-hidden="true">
       <svg className="absolute bottom-0 right-0 h-[72%] w-auto max-w-none opacity-80" viewBox="0 0 640 480" fill="none">
-        <path d="M0 384 H640" stroke="#443a30" strokeWidth="1" />
-        <path d="M0 416 H640" stroke="#322b23" strokeWidth="1" />
-        <path d="M0 448 H640" stroke="#322b23" strokeWidth="1" />
-        <path d="M384 384 L400 200 L432 200 L448 384 Z" fill="#e7dfd0" />
-        <path d="M396 200 L436 200 L428 180 L404 180 Z" fill="#443a30" />
-        <circle cx="416" cy="192" r="6" fill="#f4c17d" />
-        <path d="M360 384 H472" stroke="#443a30" strokeWidth="3" />
-        <path d="M320 384 H384" stroke="#ad5438" strokeWidth="2" />
+        <path d="M0 384 H640" stroke={palette.woodMid} strokeWidth="1" />
+        <path d="M0 416 H640" stroke={palette.woodDark} strokeWidth="1" />
+        <path d="M0 448 H640" stroke={palette.woodDark} strokeWidth="1" />
+        <path d="M384 384 L400 200 L432 200 L448 384 Z" fill={palette.sail} />
+        <path d="M396 200 L436 200 L428 180 L404 180 Z" fill={palette.woodMid} />
+        <circle cx="416" cy="192" r="6" fill={palette.beaconLight} />
+        <path d="M360 384 H472" stroke={palette.woodMid} strokeWidth="3" />
+        <path d="M320 384 H384" stroke={palette.rust} strokeWidth="2" />
       </svg>
     </div>
   )
@@ -588,6 +681,7 @@ function HarborFallback({ mode }: { mode: Mode }) {
 
 export function HarborScene({ mode = 'full', externalHovered = null }: { mode?: Mode; externalHovered?: string | null }) {
   const navigate = useNavigate()
+  const palette = useTheme() === 'light' ? DAY : NIGHT
   const reduced = useReducedMotion()
   const narrow = useMediaQuery('(max-width: 767px)')
   const [hovered, setHovered] = useState<string | null>(null)
@@ -649,31 +743,33 @@ export function HarborScene({ mode = 'full', externalHovered = null }: { mode?: 
         dpr={mode === 'ambient' ? 1 : narrow ? [1, 1.5] : [1, 1.75]}
         camera={{ position: [0, 1.9, 23], fov: 42, near: 0.1, far: 140 }}
         gl={{ antialias: true, alpha: true, powerPreference: mode === 'ambient' ? 'low-power' : 'high-performance' }}
-        onCreated={({ gl }) => gl.setClearColor(HARBOR_BG, 0)}
+        onCreated={({ gl }) => gl.setClearColor(palette.bg, 0)}
       >
-        <fog attach="fog" args={[HARBOR_BG, 18, 54]} />
-        <hemisphereLight args={['#7d9aa0', '#100e0c', 0.85]} />
-        <directionalLight position={[-6, 12, 8]} intensity={0.85} color="#e7dfd0" />
-        <Water reduced={reduced} />
-        <WaterGlint reduced={reduced} />
-        <HarborMist reduced={reduced} />
-        <DriftingLights reduced={reduced} />
-        <WarehouseSilhouettes />
-        <Pier />
-        <MooredBoat reduced={reduced} />
-        <Lighthouse reduced={reduced} />
-        {mode === 'full' &&
-          berths.map((berth) => (
-            <Buoy
-              key={berth.code}
-              berth={berth}
-              hovered={hovered === berth.code || externalHovered === berth.code}
-              reduced={reduced}
-              onHover={setHovered}
-              onClick={navigate}
-            />
-          ))}
-        <CameraRig mode={mode} reduced={reduced} pointer={pointer} progress={progress} />
+        <PaletteContext.Provider value={palette}>
+          <fog attach="fog" args={[palette.bg, 18, 54]} />
+          <hemisphereLight args={[palette.hemiSky, palette.hemiGround, palette.hemiIntensity]} />
+          <directionalLight position={[-6, 12, 8]} intensity={palette.dirIntensity} color={palette.dirColor} />
+          <Water reduced={reduced} />
+          <WaterGlint reduced={reduced} />
+          <HarborMist reduced={reduced} />
+          <DriftingLights reduced={reduced} />
+          <WarehouseSilhouettes />
+          <Pier />
+          <MooredBoat reduced={reduced} />
+          <Lighthouse reduced={reduced} />
+          {mode === 'full' &&
+            berths.map((berth) => (
+              <Buoy
+                key={berth.code}
+                berth={berth}
+                hovered={hovered === berth.code || externalHovered === berth.code}
+                reduced={reduced}
+                onHover={setHovered}
+                onClick={navigate}
+              />
+            ))}
+          <CameraRig mode={mode} reduced={reduced} pointer={pointer} progress={progress} />
+        </PaletteContext.Provider>
       </Canvas>
     </div>
   )

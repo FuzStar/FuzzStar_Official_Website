@@ -1,6 +1,6 @@
 import { buttonVariants } from '@heroui/styles'
 import { motion, useReducedMotion } from 'motion/react'
-import { ArrowRight, Menu, Search, X } from 'lucide-react'
+import { ArrowRight, Menu, Moon, Search, Sun, X } from 'lucide-react'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { Link, Outlet, useLocation } from 'react-router'
 import { eggs, mc, site } from '@/content'
@@ -12,6 +12,7 @@ import { BackToTop } from '@/components/BackToTop'
 import { Snowfall } from '@/components/Snowfall'
 import { siteNav } from '@/nav'
 import { DesktopNav, MobileNav } from '@/components/NavMenu'
+import { toggleTheme, useTheme } from '@/theme'
 
 const HarborScene = lazy(() => import('@/scene/HarborScene').then((m) => ({ default: m.HarborScene })))
 
@@ -113,6 +114,7 @@ export function Layout() {
   const [yearClicks, setYearClicks] = useState(0)
   const [yearToast, setYearToast] = useState('')
   const [reactSpin, setReactSpin] = useState(0)
+  const theme = useTheme()
 
   useEffect(() => {
     setMenuOpen(false)
@@ -194,11 +196,21 @@ export function Layout() {
             <kbd className="hidden border border-wharf-600 px-1 font-num text-[10px] text-salt-500 lg:inline">Ctrl K</kbd>
           </button>
 
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? '切换到亮色模式' : '切换到暗色模式'}
+            title={theme === 'dark' ? '亮色模式' : '暗色模式'}
+            className="inline-flex size-9 shrink-0 items-center justify-center border border-wharf-500 bg-wharf-900 text-salt-300 transition-colors hover:border-amber-500 hover:text-amber-300"
+          >
+            {theme === 'dark' ? <Sun className="size-4" /> : <Moon className="size-4" />}
+          </button>
+
           <Link
             to="/join"
             className={cn(
               buttonVariants({ variant: 'primary', size: 'sm' }),
-              'hidden shrink-0 rounded-none bg-rust-500 font-semibold text-salt-50 hover:bg-rust-400 md:inline-flex',
+              'hidden shrink-0 rounded-none bg-rust-500 font-semibold text-white hover:bg-rust-400 md:inline-flex',
             )}
           >
             加入社区

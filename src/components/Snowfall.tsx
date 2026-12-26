@@ -125,7 +125,7 @@ export function Snowfall() {
               position: absolute;
               top: 0;
               border-radius: 9999px;
-              background: #f6f0e4;
+              background: var(--snow-color, #f6f0e4);
               will-change: transform;
               animation: fz-snow-fall linear infinite;
             }

@@ -97,7 +97,7 @@ export function MemberDetail() {
 
           <div className="min-w-0 p-6 sm:p-10">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="bg-rust-500 px-2.5 py-0.5 text-xs font-semibold text-salt-50">{member.role || '成员'}</span>
+              <span className="bg-rust-500 px-2.5 py-0.5 text-xs font-semibold text-white">{member.role || '成员'}</span>
               {member.joined && (
                 <span className="font-num text-xs text-salt-500 tabular-nums">入港 {member.joined}</span>
               )}

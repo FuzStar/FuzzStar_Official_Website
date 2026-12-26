@@ -147,7 +147,7 @@ export function Home() {
           <div className="max-w-4xl">
             <BlurFade blur="0px" offset={8} duration={0.35} delay={0.04}>
               <div className="flex items-center gap-4">
-                <span className="inline-block bg-rust-500 px-3 py-1 font-num text-xs font-semibold text-salt-50">
+                <span className="inline-block bg-rust-500 px-3 py-1 font-num text-xs font-semibold text-white">
                   {site.org.badge}
                 </span>
                 <span className="font-num text-xs tracking-widest text-salt-500">CHART NO. 00 / HARBOR</span>
