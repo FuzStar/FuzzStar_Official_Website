@@ -21,3 +21,5 @@ server/guestbook/data/
 
 # 本地部署打包产物
 server/*.zip
+release/
+

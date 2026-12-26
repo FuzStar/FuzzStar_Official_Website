@@ -490,6 +490,28 @@ try {
     assert.equal(me.authenticated, false)
   })
 
+  await step('TRUST_PROXY 仅信任最右侧合法 XFF，防伪造绕过限流', async () => {
+    const saved = config.trustProxy
+    config.trustProxy = 'true'
+    try {
+      let last = 0
+      for (let i = 0; i < 12; i += 1) {
+        const res = await fetch(`${API}/api/admin/messages`, {
+          headers: {
+            Authorization: `Bearer wrong-xff-${i}`,
+            'X-Forwarded-For': `203.0.113.${i + 1}, 10.0.0.9`,
+          },
+        })
+        last = res.status
+        if (last === 429) break
+        assert.equal(res.status, 401)
+      }
+      assert.equal(last, 429)
+    } finally {
+      config.trustProxy = saved
+    }
+  })
+
   console.log(`\n全部通过：${passed} 个测试场景 ✅`)
 } finally {
   gb.closeAllConnections?.()

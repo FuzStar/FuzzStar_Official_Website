@@ -10,8 +10,9 @@ permissions:
 
 jobs:
   build-and-test:
-    name: Website build, guestbook tests and audit
+    name: Website build, security gates, guestbook tests and soak
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -26,11 +27,37 @@ jobs:
         run: npm ci --no-audit --no-fund
 
       - name: Security audit
-        run: npm audit --audit-level=moderate
+        run: npm audit --registry=https://registry.npmjs.org/ --audit-level=moderate
+
+      - name: Static source audit (AOI)
+        run: npm run audit:code
 
       - name: Typecheck and build website
         run: npm run build
 
+      - name: Build smoke test
+        run: npm run smoke
+
+      - name: Full regression and boundary test
+        run: npm run test:regression
+
       - name: Guestbook smoke tests
         working-directory: server/guestbook
         run: npm test
+
+      - name: Soak test (8s)
+        run: npm run test:soak
+
+      - name: Package release artifact
+        run: |
+          mkdir -p release
+          tar -czf "release/fuzzstar-official-website-${GITHUB_SHA::12}.tar.gz" -C dist .
+
+      - name: Upload website build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: fuzzstar-official-website-dist
+          path: |
+            dist/
+            release/*.tar.gz
+          if-no-files-found: error

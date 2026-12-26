@@ -496,7 +496,9 @@ html.harbor-paw-cursor button {
    按钮 SVG 动效：弹性过冲 + 方向冲刺 + 琥珀光晕
    ============================================================ */
 button svg.lucide,
-a svg.lucide {
+a svg.lucide,
+button > svg:not(.lucide),
+a > svg:not(.lucide) {
   transform-origin: center;
   overflow: visible;
   transition: transform 420ms cubic-bezier(.34, 1.56, .64, 1), filter 280ms ease;
@@ -569,7 +571,9 @@ a svg.lucide {
 
 @media (hover: hover) and (pointer: fine) {
   button:not(:disabled):hover svg.lucide,
-  a:hover svg.lucide {
+  a:hover svg.lucide,
+  button:not(:disabled):hover > svg:not(.lucide),
+  a:hover > svg:not(.lucide) {
     animation: fz-svg-kick 620ms cubic-bezier(.22, 1.3, .36, 1) both;
   }
   button:not(:disabled):hover svg.lucide-arrow-right,
@@ -617,7 +621,9 @@ a svg.lucide {
 }
 
 button:not(:disabled):active svg.lucide,
-a:active svg.lucide {
+a:active svg.lucide,
+button:not(:disabled):active > svg:not(.lucide),
+a:active > svg:not(.lucide) {
   animation: none;
   transform: scale(.84) rotate(8deg);
   transition-duration: 90ms;
@@ -632,7 +638,9 @@ a:active svg.lucide {
     transition-duration: 0.01ms !important;
   }
   button svg.lucide,
-  a svg.lucide {
+  a svg.lucide,
+  button > svg:not(.lucide),
+  a > svg:not(.lucide) {
     animation: none !important;
     transform: none !important;
     transition: none !important;

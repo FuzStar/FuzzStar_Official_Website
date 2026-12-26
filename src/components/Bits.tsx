@@ -142,12 +142,17 @@ export function Prose({ html, className = '' }: { html: string; className?: stri
     if (!href || e.metaKey || e.ctrlKey || e.shiftKey) return
     if (href.startsWith('#')) {
       e.preventDefault()
-      const id = decodeURIComponent(href.slice(1))
+      let id = ''
+      try {
+        id = decodeURIComponent(href.slice(1))
+      } catch {
+        return
+      }
       document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
       window.history.replaceState(null, '', `#${encodeURIComponent(id)}`)
       return
     }
-    if (!href.startsWith('/') || href.startsWith('//')) return
+    if (!href.startsWith('/') || href.startsWith('//') || href.includes('\\')) return
     e.preventDefault()
     navigate(href)
   }
