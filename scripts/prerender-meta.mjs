@@ -6,7 +6,11 @@ import { join, resolve } from 'node:path'
 const root = resolve(import.meta.dirname, '..')
 const distDir = join(root, 'dist')
 const data = JSON.parse(readFileSync(join(root, 'src', 'content.generated.json'), 'utf8'))
+const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))
 const { site, about, members, notices, mc } = data
+const buildVersion = String(pkg.version || '0.0.0')
+const buildId = (process.env.GITHUB_SHA || process.env.CF_PAGES_COMMIT_SHA || process.env.CI_COMMIT_SHA || 'local').slice(0, 12)
+const requirementId = 'FSW-2026-12-26-01' 
 
 const origin = (site.url || 'https://fuzstar.org').replace(/\/$/, '')
 const brandZh = site.org.nameZh || '星绒社区'
@@ -110,6 +114,10 @@ function applyMeta(html, meta) {
   const imageUrl = meta.image.startsWith('http') ? meta.image : `${origin}${meta.image}`
   const canonicalPath = meta.path === '/' ? '/' : meta.path
 
+  html = html.replace(/<html\b([^>]*)>/, (_m, attrs) => `<html${attrs.replace(/\sdata-build="[^"]*"/g, '')} data-build="${esc(buildId)}">`)
+  html = upsertTag(html, /<meta\s+name="build-version"[^>]*>/, `<meta name="build-version" content="${esc(buildVersion)}" />`)
+  html = upsertTag(html, /<meta\s+name="build-id"[^>]*>/, `<meta name="build-id" content="${esc(buildId)}" />`)
+  html = upsertTag(html, /<meta\s+name="build-requirement"[^>]*>/, `<meta name="build-requirement" content="${esc(requirementId)}" />`)
   html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(meta.title)}</title>`)
   html = upsertTag(html, /<meta\s+name="description"[^>]*>/, `<meta name="description" content="${esc(meta.description)}" />`)
   html = upsertTag(html, /<meta\s+property="og:title"[^>]*>/, `<meta property="og:title" content="${esc(meta.title)}" />`)

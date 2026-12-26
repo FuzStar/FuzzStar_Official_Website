@@ -1,5 +1,6 @@
 import http from 'node:http'
 import crypto from 'node:crypto'
+import { isIP } from 'node:net'
 import { openDatabase } from './db.mjs'
 import { createJwksVerifier, exchangeCode, fetchUserInfo, normalizeProfile, pkceChallenge, randomToken, sha256Hex } from './oidc.mjs'
 
@@ -44,6 +45,14 @@ function codePointLength(str) {
   return Array.from(str).length
 }
 
+function normalizeIp(value) {
+  const raw = String(value || '').trim()
+  if (!raw) return ''
+  const bare = raw.startsWith('[') && raw.endsWith(']') ? raw.slice(1, -1) : raw
+  const mapped = bare.toLowerCase().startsWith('::ffff:') ? bare.slice(7) : bare
+  return isIP(mapped) ? mapped : ''
+}
+
 export function createGuestbookServer(config, endpoints, { fetchImpl = fetch } = {}) {
   const db = openDatabase(config.dbPath)
   const verifyIdToken = createJwksVerifier(endpoints.jwksUrl, fetchImpl, { timeoutMs: config.fetchTimeoutMs })
@@ -76,12 +85,15 @@ export function createGuestbookServer(config, endpoints, { fetchImpl = fetch } =
 
   function clientIp(req) {
     if (config.trustProxy === 'cloudflare' && typeof req.headers['cf-connecting-ip'] === 'string') {
-      return req.headers['cf-connecting-ip']
+      const cfIp = normalizeIp(req.headers['cf-connecting-ip'])
+      if (cfIp) return cfIp
     }
     if (config.trustProxy === 'true' && typeof req.headers['x-forwarded-for'] === 'string') {
-      return req.headers['x-forwarded-for'].split(',')[0].trim()
+      // 仅信任反代追加的最右侧合法地址，忽略客户端可伪造的最左侧 XFF 值
+      const parts = req.headers['x-forwarded-for'].split(',').map((part) => normalizeIp(part)).filter(Boolean)
+      if (parts.length > 0) return parts[parts.length - 1]
     }
-    return req.socket.remoteAddress || 'unknown'
+    return normalizeIp(req.socket.remoteAddress) || 'unknown'
   }
 
   function ipHash(req) {
@@ -183,6 +195,9 @@ export function createGuestbookServer(config, endpoints, { fetchImpl = fetch } =
       res.writeHead(status, {
         'Content-Type': 'application/json; charset=utf-8',
         'X-Content-Type-Options': 'nosniff',
+        'X-Frame-Options': 'DENY',
+        'Referrer-Policy': 'no-referrer',
+        "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
         'Cache-Control': 'no-store',
         ...cors,
         ...extra,
@@ -202,6 +217,8 @@ export function createGuestbookServer(config, endpoints, { fetchImpl = fetch } =
           'Access-Control-Allow-Headers': 'Content-Type, Authorization',
           'Access-Control-Max-Age': '600',
           'X-Content-Type-Options': 'nosniff',
+          'X-Frame-Options': 'DENY',
+          'Referrer-Policy': 'no-referrer',
           'Cache-Control': 'no-store',
         })
         return res.end()
