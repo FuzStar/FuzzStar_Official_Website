@@ -2,7 +2,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { ArrowUpRight, Compass, Search } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react'
 import { useNavigate } from 'react-router'
-import { mc, members, minecraftGuide, notices } from '@/content'
+import { communityRules, mc, members, minecraftGuide, notices } from '@/content'
 import { cn } from '@/lib/utils'
 import { useDialogA11y } from '@/hooks/useDialogA11y'
 
@@ -70,12 +70,24 @@ function getSearchIndex(): SearchItem[] {
     { id: 'p-changjinhu', title: '长津湖战役胜利76周年纪念日', subtitle: '纪念 1950 年 12 月 24 日长津湖战役胜利，致敬最可爱的人', category: '纪念', to: '/changjinhu', keywords: '长津湖 抗美援朝 志愿军 纪念日 冰雕连 杨根思 12月24日 changjin memorial' },
     { id: 'p-charter', title: '组织章程（草案公示）', subtitle: '成员身份、部门职责、议事表决、行为边界与申诉规则', category: '章程', to: '/charter', keywords: '章程 宪章 规则 制度 议事 投票 charter' },
     { id: 'p-terms', title: '社区公约', subtitle: '相处方式、内容边界、隐私与版权约定', category: '公约', to: '/terms', keywords: '公约 条款 社区规范 隐私 版权 terms rules' },
+    { id: 'p-community-rules', title: '社群管理规定', subtitle: '入群须知、友善共识、绝对红线、内容分级、版权保护、约稿交易与处罚申诉', category: '规定', to: '/community-rules', keywords: '社群规定 管理规定 群规 红线 入群 申诉 处罚 刷屏 盗设 流设 约稿 规则 rules' },
     { id: 'm-guide', title: '指令教程', subtitle: '常用服务器指令与使用说明', category: 'MC', to: '/minecraft/guide', keywords: 'guide 指令 命令 教程' },
     { id: 'm-changelog', title: '方块世界更新日志', subtitle: '版本迭代记录与升级提示', category: 'MC', to: '/minecraft/changelog', keywords: 'changelog 更新日志 版本 记录 日志 更新' },
     { id: 'm-rules', title: '服务器规则与处罚阶梯', subtitle: '红线行为、违规分级处理与申诉', category: 'MC', to: '/minecraft/rules', keywords: 'rules 规则 处罚 封禁 规矩' },
     { id: 'm-join', title: '如何加入服务器（连接地址与端口）', subtitle: 'Java 版 / 基岩版地址、端口、皮肤站登录说明', category: 'MC', to: '/minecraft/join', keywords: 'join 连接 地址 端口 ip 基岩 java 外置登录 littleskin 离线' },
     { id: 'm-bans', title: '封禁公示查询', subtitle: '在线查询玩家封禁状态与历史记录', category: 'MC', to: '/minecraft/bans', keywords: 'bans 封禁 查询 黑名单' },
   ]
+
+  for (const heading of communityRules.toc || []) {
+    items.push({
+      id: `rules-${heading.id}`,
+      title: heading.text,
+      subtitle: '社群管理规定 · 章节',
+      category: '规定',
+      to: `/community-rules#${heading.id}`,
+      keywords: `社群规定 管理规定 群规 ${heading.text}`,
+    })
+  }
 
   for (const m of members) {
     items.push({

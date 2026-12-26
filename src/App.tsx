@@ -3,6 +3,7 @@ import { Link, Navigate, Route, Routes, useLocation } from 'react-router'
 import { Layout } from '@/components/Layout'
 import { About } from '@/pages/About'
 import { Charter } from '@/pages/Charter'
+import { CommunityRules } from '@/pages/CommunityRules'
 import { Changjinhu } from '@/pages/Changjinhu'
 import { GuestbookAdmin } from '@/pages/admin/GuestbookAdmin'
 import { Guestbook } from '@/pages/Guestbook'
@@ -40,6 +41,7 @@ function resolvePageMeta(rawPathname: string) {
     '/friends': { title: `友链与合作 · ${site.org.nameZh}`, description: site.collaborationLead || '友好社区与合作伙伴。', image: '/og/friends.png' },
     '/join': { title: `加入我们 · ${site.org.nameZh}`, description: site.joinLead || DEFAULT_DESC, image: '/og/join.png' },
     '/charter': { title: `组织章程（草案公示）· ${site.org.nameZh}`, description: '星绒社区（FuzzStar）组织章程草案公示：成员身份、部门职责、行为边界、申诉与资产原则。', image: '/og/about.png' },
+    '/community-rules': { title: `社群管理规定 · ${site.org.nameZh}`, description: 'FuzzStar（星绒社区）社群管理规定：入群须知、友善共识、绝对红线、内容分级、版权保护、约稿交易与处罚申诉。', image: '/og/about.png' },
     '/help': { title: `帮助中心 · ${site.org.nameZh}`, description: '新人上船三步走、常见问题解答与联系管理组的方式，从注册账号到进服开黑一次说清。', image: '/og-image.png' },
     '/status': { title: `服务状态 · ${site.org.nameZh}`, description: '星港各服务实时状态：官网、留言簿、统一身份与 MC 服务器在线情况，每分钟自动检测。', image: '/og-image.png' },
     '/gallery': { title: `作品与资源 · ${site.org.nameZh}`, description: '船员们的绘画作品、截图与社区资源下载，持续收集中。', image: '/og-image.png' },
@@ -161,6 +163,7 @@ export default function App() {
           <Route path="/friends" element={<Friends />} />
           <Route path="/join" element={<Join />} />
           <Route path="/charter" element={<Charter />} />
+          <Route path="/community-rules" element={<CommunityRules />} />
           <Route path="/help" element={<Help />} />
           <Route path="/status" element={<StatusPage />} />
           <Route path="/gallery" element={<Gallery />} />

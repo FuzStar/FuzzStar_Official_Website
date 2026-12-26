@@ -33,6 +33,10 @@ export function Charter() {
               <Mail className="size-4" />
               反馈章程意见（{site.email}）
             </a>
+            <Link to="/community-rules" className="inline-flex items-center gap-1 text-salt-300 transition-colors hover:text-amber-300">
+              同时阅读《社群管理规定》
+              <ArrowUpRight className="size-3.5" />
+            </Link>
             <Link to="/terms" className="inline-flex items-center gap-1 text-salt-300 transition-colors hover:text-amber-300">
               同时阅读《社区公约》
               <ArrowUpRight className="size-3.5" />

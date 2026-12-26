@@ -43,6 +43,7 @@ function buildRouteMetas() {
     { path: '/friends', title: `友链与合作 · ${brandZh}`, description: site.collaborationLead || '友好社区与合作伙伴。', image: '/og/friends.png' },
     { path: '/join', title: `加入我们 · ${brandZh}`, description: site.joinLead || defaultDesc, image: '/og/join.png' },
     { path: '/charter', title: `组织章程（草案公示）· ${brandZh}`, description: '星绒社区（FuzzStar）组织章程草案公示：成员身份、部门职责、行为边界、申诉与资产原则。', image: '/og/about.png' },
+    { path: '/community-rules', title: `社群管理规定 · ${brandZh}`, description: 'FuzzStar（星绒社区）社群管理规定：入群须知、友善共识、绝对红线、内容分级、版权保护、约稿交易与处罚申诉。', image: '/og/about.png' },
     { path: '/help', title: `帮助中心 · ${brandZh}`, description: '新人上船三步走、常见问题解答与联系管理组的方式，从注册账号到进服开黑一次说清。', image: '/og-image.png' },
     { path: '/status', title: `服务状态 · ${brandZh}`, description: '星港各服务实时状态：官网、留言簿、统一身份与 MC 服务器在线情况，每分钟自动检测。', image: '/og-image.png' },
     { path: '/gallery', title: `作品与资源 · ${brandZh}`, description: '船员们的绘画作品、截图与社区资源下载，持续收集中。', image: '/og-image.png' },

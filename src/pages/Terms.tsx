@@ -53,6 +53,15 @@ export function Terms() {
             </section>
           ))}
 
+          <Link to="/community-rules" className="group flex items-center justify-between gap-4 border border-wharf-600 bg-wharf-950 p-5 transition-colors hover:border-amber-500/60">
+            <div>
+              <div className="sign-kicker text-xs text-amber-400">COMMUNITY RULES</div>
+              <div className="sign-title mt-1 text-xl group-hover:text-amber-300">社群管理规定</div>
+              <p className="mt-1 text-sm text-salt-500">QQ 群与频道的完整规则：绝对红线、内容分级、版权保护、约稿交易与处罚申诉。</p>
+            </div>
+            <ArrowRight className="size-5 shrink-0 text-salt-500 transition-transform group-hover:translate-x-1 group-hover:text-amber-300" />
+          </Link>
+
           <Link to="/charter" className="group flex items-center justify-between gap-4 border border-wharf-600 bg-wharf-950 p-5 transition-colors hover:border-amber-500/60">
             <div>
               <div className="sign-kicker text-xs text-amber-400">ORGANIZATION CHARTER</div>

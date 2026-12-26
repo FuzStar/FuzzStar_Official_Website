@@ -347,14 +347,24 @@ const charter = {
   html: charterRendered.html,
   toc: charterRendered.toc.filter((item) => item.level === 2),
 }
+const communityRulesPath = join(contentDir, 'community-rules.md')
+const communityRulesRaw = existsSync(communityRulesPath) ? matter(readFileSync(communityRulesPath, 'utf8')) : null
+const communityRulesRendered = communityRulesRaw ? renderWithToc(communityRulesRaw.content) : { html: '', toc: [] }
+const communityRules = {
+  title: asText(communityRulesRaw?.data.title) || 'FuzzStar（星绒社区）社群管理规定',
+  version: asText(communityRulesRaw?.data.version),
+  author: asText(communityRulesRaw?.data.author),
+  html: communityRulesRendered.html,
+  toc: communityRulesRendered.toc.filter((item) => item.level === 2),
+}
 
-const data = { site, about, terms, charter, members, friends, notices, eggs, minecraft, minecraftGuide, changelog, timeline, gallery, mc }
+const data = { site, about, terms, charter, communityRules, members, friends, notices, eggs, minecraft, minecraftGuide, changelog, timeline, gallery, mc }
 mkdirSync(resolve(root, 'src'), { recursive: true })
 writeFileSync(outFile, JSON.stringify(data, null, 2) + '\n', 'utf8')
 
 const siteUrl = (site.url || 'https://fuzstar.org').replace(/\/$/, '')
 const routes = [
-  '/', '/about', '/members', '/news', '/minecraft', '/friends', '/join', '/charter', '/terms', '/guestbook', '/help', '/status', '/gallery', '/new-year', '/spring-festival', '/changjinhu',
+  '/', '/about', '/members', '/news', '/minecraft', '/friends', '/join', '/charter', '/community-rules', '/terms', '/guestbook', '/help', '/status', '/gallery', '/new-year', '/spring-festival', '/changjinhu',
   ...notices.map((n) => `/news/${n.slug}`),
   ...members.map((m) => `/members/${m.slug}`),
   '/minecraft/docs', '/minecraft/news', '/minecraft/guide', '/minecraft/changelog', '/minecraft/rules', '/minecraft/join', '/minecraft/bans',

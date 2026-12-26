@@ -2,7 +2,7 @@ import { buttonVariants } from '@heroui/styles'
 import { motion, useReducedMotion } from 'motion/react'
 import { ArrowRight, Menu, Search, X } from 'lucide-react'
 import { lazy, Suspense, useEffect, useState } from 'react'
-import { Link, NavLink, Outlet, useLocation } from 'react-router'
+import { Link, Outlet, useLocation } from 'react-router'
 import { eggs, mc, site } from '@/content'
 import { cn } from '@/lib/utils'
 import { ScrollProgress } from '@/components/magicui/scroll-progress'
@@ -11,6 +11,7 @@ import { SplashScreen } from '@/components/SplashScreen'
 import { BackToTop } from '@/components/BackToTop'
 import { Snowfall } from '@/components/Snowfall'
 import { siteNav } from '@/nav'
+import { DesktopNav, MobileNav } from '@/components/NavMenu'
 
 const HarborScene = lazy(() => import('@/scene/HarborScene').then((m) => ({ default: m.HarborScene })))
 
@@ -166,33 +167,7 @@ export function Layout() {
             </span>
           </Link>
 
-          <nav className="ml-auto hidden items-center gap-6 xl:flex" aria-label="主导航">
-            {siteNav.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.to === '/'}
-                className={({ isActive }) =>
-                  `relative py-1 text-sm transition-colors ${
-                    isActive ? 'text-salt-50' : 'text-salt-300 hover:text-salt-50'
-                  }`
-                }
-              >
-                {({ isActive }) => (
-                  <>
-                    {item.label}
-                    {isActive && (
-                      <motion.span
-                        layoutId="nav-underline"
-                        className="absolute inset-x-0 -bottom-px h-0.5 bg-amber-500"
-                        transition={{ duration: 0.22, ease: 'easeOut' }}
-                      />
-                    )}
-                  </>
-                )}
-              </NavLink>
-            ))}
-          </nav>
+          <DesktopNav />
 
           <button
             type="button"
@@ -228,25 +203,7 @@ export function Layout() {
           {current && <span className="hidden shrink-0 font-num text-xs text-salt-500 lg:inline">{current.code}</span>}
         </div>
 
-        {menuOpen && (
-          <nav className="border-t border-wharf-600 bg-wharf-950 px-5 py-3 xl:hidden" aria-label="移动导航">
-            {siteNav.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.to === '/'}
-                className={({ isActive }) =>
-                  `flex items-center gap-3 border-l-2 px-3 py-2.5 text-sm ${
-                    isActive ? 'border-amber-500 text-salt-50' : 'border-transparent text-salt-300'
-                  }`
-                }
-              >
-                <span className="font-num text-xs text-amber-400">{item.code}</span>
-                {item.label}
-              </NavLink>
-            ))}
-          </nav>
-        )}
+        <MobileNav open={menuOpen} onClose={() => setMenuOpen(false)} />
       </header>
 
       <main className="relative z-10">
@@ -270,6 +227,7 @@ export function Layout() {
             <Link to="/guestbook" className="transition-colors hover:text-amber-300">夜港留言簿</Link>
             <Link to="/gallery" className="transition-colors hover:text-amber-300">作品与资源</Link>
             <Link to="/charter" className="transition-colors hover:text-amber-300">组织章程</Link>
+            <Link to="/community-rules" className="transition-colors hover:text-amber-300">社群规定</Link>
             <Link to="/terms" className="transition-colors hover:text-amber-300">社区公约</Link>
             {mc.config.afdian?.url && (
               <a href={mc.config.afdian.url} target="_blank" rel="noopener noreferrer" className="text-amber-400/90 transition-colors hover:text-amber-300">

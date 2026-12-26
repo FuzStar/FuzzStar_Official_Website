@@ -298,6 +298,13 @@ export const charter = raw.charter as {
   html: string
   toc: { id: string; text: string; level: number }[]
 }
+export const communityRules = raw.communityRules as {
+  title: string
+  version: string
+  author: string
+  html: string
+  toc: { id: string; text: string; level: number }[]
+}
 export const members = raw.members as Member[]
 export const friends = raw.friends as Friend[]
 export const notices = raw.notices as Notice[]
